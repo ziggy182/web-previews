@@ -271,9 +271,23 @@ footer a{color:#fff}
 }
 @media (prefers-reduced-motion:reduce){.vh h1 .l span,.vh .sub,.vh .cta,.vh .facts{animation:none;opacity:1;transform:none}.rv{opacity:1;transform:none;transition:none}}
 
+
+/* Branded preloader bar */
+#ch-loader{position:fixed;inset:0;z-index:9999;background:#162436;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .45s ease,visibility .45s ease}
+#ch-loader.done{opacity:0;visibility:hidden;pointer-events:none}
+#ch-loader img{height:34px;width:auto;filter:brightness(0) invert(1);opacity:.95}
+.ch-bar-wrap{width:220px;height:3px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden}
+.ch-bar{height:100%;width:14%;background:linear-gradient(90deg,#25b78c,#4ae0b4);border-radius:99px;transition:width .25s ease}
+.ch-load-txt{font:600 11px/1 "Avenir Next",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.62)}
 </style>
 </head>
 <body>
+<div id="ch-loader" aria-hidden="true">
+  <img src="./assets/img/logo-copenhill.png" alt="CopenHill">
+  <div class="ch-bar-wrap"><div class="ch-bar" id="ch-bar"></div></div>
+  <div class="ch-load-txt" id="ch-load-txt">Indlæser CopenHill 3D…</div>
+</div>
+
 <div id="loader" aria-hidden="true"><i></i></div>
 <canvas id="scene" aria-label="3D model of CopenHill on Amager Bakke"></canvas>
 
@@ -569,5 +583,16 @@ footer a{color:#fff}
 })();
 </script>
 <script type="module" src="./assets/discover.js"></script>
+
+<script>
+(function(){
+  var el=document.getElementById("ch-loader"),bar=document.getElementById("ch-bar"),pct=16,done=false;
+  var t=setInterval(function(){if(done)return;pct=Math.min(88,pct+(88-pct)*0.18);if(bar)bar.style.width=pct.toFixed(0)+"%";},140);
+  function finish(){if(done)return;done=true;clearInterval(t);if(bar)bar.style.width="100%";setTimeout(function(){if(el)el.classList.add("done");},220);}
+  window.addEventListener("load",function(){setTimeout(finish,250);});
+  setTimeout(finish,2800);
+})();
+</script>
+
 </body>
 </html>
