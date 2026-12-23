@@ -148,3 +148,23 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 #labels button:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:999px}
 .chapter.hero > *{pointer-events:none}
 .chapter.hero a,.chapter.hero button,.chapter.hero h1,.chapter.hero p,.chapter.hero .crumbs{pointer-events:auto}
+
+/* mobile chapter next / prev */
+.mnav{display:none}
+@media (max-width:768px){
+  .mnav{display:flex;position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translate(-50%,16px);z-index:30;gap:8px;opacity:0;pointer-events:none;transition:opacity .35s ease,transform .35s ease}
+  .mnav.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+  .mnav button{font:600 14px/1 inherit;font-family:inherit;border:1px solid rgba(35,35,32,.12);border-radius:999px;height:40px;cursor:pointer;-webkit-tap-highlight-color:transparent;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 4px 16px rgba(0,0,0,.12);transition:transform .15s ease}
+  .mnav button:active{transform:scale(.95)}
+  .mnav-prev{width:40px;background:rgba(255,255,255,.72);color:#3a3a36}
+  .mnav-next{padding:0 18px;background:rgba(35,61,44,.92);color:#fff;border-color:transparent}
+  .mnav.last .mnav-next{display:none}
+  .chapter{padding-bottom:calc(6vh + 52px)}
+  .hero{padding:0 20px 5vh}
+  .hero::before{height:46%}
+  .hero .crumbs{display:none}
+  .hero .kicker{margin-bottom:6px}
+  .hero h1{font-size:34px;margin-bottom:10px}
+  .lede{font-size:15px;line-height:1.45;margin-bottom:14px}
+  .scroll-hint{display:none}
+}

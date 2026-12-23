@@ -91,7 +91,7 @@ const setLoad = v => { loaderFill.style.width = (v * 100).toFixed(0) + '%'; };
 const tick = () => new Promise(r => setTimeout(r, 0));
 
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
 renderer.setSize(innerWidth, innerHeight, false);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -108,7 +108,7 @@ const hemi = new THREE.HemisphereLight(0xdfe6ea, 0xb9a68a, 0.9);
 scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xfff1dc, 2.6);
 sun.castShadow = true;
-sun.shadow.mapSize.set(isMobile ? 1024 : 2048, isMobile ? 1024 : 2048);
+sun.shadow.mapSize.set(1024, 1024);
 const sc = sun.shadow.camera; sc.left = -26; sc.right = 26; sc.top = 26; sc.bottom = -26; sc.near = 1; sc.far = 160;
 sun.shadow.bias = -0.0008; sun.shadow.normalBias = 0.06;
 scene.add(sun, sun.target);
@@ -124,7 +124,7 @@ scene.add(sky);
 
 /* ---------- relief terrain ---------- */
 const TX0 = -17.5, TX1 = 19.5, TZ0 = -23, TZ1 = 19;
-const SX = isMobile ? 240 : 440, SZ = Math.round(SX * (TZ1 - TZ0) / (TX1 - TX0));
+const SX = isMobile ? 160 : 220, SZ = Math.round(SX * (TZ1 - TZ0) / (TX1 - TX0));
 const [AX2, AZ2] = ll(14.905, 55.122);
 function forest(x, z, s) {
   const n = fbm(x * .55 + 20, z * .55, 4) * .9 + fbm(x * 2.2, z * 2.2, 2) * .25;
@@ -380,7 +380,7 @@ function buildHouses() {
   const body = new THREE.BoxGeometry(1, 1, 1); body.translate(0, .5, 0);
   const rs = new THREE.Shape([new THREE.Vector2(-.56, 0), new THREE.Vector2(.56, 0), new THREE.Vector2(0, 1)]);
   const roof = new THREE.ExtrudeGeometry(rs, { depth: 1, bevelEnabled: false }); roof.translate(0, 0, -.5); roof.rotateY(Math.PI / 2);
-  const wm = new THREE.MeshStandardMaterial({ roughness: .9 }), rm = new THREE.MeshStandardMaterial({ roughness: .8 });
+  const wm = new THREE.MeshStandardMaterial({ roughness: .9, emissive: 0x3a352c }), rm = new THREE.MeshStandardMaterial({ roughness: .8, emissive: 0x24140e });
   const IW = new THREE.InstancedMesh(body, wm, n), IR = new THREE.InstancedMesh(roof, rm, n);
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), sc3 = new THREE.Vector3(), p3 = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0);
   houses.forEach((h, i) => {
@@ -675,12 +675,19 @@ const KEYS = [
   { pos: V(10, 24, 44), look: V(-7.5, 0, 1) },                                                 // overview, island framed right of the hero copy
   { pos: hp[0].clone().add(V(-5.2, 2.7, 3.6)), look: hp[0].clone().add(V(-.75, .05, -1.05)) },    // Rønne harbour from the sea, sun behind us
   { pos: hp[1].clone().add(V(-2.9, 1.15, 2.4)), look: hp[1].clone().add(V(-.62, .5, -.42)) },   // Hammershus low over the sea, cliffs in raking light
-  { pos: hp[2].clone().add(V(3.5, 2.3, -3.1)), look: hp[2].clone().add(V(.95, .1, .55)) },      // Gudhjem from the sea, Østerlars inland
+  { pos: hp[2].clone().add(V(-.66, 2.3, -4.1)), look: hp[2].clone().add(V(-.2, .1, .85)) },      // Gudhjem from the sea off the north coast, Østerlars inland
   { pos: hp[3].clone().add(V(3.8, 5.0, 8.6)), look: hp[3].clone().add(V(-1.4, 0, -1.0)) },      // Almindingen over the woods
   { pos: hp[4].clone().add(V(-4.4, 2.2, 4.4)), look: hp[4].clone().add(V(-.85, .12, -.8)) },     // Dueodde lighthouse & dunes from the SW
   { pos: V(-8, 31, 47), look: V(-3.5, 0, 0) }                                                  // whole island at dusk
 ];
-if (isMobile) { KEYS[0].pos = V(6, 46, 52); KEYS[0].look = V(1, 0, 6); KEYS[NP + 1].pos = V(-18, 44, 52); KEYS[NP + 1].look = V(1, 0, 8); KEYS.slice(1, NP + 1).forEach((k, i) => { const sub = hp[i]; k.look.lerp(sub, .75); k.look.y -= .9; k.pos.lerp(k.look, -.35); }); }
+if (isMobile) { KEYS[0].pos = V(-1, 74, 50); KEYS[0].look = V(-1, 0, 13); KEYS[NP + 1].pos = V(-18, 44, 52); KEYS[NP + 1].look = V(1, 0, 8); KEYS.slice(1, NP + 1).forEach((k, i) => { const sub = hp[i]; k.look.lerp(sub, .75); k.look.y -= .9; k.pos.lerp(k.look, -.35); }); }
+// Hammershus → Gudhjem: glide east along the north coast instead of swinging round the island
+const NE_D = hp[2].clone().sub(hp[1]).setY(0).normalize(), NE_N = V(NE_D.z, 0, -NE_D.x);
+const NE_MID = hp[1].clone().lerp(hp[2], .5).setY(0);
+const midKey = { pos: NE_MID.clone().addScaledVector(NE_N, 3.0).add(V(0, 2.3, 0)), look: NE_MID.clone().addScaledVector(NE_D, 3.2).addScaledVector(NE_N, -.2).add(V(0, .2, 0)) };
+if (isMobile) { midKey.look.lerp(NE_MID, .5); midKey.look.y -= .9; midKey.pos.lerp(midKey.look, -.35); }
+KEYS.splice(3, 0, midKey);
+const KI = [0, 1, 2, 4, 5, 6, 7];   // chapter index -> key index
 const posCurve = new THREE.CatmullRomCurve3(KEYS.map(k => k.pos), false, 'centripetal', .5);
 const lookCurve = new THREE.CatmullRomCurve3(KEYS.map(k => k.look), false, 'centripetal', .5);
 
@@ -739,6 +746,16 @@ function scrollProgress() {
 }
 function goTo(i) { measure(); window.scrollTo({ top: anchors[i] + (i ? 2 : 0), behavior: 'smooth' }); }
 document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); goTo(+b.dataset.go); }));
+/* mobile next / prev */
+const mnav = document.querySelector('.mnav');
+function chapterNow() { let k = 0; for (let i = 0; i < anchors.length; i++) if (scrollY >= anchors[i] - innerHeight * .3) k = i; return k; }
+if (mnav) {
+  mnav.querySelector('.mnav-next').addEventListener('click', () => { measure(); goTo(Math.min(chapterNow() + 1, anchors.length - 1)); });
+  mnav.querySelector('.mnav-prev').addEventListener('click', () => { measure(); goTo(Math.max(chapterNow() - 1, 0)); });
+  const sync = () => { const k = chapterNow(), past = scrollY > anchors[anchors.length - 1] + innerHeight * .6;
+    mnav.classList.toggle('on', scrollY > innerHeight * .35 && !past); mnav.classList.toggle('last', k >= anchors.length - 1); };
+  addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
+}
 
 /* ---------- pointer parallax ---------- */
 const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
@@ -757,6 +774,7 @@ const tmpP = new THREE.Vector3(), tmpL = new THREE.Vector3(), right = new THREE.
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }), { threshold: .25 });
 cards.forEach(c => io.observe(c));
 window.__snap = () => { cur = scrollProgress(); };
+window.__dbg = () => ({ hp: hp.map(v => v.toArray().map(n => +n.toFixed(2))), cam: camera.position.toArray().map(n => +n.toFixed(2)), cur });
 const ALM = 4;   // Almindingen chapter – inland mist
 
 function frame(now) {
@@ -764,7 +782,8 @@ function frame(now) {
   const target = scrollProgress();
   cur += (target - cur) * (1 - Math.exp(-dt * 4.2));
   if (Math.abs(target - cur) < 1e-4) cur = target;
-  const u = cur / (KEYS.length - 1);
+  const ci = Math.min(Math.floor(cur), KI.length - 2), cf = cur - ci;
+  const u = (KI[ci] + cf * (KI[ci + 1] - KI[ci])) / (KEYS.length - 1);
   posCurve.getPoint(u, tmpP); lookCurve.getPoint(u, tmpL);
   mouse.sx += (mouse.x - mouse.sx) * (1 - Math.exp(-dt * 3)); mouse.sy += (mouse.y - mouse.sy) * (1 - Math.exp(-dt * 3));
   const dist = tmpP.distanceTo(tmpL);
