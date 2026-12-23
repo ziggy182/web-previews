@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bent Andreasen · Restaurant & hotel profit</title>
-<meta name="description" content="Full room, empty margin? Book a free 20-minute Menu & Margin Check with Bent Andreasen. Chef from 1 to 3 star Michelin kitchens, Executive MBA, restaurant and hotel consultant.">
+<meta name="description" content="Full room, empty margin? Book a free 20-minute Menu & Margin Check with Bent Andreasen. Chef from 1 to 3 star Michelin kitchens, Executive MBA, restaurant and hotel consultant, author.">
 <meta property="og:title" content="Bent Andreasen · Full room. Empty margin?">
 <meta property="og:description" content="Free 20-minute Menu & Margin Check. Your menu, your numbers, a chef who reads a P&L.">
 <meta property="og:image" content="assets/bent-og.jpg">
@@ -15,15 +15,15 @@
 <link rel="preload" as="image" href="assets/bent-bw.jpg">
 <style>
 :root{
-  --ink:#111214; --ink2:#1b1d20; --steel:#2a2d31; --line:#34383d;
+  --ink:#111214; --ink2:#1b1d20; --line:#34383d;
   --paper:#ffffff; --fog:#eceded; --mute:#8b9096; --mute-d:#5d6268;
-  --red:#e0301e; --red-d:#b8240f;
+  --red:#e0301e; --red-d:#b8240f; --amber:255,163,72;
   --cond:"Archivo",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
-  --pad:clamp(20px,4vw,56px); --max:1320px;
+  --pad:clamp(20px,4vw,56px); --max:1320px; --ease:cubic-bezier(.2,.7,.15,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}body{overflow-x:clip}
-body{font-family:var(--cond);font-stretch:100%;font-size:17px;line-height:1.55;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{overflow-x:clip;font-family:var(--cond);font-size:17px;line-height:1.55;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -31,50 +31,57 @@ button,input,select,textarea{font:inherit;color:inherit}
 .mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .display{font-stretch:72%;font-weight:900;text-transform:uppercase;line-height:.88;letter-spacing:-.01em}
 .red{color:var(--red)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.stars{color:var(--red);letter-spacing:.12em;font-size:.9em;white-space:nowrap}
 
 /* header */
 .top{position:sticky;top:0;z-index:40;background:var(--ink);color:#fff;border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.brand{text-decoration:none;display:flex;align-items:baseline;gap:14px}
+.brand{text-decoration:none;display:flex;align-items:baseline;gap:14px;white-space:nowrap}
 .brand b{font-stretch:75%;font-weight:900;font-size:22px;letter-spacing:.02em;text-transform:uppercase}
 .brand span{color:var(--mute)}
-.top-r{display:flex;align-items:center;gap:18px}
+.top-r{display:flex;align-items:center;gap:22px}
+.nav{display:flex;gap:22px}
+.nav a{text-decoration:none;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#c9cdd1;position:relative;padding:4px 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.nav a:hover{color:#fff}.nav a:hover::after{transform:scaleX(1)}
+.nav a.bk{color:#fff}
 .lang{display:flex;border:1px solid var(--line)}
 .lang button{background:none;border:0;color:var(--mute);padding:7px 11px;cursor:pointer;font-family:var(--mono);font-size:12px;letter-spacing:.08em}
 .lang button.on{background:#fff;color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--red);color:#fff;text-decoration:none;font-weight:800;font-stretch:85%;text-transform:uppercase;letter-spacing:.03em;font-size:16px;padding:18px 26px;border:0;cursor:pointer;transition:background .15s,transform .15s}
-.btn:hover{background:var(--red-d)}
-.btn:active{transform:translateY(1px)}
-.btn.sm{padding:11px 16px;font-size:14px}
-.btn .arr{font-family:var(--mono);font-weight:500}
-.ghost{color:#fff;text-decoration:none;font-family:var(--mono);font-size:13px;letter-spacing:.06em;border-bottom:1px solid var(--mute-d);padding-bottom:3px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--red);color:#fff;text-decoration:none;font-weight:800;font-stretch:88%;text-transform:uppercase;letter-spacing:.02em;font-size:17px;line-height:1.1;padding:15px 24px;border:0;cursor:pointer;transition:background .2s,transform .2s var(--ease),box-shadow .2s;will-change:transform}
+.btn:hover{background:var(--red-d);transform:translateY(-2px);box-shadow:0 12px 26px rgba(224,48,30,.32)}
+.btn:active{transform:translateY(1px) scale(.985);box-shadow:none}
+.btn.sm{padding:10px 14px;font-size:14px}
+.btn .arr{font-family:var(--mono);font-weight:500;transition:transform .2s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
+.ghost{color:#fff;text-decoration:none;font-family:var(--mono);font-size:13px;letter-spacing:.06em;border-bottom:1px solid var(--mute-d);padding-bottom:3px;transition:border-color .2s}
 .ghost:hover{border-color:#fff}
 
 /* hero */
 .hero{background:var(--ink);color:#fff;position:relative;overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);min-height:calc(100svh - 64px);max-height:940px}
 .hero-copy{padding:clamp(40px,7vh,96px) var(--pad) 56px max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)));display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
-.hero-copy .mono{color:var(--mute);margin-bottom:28px}
+.hero-copy .kick{color:var(--mute);margin-bottom:28px}
 .hero h1{font-size:clamp(64px,min(9.6vw,13vh),156px);margin-bottom:30px}
-.hero h1 .red{display:block}
-.lead{font-size:clamp(18px,1.5vw,21px);line-height:1.5;color:#d3d6d9;max-width:34em;margin-bottom:36px}
+.hero h1 span{display:block}
+.lead{font-size:clamp(18px,1.45vw,21px);line-height:1.5;color:#d3d6d9;max-width:34em;margin-bottom:34px}
 .lead strong{color:#fff;font-weight:700}
-.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:22px 28px}
-.terms{margin-top:26px;color:var(--mute)}
-.hero-photo{position:relative;min-height:100%}
-.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px}
+.terms{margin-top:24px;color:var(--mute)}
+.hero-photo{position:relative;min-height:100%;overflow:hidden}
+.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;transform:scale(1.08);will-change:transform}
 .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 0%,rgba(17,18,20,0) 22%),linear-gradient(0deg,rgba(17,18,20,.85) 0%,rgba(17,18,20,0) 30%)}
 .cap{position:absolute;left:28px;right:28px;bottom:26px;z-index:2;color:#fff;display:flex;justify-content:space-between;gap:12px;align-items:flex-end}
 .cap b{font-stretch:75%;font-weight:900;font-size:20px;text-transform:uppercase;letter-spacing:.02em;display:block}
 .cap .mono{color:#b9bdc2;font-size:11px}
 
-/* pass statement */
-.pass{padding:clamp(72px,11vw,150px) 0}
+/* pass */
+.pass{padding:clamp(80px,11vw,150px) 0}
 .pass-head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end;margin-bottom:clamp(56px,8vw,110px)}
-.pass h2{font-size:clamp(44px,6.2vw,96px)}
+.pass h2{font-size:clamp(46px,6.4vw,100px)}
 .pass-head p{font-size:clamp(18px,1.5vw,21px);color:#33373c;max-width:30em}
-.leaks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:3px solid var(--ink)}
+.leaks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:3px solid var(--ink)}
 .leak{padding:30px 32px 8px 0}
 .leak + .leak{padding-left:32px;border-left:1px solid #d5d7d9}
 .leak .n{font-family:var(--mono);color:var(--red);font-size:14px;font-weight:700;margin-bottom:22px;display:block}
@@ -82,9 +89,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .leak p{color:#454a50}
 
 /* offer + ticket */
-.offer{background:var(--ink);color:#fff;padding:clamp(72px,10vw,140px) 0;position:relative;overflow:hidden}
+.offer{background:var(--ink);color:#fff;padding:clamp(80px,10vw,140px) 0;position:relative;overflow:hidden}
 .offer-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(40px,7vw,120px);align-items:start}
-.offer .mono.k{color:var(--red);margin-bottom:22px;display:block}
+.k{color:var(--red);margin-bottom:22px;display:block}
 .offer h2{font-size:clamp(46px,6vw,92px);margin-bottom:28px}
 .offer .sub{font-size:clamp(18px,1.5vw,21px);color:#cfd2d6;max-width:30em;margin-bottom:48px}
 .steps{list-style:none;border-top:1px solid var(--line);margin-bottom:48px}
@@ -95,10 +102,13 @@ button,input,select,textarea{font:inherit;color:inherit}
 .promise{border-left:4px solid var(--red);padding:6px 0 6px 22px;font-size:clamp(20px,1.8vw,25px);font-weight:600;line-height:1.35;max-width:26em}
 .promise span{display:block;color:var(--mute);font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:400;margin-top:12px}
 .rail-wrap{position:relative;padding-top:18px}
-.rail{height:22px;border-radius:2px;background:linear-gradient(180deg,#d9dcdf 0%,#9aa0a6 45%,#6c7277 55%,#c3c7cb 100%);box-shadow:0 6px 14px rgba(0,0,0,.45);position:relative;z-index:3;margin:0 -12px}
-.ticket{position:relative;z-index:2;margin:-8px auto 0;width:min(100%,400px);background:#fafaf8;color:#17181a;font-family:var(--mono);font-size:13.5px;line-height:1.55;padding:34px 28px 44px;transform:rotate(-1.6deg);transform-origin:50% 0;box-shadow:0 30px 60px rgba(0,0,0,.55);
+.rail-wrap::before{content:"";position:absolute;left:50%;top:-190px;width:min(640px,150%);height:760px;transform:translateX(-50%);background:radial-gradient(ellipse 46% 40% at 50% 26%,rgba(var(--amber),.26) 0%,rgba(var(--amber),.10) 42%,rgba(var(--amber),0) 72%);pointer-events:none;z-index:0}
+.rail{height:22px;border-radius:2px;background:linear-gradient(180deg,#f1e6d8 0%,#a9a49d 42%,#6c7277 56%,#c9c3bb 100%);box-shadow:0 6px 14px rgba(0,0,0,.45),0 -10px 30px rgba(var(--amber),.18);position:relative;z-index:3;margin:0 -12px}
+.ticket{position:relative;z-index:2;margin:-8px auto 0;width:min(100%,400px);background:#fafaf8;color:#17181a;font-family:var(--mono);font-size:13.5px;line-height:1.55;padding:34px 28px 44px;transform:rotate(-1.6deg);transform-origin:50% 0;
   -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 12px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 12px repeat-x;
   mask:linear-gradient(#000 0 0) top/100% calc(100% - 12px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 12px repeat-x}
+.ticket::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--amber),.16),rgba(var(--amber),0) 55%);pointer-events:none}
+.tshadow{position:absolute;left:12%;right:12%;top:60px;bottom:10px;box-shadow:0 30px 70px rgba(0,0,0,.6);z-index:1;transform:rotate(-1.6deg)}
 .ticket .t-head{text-align:center;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
 .ticket .big{text-align:center;font-family:var(--cond);font-stretch:70%;font-weight:900;font-size:46px;line-height:.95;text-transform:uppercase;margin:14px 0 6px}
 .ticket .hr{border-top:2px dashed #17181a;margin:16px 0}
@@ -108,40 +118,55 @@ button,input,select,textarea{font:inherit;color:inherit}
 .ticket li{display:grid;grid-template-columns:30px 1fr}
 .ticket .tot{font-weight:700;font-size:17px}
 .ticket .tot .red{color:var(--red)}
-.ticket .stamp{display:block;text-align:center;margin-top:22px;background:#17181a;color:#fff;text-decoration:none;padding:15px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
+.ticket .stamp{display:block;text-align:center;margin-top:22px;background:#17181a;color:#fff;text-decoration:none;padding:15px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px;transition:background .2s}
 .ticket .stamp:hover{background:var(--red)}
+.bellbox{position:relative;z-index:2;display:flex;align-items:center;gap:18px;justify-content:center;margin-top:44px}
+.bell{background:none;border:0;cursor:pointer;position:relative;width:92px;height:72px;-webkit-tap-highlight-color:transparent}
+.bell svg{width:100%;height:100%;overflow:visible}
+.bell .plunger,.bell .dome{transition:transform .12s var(--ease);transform-origin:50% 100%;transform-box:fill-box}
+.bell:hover .dome{transform:translateY(-1px)}
+.bell.ring .plunger{transform:translateY(5px)}
+.bell.ring .dome{animation:wob .5s var(--ease)}
+@keyframes wob{0%{transform:translateY(2px) scale(1,.97)}35%{transform:rotate(-2.5deg)}65%{transform:rotate(2deg)}100%{transform:none}}
+.bell .rip{position:absolute;left:50%;top:38%;width:40px;height:40px;margin:-20px 0 0 -20px;border:2px solid rgba(var(--amber),.75);border-radius:50%;opacity:0;pointer-events:none}
+.bell.ring .rip{animation:rip .9s ease-out}
+.bell.ring .rip.b{animation-delay:.12s}
+@keyframes rip{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(3.2)}}
+.bellbox p{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#c9cdd1;max-width:16em;line-height:1.5}
+.bellbox p b{color:#fff;display:block}
 
 /* menu test */
-.test{padding:clamp(72px,10vw,140px) 0}
+.test{padding:clamp(80px,10vw,140px) 0}
 .test-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end;margin-bottom:56px}
 .test h2{font-size:clamp(42px,5.4vw,84px)}
 .test-head p{font-size:19px;color:#3a3e43}
 .plates{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.plate{background:#fff;border:2px solid var(--ink);padding:30px;text-align:left;cursor:pointer;transition:background .15s,color .15s;display:flex;flex-direction:column;gap:18px}
-.plate:hover{background:var(--ink);color:#fff}
+.plate{background:#fff;border:2px solid var(--ink);padding:30px;text-align:left;cursor:pointer;transition:background .2s,color .2s,transform .25s var(--ease),box-shadow .25s;display:flex;flex-direction:column;gap:18px}
+.plate:hover{background:var(--ink);color:#fff;transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.18)}
 .plate:hover .pm{color:#aeb3b8}
 .plate.pick{background:var(--ink);color:#fff}
 .plate .pm{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute-d)}
 .plate h3{font-stretch:80%;font-weight:850;font-size:clamp(24px,2.4vw,34px);line-height:1;text-transform:uppercase}
 .plate .nums{display:flex;gap:28px;font-family:var(--mono);font-size:14px}
 .plate .nums b{display:block;font-family:var(--cond);font-stretch:70%;font-weight:900;font-size:44px;line-height:1}
+.plate .tag{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid currentColor;padding:4px 8px;align-self:flex-start}
 .plate .go{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-top:auto}
 .reveal{display:none;margin-top:20px;background:var(--red);color:#fff;padding:clamp(26px,4vw,44px)}
-.reveal.on{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:center}
-.reveal h3{font-stretch:75%;font-weight:900;font-size:clamp(28px,3vw,44px);line-height:1;text-transform:uppercase;margin-bottom:12px}
-.reveal p{font-size:18px;max-width:36em}
-.reveal .kr{display:flex;gap:36px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-.reveal .kr b{display:block;font-family:var(--cond);font-stretch:70%;font-weight:900;font-size:64px;line-height:1;letter-spacing:0}
+.reveal.on{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:center;animation:pop .6s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.reveal h3{font-stretch:75%;font-weight:900;font-size:clamp(30px,3.2vw,48px);line-height:1;text-transform:uppercase;margin-bottom:14px}
+.reveal p{font-size:18px;max-width:38em}
+.reveal p b{font-weight:800}
+.reveal .kr{display:grid;grid-template-columns:auto auto;gap:6px 36px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.reveal .kr b{display:block;font-family:var(--cond);font-stretch:70%;font-weight:900;font-size:56px;line-height:1;letter-spacing:0}
+.reveal .kr .lose{opacity:.75}
 .reveal a{color:#fff;font-weight:700}
 
 /* calculator */
-.calc{background:var(--fog);padding:clamp(72px,10vw,140px) 0}
+.calc{background:var(--fog);padding:clamp(80px,10vw,140px) 0}
 .calc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:start}
 .calc h2{font-size:clamp(42px,5.4vw,84px);margin-bottom:24px}
-.calc .sub{font-size:19px;color:#3a3e43;margin-bottom:40px;max-width:30em}
-.cur{display:inline-flex;border:1px solid var(--ink);margin-bottom:36px}
-.cur button{background:none;border:0;padding:8px 14px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;cursor:pointer}
-.cur button.on{background:var(--ink);color:#fff}
+.calc .sub{font-size:19px;color:#3a3e43;margin-bottom:44px;max-width:30em}
 .sl{margin-bottom:30px}
 .sl label{display:flex;justify-content:space-between;font-weight:700;font-stretch:90%;text-transform:uppercase;font-size:15px;letter-spacing:.03em;margin-bottom:12px}
 .sl label output{font-family:var(--mono);font-weight:700;font-size:16px}
@@ -149,23 +174,43 @@ input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;background:var(--red);border:3px solid #fff;box-shadow:0 0 0 2px var(--ink);cursor:pointer;border-radius:0}
 input[type=range]::-moz-range-thumb{width:24px;height:24px;background:var(--red);border:3px solid #fff;box-shadow:0 0 0 2px var(--ink);cursor:pointer;border-radius:0}
 .receipt{background:#fff;font-family:var(--mono);font-size:14px;padding:34px 30px;box-shadow:0 2px 0 var(--ink),0 24px 50px rgba(0,0,0,.12)}
-.receipt .t-head{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px;display:flex;justify-content:space-between}
+.receipt .t-head{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px;display:flex;justify-content:space-between;gap:10px}
 .receipt .hr{border-top:2px dashed var(--ink);margin:18px 0}
 .receipt .line{display:grid;grid-template-columns:1fr auto;gap:6px 20px;padding:10px 0}
 .receipt .line b{font-weight:700}
 .receipt .line small{grid-column:1/-1;color:var(--mute-d);font-size:12px;line-height:1.5}
 .receipt .amt{font-weight:700;white-space:nowrap}
 .receipt .total{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
-.receipt .total b{font-family:var(--cond);font-stretch:68%;font-weight:900;font-size:clamp(52px,6vw,80px);line-height:.9;color:var(--red)}
+.receipt .total b{white-space:nowrap;font-family:var(--cond);font-stretch:68%;font-weight:900;font-size:clamp(52px,6vw,80px);line-height:.9;color:var(--red)}
 .receipt .yr{text-align:right;margin-top:8px;color:var(--mute-d)}
 .receipt .btn{width:100%;margin-top:24px}
 .fine{margin-top:18px;font-size:13px;color:var(--mute-d);line-height:1.5}
 
+/* services */
+.work{background:var(--ink);color:#fff;padding:clamp(80px,10vw,140px) 0}
+.work-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end;margin-bottom:clamp(48px,7vw,90px)}
+.work h2{font-size:clamp(44px,5.8vw,92px)}
+.work-head p{font-size:19px;color:#c5c9cd;max-width:30em}
+.areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+.area{padding:36px 40px 40px 0;border-bottom:1px solid var(--line)}
+.area:nth-child(even){padding-left:40px;padding-right:0;border-left:1px solid var(--line)}
+.area .n{font-family:var(--mono);color:var(--red);font-size:13px;font-weight:700;display:block;margin-bottom:18px}
+.area h3{font-stretch:78%;font-weight:900;font-size:clamp(28px,2.8vw,40px);line-height:1;text-transform:uppercase;margin-bottom:14px}
+.area p{color:#b9bdc2;font-size:17px;max-width:32em}
+.area .hook{color:#fff;font-weight:600;margin-bottom:10px}
+.ways{margin-top:clamp(48px,6vw,80px);display:grid;grid-template-columns:220px 1fr;gap:24px 40px;align-items:start}
+.ways ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px 34px}
+.ways li{font-stretch:85%;font-weight:800;text-transform:uppercase;font-size:19px;letter-spacing:.02em}
+.ways li::before{content:"→ ";font-family:var(--mono);color:var(--red);font-weight:400}
+.ways .mono{color:var(--mute);padding-top:4px}
+
 /* authority */
-.who{padding:clamp(72px,10vw,140px) 0}
+.who{padding:clamp(80px,10vw,140px) 0}
 .who-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(40px,7vw,120px)}
 .who h2{font-size:clamp(46px,6vw,96px);margin-bottom:30px}
 .who .bio{font-size:clamp(19px,1.6vw,22px);line-height:1.5;color:#2c3035;max-width:28em}
+.who .said{margin-top:30px;border-left:4px solid var(--red);padding-left:20px;font-weight:600;font-size:19px;max-width:28em}
+.who .said span{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute-d);font-weight:400;margin-top:10px}
 .spec{border-top:3px solid var(--ink)}
 .spec div{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:17px 0;border-bottom:1px solid #d5d7d9;align-items:baseline}
 .spec dt{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute-d)}
@@ -173,50 +218,54 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;background:var(--red)
 .spec dd em{font-style:normal;font-weight:800}
 
 /* proof */
-.proof{background:var(--red);color:#fff;padding:clamp(72px,10vw,140px) 0}
+.proof{background:var(--red);color:#fff;padding:clamp(80px,10vw,140px) 0}
 .proof .mono{display:block;margin-bottom:36px;color:#ffd9d3}
-.q1{font-stretch:85%;font-weight:700;font-size:clamp(26px,3.1vw,46px);line-height:1.18;max-width:28em;margin-bottom:22px;text-wrap:pretty}
+.q1{font-stretch:85%;font-weight:700;font-size:clamp(26px,3vw,44px);line-height:1.18;max-width:28em;margin-bottom:22px;text-wrap:pretty}
 .att{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#ffe3de}
 .q2wrap{margin-top:clamp(56px,7vw,96px);padding-top:40px;border-top:1px solid rgba(255,255,255,.35);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:40px}
 .q2{font-size:clamp(19px,1.6vw,23px);line-height:1.45;font-weight:500}
 
 /* book */
-.book{background:var(--ink2);color:#fff;padding:clamp(72px,10vw,140px) 0}
+.book{background:var(--ink2);color:#fff;padding:clamp(80px,10vw,140px) 0}
 .book-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,7vw,110px);align-items:center}
-.cover{position:relative;max-width:380px;margin:0 auto}
-.cover img{width:100%;box-shadow:24px 30px 60px rgba(0,0,0,.6);transform:rotate(-3deg)}
-.cover .sig{position:absolute;right:-8px;bottom:22px;background:var(--red);color:#fff;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:10px 14px;transform:rotate(4deg)}
-.book .mono.k{color:var(--red);display:block;margin-bottom:20px}
+.cover{position:relative;width:min(100%,340px);margin:0 auto;perspective:1200px}
+.cover .bk3d{position:relative;transform:rotate(-2.5deg);transition:transform .6s var(--ease)}
+.cover:hover .bk3d{transform:rotate(0deg) translateY(-6px)}
+.cover img{width:100%;height:auto;aspect-ratio:564/800;object-fit:contain;position:relative;z-index:1;border-radius:1px 3px 3px 1px;
+  box-shadow:1px 1px 0 rgba(255,255,255,.06),6px 8px 14px rgba(0,0,0,.35),24px 34px 60px rgba(0,0,0,.55)}
+.cover .bk3d::after{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;z-index:2;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(255,255,255,.18) 35%,rgba(0,0,0,.08) 60%,rgba(0,0,0,0));pointer-events:none}
+.cover .sig{position:absolute;right:-14px;bottom:26px;z-index:3;background:var(--red);color:#fff;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:10px 14px;transform:rotate(4deg)}
 .book h2{font-size:clamp(42px,5.4vw,84px);margin-bottom:22px}
-.book .sub{font-size:19px;color:#c5c9cd;max-width:32em;margin-bottom:34px}
+.book .sub{font-size:19px;color:#c5c9cd;max-width:32em;margin-bottom:16px}
 .book .sub em{font-style:normal;color:#fff;font-weight:700}
+.book .facts{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:34px}
 
 /* forms */
 .form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .form .full{grid-column:1/-1}
 .f label{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:7px;color:var(--mute)}
-.f input,.f textarea,.f select{width:100%;background:transparent;border:1px solid var(--line);color:#fff;padding:14px;font-size:16px;border-radius:0;outline:none}
+.f input,.f textarea,.f select{width:100%;background:transparent;border:1px solid var(--line);color:#fff;padding:14px;font-size:16px;border-radius:0;outline:none;transition:border-color .2s}
 .f input:focus,.f textarea:focus,.f select:focus{border-color:#fff}
 .f select option{color:#111}
-.form .btn{grid-column:1/-1;margin-top:6px}
+.form .btn{grid-column:1/-1;margin-top:6px;padding:17px 24px;font-size:18px}
 .note{grid-column:1/-1;font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:.04em}
 .ok{grid-column:1/-1;display:none;border-left:4px solid var(--red);padding:10px 16px;color:#fff;background:rgba(255,255,255,.04)}
 .ok.on{display:block}
 
 /* faq */
-.faq{padding:clamp(72px,10vw,140px) 0}
+.faq{padding:clamp(80px,10vw,140px) 0}
 .faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,7vw,110px)}
 .faq h2{font-size:clamp(42px,5.4vw,84px)}
 details{border-bottom:1px solid #d5d7d9}
 details:first-child{border-top:3px solid var(--ink)}
 summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:24px 0;font-stretch:85%;font-weight:800;font-size:clamp(19px,1.7vw,23px);text-transform:uppercase;letter-spacing:.01em}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-family:var(--mono);font-weight:400;font-size:24px;line-height:1;color:var(--red)}
-details[open] summary::after{content:"×"}
+summary::after{content:"+";font-family:var(--mono);font-weight:400;font-size:24px;line-height:1;color:var(--red);transition:transform .3s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
 details p{padding:0 0 26px;font-size:18px;color:#3a3e43;max-width:40em}
 
 /* booking */
-.booking{background:var(--ink);color:#fff;padding:clamp(72px,10vw,140px) 0}
+.booking{background:var(--ink);color:#fff;padding:clamp(80px,10vw,140px) 0}
 .booking-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,110px)}
 .booking h2{font-size:clamp(50px,6.6vw,108px);margin-bottom:26px}
 .booking .sub{font-size:19px;color:#cfd2d6;max-width:30em;margin-bottom:34px}
@@ -225,26 +274,56 @@ details p{padding:0 0 26px;font-size:18px;color:#3a3e43;max-width:40em}
 .contact{display:grid;gap:10px;font-size:17px}
 .contact a{text-decoration:none;border-bottom:1px solid var(--line)}
 .contact .mono{color:var(--mute)}
-.phone-big{font-stretch:72%;font-weight:900;font-size:clamp(36px,4vw,56px);text-decoration:none;display:inline-block;line-height:1;margin:6px 0 18px}
+.phone-big{font-stretch:72%;font-weight:900;font-size:clamp(36px,4vw,56px);text-decoration:none;display:inline-block;line-height:1;margin:6px 0 18px;border:0!important}
 footer{background:#0a0b0c;color:#8b9096;padding:44px 0 120px;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
 footer nav{display:flex;flex-wrap:wrap;gap:20px}
 footer a{text-decoration:none}
 footer a:hover{color:#fff}
 
-/* sticky mobile */
-.mbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--ink);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:none;gap:10px;transform:translateY(110%);transition:transform .25s}
+/* sticky mobile + book popup */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--ink);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:none;gap:10px;transform:translateY(110%);transition:transform .35s var(--ease)}
 .mbar.on{transform:none}
-.mbar .btn{flex:1;padding:15px 14px;font-size:15px}
-.mbar .call{display:flex;align-items:center;justify-content:center;width:56px;border:1px solid var(--line);color:#fff;text-decoration:none;font-family:var(--mono);font-size:12px}
+.mbar .btn{flex:1;padding:15px 14px;font-size:16px}
+.mbar .call{display:flex;align-items:center;justify-content:center;width:60px;border:1px solid var(--line);color:#fff;text-decoration:none;font-family:var(--mono);font-size:12px;text-transform:uppercase}
+.pop{position:fixed;left:24px;bottom:24px;z-index:60;width:380px;background:#fafaf8;color:var(--ink);display:grid;grid-template-columns:78px 1fr;gap:16px;padding:18px 18px 18px 18px;box-shadow:0 24px 60px rgba(0,0,0,.35);border-top:4px solid var(--red);transform:translateY(calc(100% + 40px));opacity:0;transition:transform .55s var(--ease),opacity .35s;pointer-events:none}
+.pop.on{transform:none;opacity:1;pointer-events:auto}
+.pop img{width:78px;height:auto;aspect-ratio:564/800;box-shadow:4px 6px 14px rgba(0,0,0,.3)}
+.pop h4{font-stretch:78%;font-weight:900;font-size:22px;line-height:1;text-transform:uppercase;margin:2px 28px 8px 0}
+.pop p{font-size:14px;line-height:1.45;color:#3a3e43;margin-bottom:12px}
+.pop .btn{padding:11px 14px;font-size:14px}
+.pop .x{position:absolute;top:8px;right:8px;width:32px;height:32px;background:none;border:0;cursor:pointer;font-family:var(--mono);font-size:20px;line-height:1;color:var(--mute-d)}
+.pop .x:hover{color:var(--ink)}
 
+/* motion */
+.js-motion .rv{opacity:0;transform:translate3d(0,36px,0)}
+.js-motion .rv.l{transform:translate3d(-32px,0,0)}
+.js-motion .rv.in{opacity:1;transform:none;transition:opacity 1s var(--ease) var(--d,0s),transform 1.1s var(--ease) var(--d,0s)}
+.js-motion .display.rv{transform:translate3d(0,70px,0) skewY(2deg);transform-origin:0 100%}
+.js-motion .display.rv.in{transform:none;transition:transform 1.2s var(--ease) var(--d,0s),opacity .8s var(--d,0s)}
+.js-motion .ticket{clip-path:inset(0 0 100% 0);translate:0 -70px}
+.js-motion .ticket.in{clip-path:inset(0 0 -30px 0);translate:0 0;transition:clip-path 2.4s steps(26,end) .15s,translate 2.4s steps(26,end) .15s}
+.js-motion .tshadow{opacity:0}
+.js-motion .tshadow.in{opacity:1;transition:opacity 1s 1.8s}
+.js-motion .receipt .line,.js-motion .receipt .total,.js-motion .receipt .yr,.js-motion .receipt .hr{opacity:0;transform:translateY(-8px)}
+.js-motion .receipt.in .line,.js-motion .receipt.in .total,.js-motion .receipt.in .yr,.js-motion .receipt.in .hr{opacity:1;transform:none;transition:opacity .5s var(--d,0s),transform .5s var(--ease) var(--d,0s)}
+.js-motion .hero h1 span,.js-motion .hero .lead,.js-motion .hero .cta-row,.js-motion .hero .terms,.js-motion .hero .kick{animation:up 1.1s var(--ease) both}
+.js-motion .hero .kick{animation-delay:.05s}
+.js-motion .hero h1 span:nth-child(2){animation-delay:.16s}
+.js-motion .hero .lead{animation-delay:.32s}
+.js-motion .hero .cta-row{animation-delay:.44s}
+.js-motion .hero .terms{animation-delay:.54s}
+.js-motion .hero-photo img{animation:fadeimg 1.6s var(--ease) both}
+@keyframes up{from{opacity:0;transform:translate3d(0,40px,0)}to{opacity:1;transform:none}}
+@keyframes fadeimg{from{opacity:0}to{opacity:1}}
+
+@media (max-width:1100px){.nav a.hide-m{display:none}}
 @media (max-width:980px){
-  .hero-grid,.pass-head,.offer-grid,.test-head,.calc-grid,.who-grid,.book-grid,.faq-grid,.booking-grid,.q2wrap{grid-template-columns:1fr}
-  .leaks{grid-template-columns:1fr}
+  .hero-grid,.pass-head,.offer-grid,.test-head,.calc-grid,.who-grid,.book-grid,.faq-grid,.booking-grid,.q2wrap,.work-head,.ways{grid-template-columns:1fr}
+  .leaks,.areas{grid-template-columns:1fr}
   .leak,.leak + .leak{padding:26px 0 18px;border-left:0}
   .leak + .leak{border-top:1px solid #d5d7d9}
-}
-@media (max-width:980px){
+  .area,.area:nth-child(even){padding:30px 0;border-left:0}
   .hero-grid{min-height:0;max-height:none}
   .hero-photo{order:-1;height:min(52svh,470px)}
   .hero-photo::after{background:linear-gradient(0deg,var(--ink) 0%,rgba(17,18,20,0) 45%)}
@@ -253,29 +332,42 @@ footer a:hover{color:#fff}
   .mbar{display:flex}
   .brand span{display:none}
   .top .btn{display:none}
+  .pop{left:12px;right:12px;width:auto;bottom:86px}
 }
 @media (max-width:560px){
   body{font-size:16px}
+  .top-r{gap:14px}
   .hero h1{font-size:clamp(58px,17.5vw,84px)}
   .plates{grid-template-columns:1fr}
   .form{grid-template-columns:1fr}
   .spec div{grid-template-columns:1fr;gap:4px}
   .reveal.on{grid-template-columns:1fr}
-  .ticket{transform:rotate(-1deg)}
-  .cta-row .btn{width:100%}
-  .cover{max-width:240px}
-  .rail{margin:0 -4px}
+  .ticket,.tshadow{transform:rotate(-1deg)}
+  .cta-row .btn{width:100%;padding:17px 20px}
   .steps li{grid-template-columns:52px 1fr}
+  .cover{width:230px}
+  .rail{margin:0 -4px}
+  .pop{grid-template-columns:60px 1fr;gap:14px;padding:16px}
+  .pop img{width:60px}
+  .reveal .kr{gap:6px 24px}
+  .reveal .kr b{font-size:42px}
+  .receipt{padding:28px 20px}
+  .receipt .total b{font-size:54px}
+  .pop h4{font-size:19px}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top"><b>Bent Andreasen</b><span class="mono" data-k="tag">Restaurant & hotel profit</span></a>
     <div class="top-r">
+      <nav class="nav" aria-label="Sections">
+        <a class="hide-m" href="#check" data-k="navCheck">The check</a>
+        <a class="hide-m" href="#work" data-k="navWork">What I do</a>
+        <a class="bk" href="#signed-book" data-k="navBook">The book</a>
+      </nav>
       <div class="lang" role="group" aria-label="Language">
         <button type="button" id="lang-en" data-lang="en" class="on">EN</button>
         <button type="button" id="lang-da" data-lang="da">DA</button>
@@ -289,18 +381,18 @@ footer a:hover{color:#fff}
 <section class="hero">
   <div class="hero-grid">
     <div class="hero-copy">
-      <p class="mono" data-k="kicker">For restaurant, café & hotel owners</p>
-      <h1 class="display" data-k="h1">Full room.<span class="red">Empty margin.</span></h1>
-      <p class="lead" data-k="lead">I cooked in 1 to 3 star Michelin kitchens, then learned to read a P&L the way I read a prep list. <strong>Give me 20 minutes and your menu.</strong> I'll show you where the money walks out the back door, and what to fix first.</p>
+      <p class="mono kick" data-k="kicker">For restaurant, café & hotel owners</p>
+      <h1 class="display" data-k="h1"><span>Full room.</span><span class="red">Empty margin.</span></h1>
+      <p class="lead" data-k="lead">I grew up on a kro on Fyn, cooked in 1 to 3 star Michelin kitchens and took an Executive MBA in London. <strong>Give me 20 minutes and your menu.</strong> I'll show you where the money walks out the back door, and what to fix first.</p>
       <div class="cta-row">
-        <a class="btn" id="heroCta" href="#book-call"><span data-k="cta">Book the free 20-min check</span> <span class="arr">→</span></a>
+        <a class="btn" id="heroCta" href="#book-call"><span data-k="cta">Book the free 20-min check</span><span class="arr">→</span></a>
         <a class="ghost" href="tel:+4524257050"><span data-k="call">Or call</span> +45 24 25 70 50</a>
       </div>
-      <p class="mono terms" data-k="terms">Free · 1-on-1 · Danish or English · No pitch</p>
+      <p class="mono terms" data-k="terms">Free · 1-on-1 with me · Danish or English · No pitch</p>
     </div>
     <div class="hero-photo">
-      <img src="assets/bent-bw.jpg" width="800" height="1000" alt="Bent Andreasen, restaurant and hotel profit consultant">
-      <div class="cap"><div><b>Bent Andreasen</b><span class="mono" data-k="capRole">Chef · Executive MBA · Author</span></div><span class="mono">Copenhagen</span></div>
+      <img id="heroImg" src="assets/bent-bw.jpg" width="800" height="1000" alt="Bent Andreasen, restaurant and hotel profit consultant">
+      <div class="cap"><div><b>Bent Andreasen</b><span class="mono"><span class="stars" aria-label="Michelin stars">★★★</span> <span data-k="capRole">Michelin chef · Executive MBA · Author</span></span></div><span class="mono">Copenhagen</span></div>
     </div>
   </div>
 </section>
@@ -308,13 +400,13 @@ footer a:hover{color:#fff}
 <section class="pass">
   <div class="wrap">
     <div class="pass-head">
-      <h2 class="display" data-k="passH">Nothing leaves a good kitchen without passing the pass.</h2>
-      <p data-k="passP">Every plate gets checked before it goes out. Your money rarely does. In most busy restaurants the margin leaks out in three quiet places, every single night.</p>
+      <h2 class="display" data-k="passH">Nothing leaves a good kitchen unchecked.</h2>
+      <p data-k="passP">Every plate is checked at the pass before it goes out. Your money rarely is. In most busy restaurants the margin leaks out in three quiet places, every single night.</p>
     </div>
     <div class="leaks">
-      <div class="leak"><span class="n">01</span><h3 data-k="l1h">Prices set by gut feeling</h3><p data-k="l1p">Dishes priced to look right next to the competition, not on what they actually cost you to plate.</p></div>
-      <div class="leak"><span class="n">02</span><h3 data-k="l2h">Portions and orders that drift</h3><p data-k="l2p">A bit more on every plate, a bit more in every order. Nobody notices until the month closes.</p></div>
-      <div class="leak"><span class="n">03</span><h3 data-k="l3h">A menu that sells the wrong dishes</h3><p data-k="l3p">Your guests order what the menu pushes them to. Often that's the dish that earns you the least.</p></div>
+      <div class="leak"><span class="n">01</span><h3 data-k="l1h">Prices set by gut feeling</h3><p data-k="l1p">Dishes priced to look right next to the place across the street, not on what they actually put in the register after cost.</p></div>
+      <div class="leak"><span class="n">02</span><h3 data-k="l2h">Portions and orders that drift</h3><p data-k="l2p">A bit more on every plate, a bit more in every order, a bit more in the bin. Nobody notices until the month closes.</p></div>
+      <div class="leak"><span class="n">03</span><h3 data-k="l3h">A menu that sells the wrong dishes</h3><p data-k="l3p">Guests order what the menu steers them to. Often that's the dish with the best food cost % and the worst cash margin.</p></div>
     </div>
   </div>
 </section>
@@ -324,20 +416,21 @@ footer a:hover{color:#fff}
     <div>
       <span class="mono k" data-k="offK">The offer</span>
       <h2 class="display" data-k="offH">The Menu & Margin Check.</h2>
-      <p class="sub" data-k="offP">20 minutes. Free. Your menu and your numbers on the table, and a chef who has run the books himself telling you straight what he sees.</p>
+      <p class="sub" data-k="offP">20 minutes, free, with me personally. Your menu and your numbers on the table, and a chef who has run the books himself telling you straight what he sees.</p>
       <ol class="steps">
-        <li><span class="n">1</span><div><h3 data-k="s1h">Send the request</h3><p data-k="s1p">Use the short form or call. Tell me a little about your place.</p></div></li>
-        <li><span class="n">2</span><div><h3 data-k="s2h">We go through your menu</h3><p data-k="s2p">Prices, food cost and dish mix. I ask the questions that find the leaks.</p></div></li>
+        <li><span class="n">1</span><div><h3 data-k="s1h">Send the request</h3><p data-k="s1p">Use the short form or call me. Tell me a little about your place.</p></div></li>
+        <li><span class="n">2</span><div><h3 data-k="s2h">We go through your menu</h3><p data-k="s2p">Prices, food cost, contribution margin per dish and how the menu steers your guests.</p></div></li>
         <li><span class="n">3</span><div><h3 data-k="s3h">You leave with the first fix</h3><p data-k="s3p">Where the margin goes and what to change first. What you do next is up to you.</p></div></li>
       </ol>
-      <p class="promise" data-k="promise">No pitch. If working together makes sense, I'll tell you how. If it doesn't, you still walk away with your first fix.<span>Bent's promise for every check</span></p>
+      <p class="promise" data-k="promise">No pitch. If working together makes sense, I'll tell you how. If it doesn't, you still walk away with your first fix.<span>My promise on every check</span></p>
     </div>
     <div class="rail-wrap" aria-label="The check, as a kitchen ticket">
       <div class="rail"></div>
-      <div class="ticket">
+      <div class="tshadow"></div>
+      <div class="ticket" id="ticket">
         <div class="t-head">Bent Andreasen · The pass</div>
         <div class="big" data-k="tBig">Menu & Margin<br>Check</div>
-        <div class="row"><span data-k="tOrder">Order</span><span data-k="tTime">20 min</span></div>
+        <div class="row"><span data-k="tOrder">Order</span><span>20 min</span></div>
         <div class="hr"></div>
         <div class="row"><span data-k="tTable">Table</span><span data-k="tTableV">You + Bent</span></div>
         <div class="row"><span data-k="tLang">Language</span><span>DA / EN</span></div>
@@ -356,9 +449,24 @@ footer a:hover{color:#fff}
           <li><span>1x</span><span data-k="g3">A straight answer</span></li>
         </ul>
         <div class="hr"></div>
-        <div class="row tot"><span data-k="tPrice">Price</span><span class="red">0 kr</span></div>
+        <div class="row tot"><span data-k="tPrice">Price</span><span class="red" data-k="tPriceV">€0</span></div>
         <div class="row tot"><span data-k="tPitch">Sales pitch</span><span data-k="tNone">None</span></div>
         <a class="stamp" href="#book-call" data-k="tBtn">Book this ticket</a>
+      </div>
+      <div class="bellbox">
+        <button class="bell" type="button" id="bell" aria-label="Ring the bell to book">
+          <span class="rip"></span><span class="rip b"></span>
+          <svg viewBox="0 0 92 72" aria-hidden="true">
+            <defs>
+              <linearGradient id="dg" x1="0" x2="1"><stop offset="0" stop-color="#7d8389"/><stop offset=".35" stop-color="#f4f1ec"/><stop offset=".6" stop-color="#b9bdc1"/><stop offset="1" stop-color="#5b6166"/></linearGradient>
+              <linearGradient id="bg" x1="0" x2="1"><stop offset="0" stop-color="#1d1f22"/><stop offset=".5" stop-color="#3a3e43"/><stop offset="1" stop-color="#1d1f22"/></linearGradient>
+            </defs>
+            <g class="plunger"><rect x="43" y="6" width="6" height="10" rx="1.5" fill="url(#dg)"/><ellipse cx="46" cy="6" rx="7" ry="3" fill="url(#dg)"/></g>
+            <g class="dome"><path d="M14 58 C14 34 28 16 46 16 C64 16 78 34 78 58 Z" fill="url(#dg)"/><path d="M24 50 C26 36 34 26 44 23" stroke="rgba(255,255,255,.7)" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+            <rect x="8" y="57" width="76" height="9" rx="2" fill="url(#bg)"/>
+          </svg>
+        </button>
+        <p><b data-k="bellH">Order up.</b><span data-k="bellP">Ring the bell to book your check.</span></p>
       </div>
     </div>
   </div>
@@ -368,25 +476,27 @@ footer a:hover{color:#fff}
   <div class="wrap">
     <div class="test-head">
       <h2 class="display" data-k="testH">Which plate pays your rent?</h2>
-      <p data-k="testP">Most owners steer by food cost percentage. Pick the dish you'd rather sell 50 of tonight.</p>
+      <p data-k="testP">You were taught to keep food cost low. So here's a simple one. Which of these two would you rather sell 50 of tonight?</p>
     </div>
     <div class="plates">
       <button class="plate" type="button" id="dishA">
         <span class="pm" data-k="dAm">Dish A · Main course</span>
-        <h3 data-k="dAh">Pan-roasted fish, seasonal greens</h3>
-        <div class="nums"><span><b>175 kr</b><span data-k="pPrice">Price</span></span><span><b>35%</b><span data-k="pCost">Food cost</span></span></div>
-        <span class="go" data-k="pick">Pick this one →</span>
+        <h3 data-k="dAh">Wild mushroom risotto, aged parmesan</h3>
+        <div class="nums"><span><b data-k="dAp">€22</b><span data-k="pPrice">Menu price</span></span><span><b>22%</b><span data-k="pCost">Food cost</span></span></div>
+        <span class="tag" data-k="dAt">Textbook food cost</span>
+        <span class="go" data-k="pick">Sell this one →</span>
       </button>
       <button class="plate" type="button" id="dishB">
-        <span class="pm" data-k="dBm">Dish B · Bistro classic</span>
-        <h3 data-k="dBh">House pasta, herb emulsion</h3>
-        <div class="nums"><span><b>95 kr</b><span data-k="pPrice">Price</span></span><span><b>25%</b><span data-k="pCost">Food cost</span></span></div>
-        <span class="go" data-k="pick">Pick this one →</span>
+        <span class="pm" data-k="dBm">Dish B · Main course</span>
+        <h3 data-k="dBh">Dry-aged ribeye, pepper sauce</h3>
+        <div class="nums"><span><b data-k="dBp">€34</b><span data-k="pPrice">Menu price</span></span><span><b>34%</b><span data-k="pCost">Food cost</span></span></div>
+        <span class="tag" data-k="dBt">Over target</span>
+        <span class="go" data-k="pick">Sell this one →</span>
       </button>
     </div>
     <div class="reveal" id="reveal" aria-live="polite">
       <div><h3 id="revH"></h3><p id="revP"></p></div>
-      <div class="kr"><span><b>114 kr</b><span data-k="perA">Kept per plate A</span></span><span><b>71 kr</b><span data-k="perB">Kept per plate B</span></span></div>
+      <div class="kr"><span><b id="kA"></b><span data-k="perA">Risotto keeps</span></span><span><b id="kB"></b><span data-k="perB">Ribeye keeps</span></span></div>
     </div>
   </div>
 </section>
@@ -396,22 +506,45 @@ footer a:hover{color:#fff}
     <div>
       <h2 class="display" data-k="calcH">What are the leaks worth in your place?</h2>
       <p class="sub" data-k="calcP">Move the sliders to match your restaurant. This is an illustration based on common leaks. Your real numbers come from your own menu, and that's what the check is for.</p>
-      <div class="cur" role="group" aria-label="Currency"><button type="button" data-cur="DKK" class="on">DKK</button><button type="button" data-cur="EUR">EUR</button></div>
       <div class="sl"><label for="sCov"><span data-k="lCov">Covers per day</span><output id="oCov">80</output></label><input id="sCov" type="range" min="30" max="300" step="5" value="80"></div>
-      <div class="sl"><label for="sChk"><span data-k="lChk">Average spend per guest</span><output id="oChk">285 kr</output></label><input id="sChk" type="range" min="120" max="900" step="5" value="285"></div>
+      <div class="sl"><label for="sChk"><span data-k="lChk">Average spend per guest</span><output id="oChk"></output></label><input id="sChk" type="range" min="120" max="900" step="5" value="285"></div>
       <div class="sl"><label for="sFc"><span data-k="lFc">Food cost today</span><output id="oFc">33%</output></label><input id="sFc" type="range" min="24" max="42" step="1" value="33"></div>
     </div>
-    <div class="receipt">
+    <div class="receipt" id="receipt">
       <div class="t-head"><span data-k="rHead">Monthly leak report</span><span data-k="rDays">22 service days</span></div>
       <div class="hr"></div>
       <div class="line"><b data-k="r1">Spend per guest</b><span class="amt" id="a1"></span><small id="r1s"></small></div>
-      <div class="line"><b data-k="r2">Portion & ordering drift</b><span class="amt" id="a2"></span><small data-k="r2s">Winning back 2.5% of revenue lost to drift in prep and ordering.</small></div>
+      <div class="line"><b data-k="r2">Portion & ordering drift</b><span class="amt" id="a2"></span><small data-k="r2s">Winning back 2.5% of revenue lost to drift in prep, portions and ordering.</small></div>
       <div class="line"><b data-k="r3">Menu mix</b><span class="amt" id="a3"></span><small id="r3s"></small></div>
       <div class="hr"></div>
       <div class="total"><span data-k="rTot">Possible per month</span><b id="aT"></b></div>
       <div class="yr" id="aY"></div>
-      <a class="btn" href="#book-call"><span data-k="rCta">Check it on my real menu</span> <span class="arr">→</span></a>
+      <a class="btn" href="#book-call"><span data-k="rCta">Check it on my real menu</span><span class="arr">→</span></a>
       <p class="fine" data-k="fine">Illustration only, not a promise. Assumptions are shown on each line.</p>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="wrap">
+    <div class="work-head">
+      <h2 class="display" data-k="workH">What I actually work on.</h2>
+      <p data-k="workP">Finances, leadership and daily operations. The whole business, not just the spreadsheet. For restaurants, cafés and hotels.</p>
+    </div>
+    <div class="areas">
+      <div class="area"><span class="n">01</span><h3 data-k="w1h">Numbers & pricing</h3><p class="hook" data-k="w1k">Do you know what each dish puts in the register?</p><p data-k="w1p">Costing every dish, pricing on contribution margin instead of gut feeling, food cost and cost control. Clients get my own costing and accounting tool.</p></div>
+      <div class="area"><span class="n">02</span><h3 data-k="w2h">Menu psychology</h3><p class="hook" data-k="w2k">Your menu is your best salesperson. Or your worst.</p><p data-k="w2p">Menu engineering: which dishes to push, where they sit on the card and how to guide guests to a better choice for them and for you.</p></div>
+      <div class="area"><span class="n">03</span><h3 data-k="w3h">Guests</h3><p class="hook" data-k="w3k">Two similar places on a Tuesday night. One has people waiting.</p><p data-k="w3p">How guests discover you, remember you and choose you. Guest journey, your ideal guest and a marketing rhythm you can keep. No dancing on Instagram required.</p></div>
+      <div class="area"><span class="n">04</span><h3 data-k="w4h">Kitchen & people</h3><p class="hook" data-k="w4k">Fewer hours, more effect.</p><p data-k="w4p">Efficient kitchen operations, lean processes, leadership and keeping your good staff. From a certified lean consultant who has stood in the kitchen himself.</p></div>
+    </div>
+    <div class="ways">
+      <span class="mono" data-k="waysK">Ways to work with me</span>
+      <ul>
+        <li data-k="wy1">1:1 mentoring & coaching</li>
+        <li data-k="wy2">Online course with coaching</li>
+        <li data-k="wy3">Customer Magnet Masterclass</li>
+        <li data-k="wy4">The book</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -420,14 +553,15 @@ footer a:hover{color:#fff}
   <div class="wrap who-grid">
     <div>
       <h2 class="display" data-k="whoH">Who's on the pass.</h2>
-      <p class="bio" data-k="bio">I grew up on a traditional kro on Fyn and I've worked in hospitality my whole life. Today I help restaurant, café and hotel owners get control of their finances, their leadership and their daily operations. In plain language, at eye level, with no bloated courses.</p>
+      <p class="bio" data-k="bio">I grew up on a traditional kro on Fyn and I've worked in hospitality my whole life, as a chef, a leader and a manager. Today I help restaurant, café and hotel owners get a clear view of their whole business. In plain language, at eye level.</p>
+      <p class="said" data-k="said">"He doesn't just advise on numbers, but on people too."<span>A client, about working with Bent</span></p>
     </div>
     <dl class="spec">
-      <div><dt data-k="k1">Kitchens</dt><dd data-k="v1">Chef in 1 to 3 star Michelin kitchens</dd></div>
+      <div><dt data-k="k1">Kitchens</dt><dd><span class="stars" aria-label="1 to 3 Michelin stars">★★★</span> <span data-k="v1">Chef in 1 to 3 star Michelin kitchens</span></dd></div>
       <div><dt data-k="k2">Hospitality</dt><dd data-k="v2">25+ years, across 7 countries</dd></div>
-      <div><dt data-k="k3">Consulting</dt><dd data-k="v3">Restaurants and hotels, 8+ years</dd></div>
+      <div><dt data-k="k3">Consulting</dt><dd data-k="v3">Restaurant and hotel consultant, 8+ years</dd></div>
       <div><dt data-k="k4">Education</dt><dd data-k="v4">Executive MBA, London. BA in Nutrition & Health</dd></div>
-      <div><dt data-k="k5">Method</dt><dd data-k="v5">Certified project manager, lean consultant and coach</dd></div>
+      <div><dt data-k="k5">Method</dt><dd data-k="v5">Certified project manager, lean consultant, life and business coach</dd></div>
       <div><dt data-k="k6">Author</dt><dd><em>Opskriften på Succes i Restaurationsbranchen</em> (2024)</dd></div>
     </dl>
   </div>
@@ -435,12 +569,12 @@ footer a:hover{color:#fff}
 
 <section class="proof">
   <div class="wrap">
-    <span class="mono" data-k="proofK">From Bent's clients</span>
-    <p class="q1" data-k="q1">"I was guessing when pricing my items, and I wasn't sure if I was even making money. With Bent's help I learned to calculate my products and offers correctly. It gave me a huge peace of mind and a solid basis for making decisions."</p>
-    <p class="att" data-k="a1t">Café owner</p>
+    <span class="mono" data-k="proofK">From my clients</span>
+    <p class="q1" data-k="q1">"I was groping in the dark when pricing my items, and I wasn't sure if I was even making money. With Bent's course and help I got his accounting tool and learned to calculate my products and offers correctly. It gave me huge peace of mind and a solid basis for my decisions."</p>
+    <p class="att">Maria · Café Marias</p>
     <div class="q2wrap">
       <p class="att" data-k="a2t">New restaurant owner</p>
-      <p class="q2" data-k="q2">"I had never been a boss before. Bent has not only helped me get the finances under control, but also to get a more sustainable everyday life. Today I work fewer hours, but with greater effect."</p>
+      <p class="q2" data-k="q2">"I had never been a boss before. I started holding staff meetings where we found solutions together, and it lifted both the mood and the teamwork. Bent has not only helped me get the finances under control, but also to get a more sustainable everyday life. Today I work fewer hours, but with greater effect."</p>
     </div>
   </div>
 </section>
@@ -448,21 +582,22 @@ footer a:hover{color:#fff}
 <section class="book" id="signed-book">
   <div class="wrap book-grid">
     <div class="cover">
-      <img src="assets/book-cover.webp" alt="Opskriften på Succes i Restaurationsbranchen by Bent Andreasen" width="564" height="800">
+      <div class="bk3d"><img src="assets/book-cover.webp" alt="Opskriften på Succes i Restaurationsbranchen by Bent Andreasen" width="564" height="800"></div>
       <span class="sig" data-k="sig">Signed by Bent</span>
     </div>
     <div>
       <span class="mono k" data-k="bookK">The book</span>
-      <h2 class="display" data-k="bookH">Order a signed copy directly from Bent.</h2>
-      <p class="sub" data-k="bookP"><em>Opskriften på Succes i Restaurationsbranchen.</em> Menu psychology, pricing, cost control and keeping good staff. Bent has copies at home. He signs yours and posts it. You only cover the shipping.</p>
+      <h2 class="display" data-k="bookH">Order a signed copy directly from me.</h2>
+      <p class="sub" data-k="bookP"><em>Opskriften på Succes i Restaurationsbranchen.</em> Menu psychology, pricing, cost control, efficient kitchen operations, finding your ideal guest and keeping good staff. I have copies at home. I'll sign yours and post it. You only cover the shipping.</p>
+      <p class="facts" data-k="bookF">160 pages · Danish · English edition: The Art of a Thriving Restaurant</p>
       <form class="form" id="bookForm" novalidate>
         <div class="f"><label for="b-name" data-k="fName">Your name</label><input id="b-name" required autocomplete="name"></div>
         <div class="f"><label for="b-email" data-k="fEmail">Email</label><input id="b-email" type="email" required autocomplete="email"></div>
         <div class="f full"><label for="b-addr" data-k="fAddr">Delivery address</label><input id="b-addr" required autocomplete="street-address"></div>
         <div class="f"><label for="b-phone" data-k="fPhone">Phone for MobilePay (optional)</label><input id="b-phone" type="tel" autocomplete="tel"></div>
         <div class="f"><label for="b-qty" data-k="fQty">Copies</label><select id="b-qty"><option>1</option><option>2</option><option>3</option><option>5</option><option>10</option></select></div>
-        <button class="btn" type="submit"><span data-k="bBtn">Order my signed copy</span> <span class="arr">→</span></button>
-        <p class="note" data-k="bNote">You pay nothing on this page. Bent replies with the shipping cost and how to pay.</p>
+        <button class="btn" type="submit"><span data-k="bBtn">Order my signed copy</span><span class="arr">→</span></button>
+        <p class="note" data-k="bNote">You pay nothing on this page. I'll reply with the shipping cost and how to pay.</p>
         <p class="ok" id="bookOk"></p>
       </form>
     </div>
@@ -473,11 +608,11 @@ footer a:hover{color:#fff}
   <div class="wrap faq-grid">
     <h2 class="display" data-k="faqH">Straight answers.</h2>
     <div>
-      <details><summary data-k="fq1">Is the check really free?</summary><p data-k="fa1">Yes. 20 minutes with Bent, no cost. If working together makes sense afterwards, he'll tell you how. If not, you still leave with a clear first fix.</p></details>
-      <details><summary data-k="fq2">Will I get a sales pitch?</summary><p data-k="fa2">No. The call is about your menu and your numbers. Bent goes through them with you and tells you what he sees.</p></details>
+      <details><summary data-k="fq1">Is the check really free?</summary><p data-k="fa1">Yes. 20 minutes with me, no cost. If working together makes sense afterwards, I'll tell you how. If not, you still leave with a clear first fix.</p></details>
+      <details><summary data-k="fq2">Will I get a sales pitch?</summary><p data-k="fa2">No. The call is about your menu and your numbers. I go through them with you and tell you what I see.</p></details>
       <details><summary data-k="fq3">What do I need to have ready?</summary><p data-k="fa3">Your current menu with prices, and last month's food cost if you know it. That's enough to start.</p></details>
       <details><summary data-k="fq4">We're busy. Isn't that enough?</summary><p data-k="fa4">Busy tables don't guarantee a healthy bottom line. Pricing, portions, drift and the dishes your guests choose decide how much of the revenue you actually keep.</p></details>
-      <details><summary data-k="fq5">Do you work with hotels too?</summary><p data-k="fa5">Yes. Bent has worked as a restaurant and hotel consultant for more than 8 years.</p></details>
+      <details><summary data-k="fq5">Do you work with hotels too?</summary><p data-k="fa5">Yes. I've worked as a restaurant and hotel consultant for more than 8 years, across restaurants, cafés and hotel food and beverage.</p></details>
       <details><summary data-k="fq6">Danish or English?</summary><p data-k="fa6">Both. Say which you prefer when you book.</p></details>
     </div>
   </div>
@@ -487,7 +622,7 @@ footer a:hover{color:#fff}
   <div class="wrap booking-grid">
     <div>
       <h2 class="display" data-k="bkH">Put your menu on the pass.</h2>
-      <p class="sub" data-k="bkP">Send your details and Bent gets back to you personally to agree a time. Have your menu and last month's food cost ready.</p>
+      <p class="sub" data-k="bkP">Send your details and I'll get back to you personally to agree a time. Have your menu and last month's food cost ready.</p>
       <div class="est"><span id="estLine"></span><b id="estVal"></b></div>
       <div class="contact">
         <span class="mono" data-k="talk">Rather talk?</span>
@@ -502,8 +637,8 @@ footer a:hover{color:#fff}
       <div class="f"><label for="f-email" data-k="fEmail">Email</label><input id="f-email" type="email" required autocomplete="email"></div>
       <div class="f"><label for="f-city" data-k="fCity">City</label><input id="f-city" autocomplete="address-level2"></div>
       <div class="f full"><label for="f-msg" data-k="fMsg">Biggest headache right now (optional)</label><textarea id="f-msg" rows="4"></textarea></div>
-      <button class="btn" type="submit"><span data-k="fBtn">Book my free 20-min check</span> <span class="arr">→</span></button>
-      <p class="note" data-k="fNote">Free, 1-on-1, no obligation. Bent replies personally.</p>
+      <button class="btn" type="submit"><span data-k="fBtn">Book my free 20-min check</span><span class="arr">→</span></button>
+      <p class="note" data-k="fNote">Free, 1-on-1, no obligation. I reply personally.</p>
       <p class="ok" id="checkOk"></p>
     </form>
   </div>
@@ -514,85 +649,115 @@ footer a:hover{color:#fff}
   <div class="wrap">
     <span>© Bent Andreasen · Food & People Potential</span>
     <nav>
+      <a href="#signed-book" data-k="fBook">Signed book</a>
       <a href="https://www.instagram.com/bentandreasen/" rel="noopener">Instagram</a>
       <a href="https://www.facebook.com/foodandpeoplepotential/" rel="noopener">Facebook</a>
       <a href="https://www.goodreads.com/author/list/7780857.Bent_Andreasen" rel="noopener">Goodreads</a>
-      <a href="https://bogshop.bod.dk/opskriften-pa-succes-i-restaurationsbranchen-bent-andreasen-9788743058281" rel="noopener" data-k="bod">The book on BoD</a>
     </nav>
   </div>
 </footer>
 
 <div class="mbar" id="mbar">
   <a class="btn" href="#book-call" data-k="mCta">Book free 20-min check</a>
-  <a class="call" href="tel:+4524257050" aria-label="Call Bent" data-k="mCall">Call</a>
+  <a class="call" href="tel:+4524257050" data-k="mCall">Call</a>
 </div>
 
+<aside class="pop" id="pop" aria-label="Signed book offer" aria-hidden="true">
+  <img src="assets/book-cover.webp" alt="" width="564" height="800">
+  <div>
+    <h4 data-k="popH">A signed copy, straight from me.</h4>
+    <p data-k="popP">My book on pricing, menu psychology and keeping good staff. I sign it and post it. You only cover shipping.</p>
+    <a class="btn" href="#signed-book" id="popGo"><span data-k="popB">Get my signed copy</span><span class="arr">→</span></a>
+  </div>
+  <button class="x" type="button" id="popX" aria-label="Close">×</button>
+</aside>
 <script>
 (function(){
   // Paste a MobilePay / Stripe / Revolut payment link here to open payment after the order email opens.
   var BOOK_PAYMENT_LINK = "";
 
   var DA = {
-    tag:"Profit i restauranter & hoteller", navCta:"Gratis 20-min tjek",
+    tag:"Profit i restauranter & hoteller", navCheck:"Tjekket", navWork:"Det gør jeg", navBook:"Bogen", navCta:"Gratis 20-min tjek",
     kicker:"Til ejere af restauranter, caféer & hoteller",
-    h1:'Fuldt hus.<span class="red">Tom bundlinje.</span>',
-    lead:'Jeg har lavet mad i 1 til 3 stjernede Michelin-køkkener og lært at læse et regnskab, som jeg læser en prepliste. <strong>Giv mig 20 minutter og dit menukort.</strong> Så viser jeg dig, hvor pengene forsvinder ud ad bagdøren, og hvad du skal rette først.',
-    cta:"Book det gratis 20-min tjek", call:"Eller ring", terms:"Gratis · 1-til-1 · Dansk eller engelsk · Intet salg",
-    capRole:"Kok · Executive MBA · Forfatter",
-    passH:"Intet forlader et godt køkken uden om passet.",
-    passP:"Hver tallerken bliver tjekket, før den går ud. Dine penge gør sjældent. I de fleste travle restauranter siver marginen ud tre stille steder, hver eneste aften.",
-    l1h:"Priser sat på mavefornemmelse", l1p:"Retter prissat så de ser rigtige ud ved siden af konkurrenten, ikke efter hvad de reelt koster at sende ud.",
-    l2h:"Portioner og indkøb der glider", l2p:"Lidt mere på hver tallerken, lidt mere i hver bestilling. Ingen opdager det, før måneden lukkes.",
-    l3h:"Et menukort der sælger de forkerte retter", l3p:"Gæsterne bestiller det, menukortet skubber dem hen imod. Ofte er det retten, du tjener mindst på.",
+    h1:'<span>Fuldt hus.</span><span class="red">Tom bundlinje.</span>',
+    lead:'Jeg er vokset op på en kro på Fyn, har lavet mad i 1 til 3 stjernede Michelin-køkkener og har en Executive MBA fra London. <strong>Giv mig 20 minutter og dit menukort.</strong> Så viser jeg dig, hvor pengene forsvinder ud ad bagdøren, og hvad du skal rette først.',
+    cta:"Book det gratis 20-min tjek", call:"Eller ring", terms:"Gratis · 1-til-1 med mig · Dansk eller engelsk · Intet salg",
+    capRole:"Michelin-kok · Executive MBA · Forfatter",
+    passH:"Intet forlader et godt køkken uden at blive tjekket.",
+    passP:"Hver tallerken bliver tjekket ved passet, før den går ud. Dine penge bliver sjældent. I de fleste travle restauranter siver marginen ud tre stille steder, hver eneste aften.",
+    l1h:"Priser sat på mavefornemmelse", l1p:"Retter prissat så de ser rigtige ud ved siden af stedet overfor, ikke efter hvad de reelt lægger i kassen efter vareforbrug.",
+    l2h:"Portioner og indkøb der glider", l2p:"Lidt mere på hver tallerken, lidt mere i hver bestilling, lidt mere i skraldespanden. Ingen opdager det, før måneden lukkes.",
+    l3h:"Et menukort der sælger de forkerte retter", l3p:"Gæsterne bestiller det, menukortet styrer dem hen imod. Ofte er det retten med den pæneste vareforbrugsprocent og det dårligste dækningsbidrag.",
     offK:"Tilbuddet", offH:"Menu & Margin Tjekket.",
-    offP:"20 minutter. Gratis. Dit menukort og dine tal på bordet, og en kok der selv har styret regnskabet, som siger lige ud, hvad han ser.",
-    s1h:"Send forespørgslen", s1p:"Brug den korte formular eller ring. Fortæl lidt om dit sted.",
-    s2h:"Vi går dit menukort igennem", s2p:"Priser, råvareforbrug og retternes mix. Jeg stiller de spørgsmål, der finder hullerne.",
+    offP:"20 minutter, gratis, med mig personligt. Dit menukort og dine tal på bordet, og en kok der selv har styret regnskabet, som siger lige ud, hvad han ser.",
+    s1h:"Send forespørgslen", s1p:"Brug den korte formular eller ring til mig. Fortæl lidt om dit sted.",
+    s2h:"Vi går dit menukort igennem", s2p:"Priser, vareforbrug, dækningsbidrag pr. ret og hvordan menukortet styrer dine gæster.",
     s3h:"Du går derfra med første fix", s3p:"Hvor marginen forsvinder hen, og hvad du skal ændre først. Hvad du gør bagefter, bestemmer du.",
-    promise:'Intet salg. Giver det mening at arbejde sammen, fortæller jeg hvordan. Gør det ikke, går du stadig derfra med dit første fix.<span>Bents løfte ved hvert tjek</span>',
-    tBig:"Menu & Margin<br>Tjek", tOrder:"Bon", tTime:"20 min", tTable:"Bord", tTableV:"Dig + Bent", tLang:"Sprog",
+    promise:'Intet salg. Giver det mening at arbejde sammen, fortæller jeg hvordan. Gør det ikke, går du stadig derfra med dit første fix.<span>Mit løfte ved hvert tjek</span>',
+    tBig:"Menu & Margin<br>Tjek", tOrder:"Bon", tTable:"Bord", tTableV:"Dig + Bent", tLang:"Sprog",
     tBring:"Medbring", b1:"Menukort med priser", b2:"Sidste måneds vareforbrug", b3:"Din største hovedpine",
     tGet:"Du går med", g1:"Hvor marginen siver ud", g2:"Første fix, og hvorfor", g3:"Et ærligt svar",
-    tPrice:"Pris", tPitch:"Salgstale", tNone:"Ingen", tBtn:"Book denne bon",
+    tPrice:"Pris", tPriceV:"0 kr", tPitch:"Salgstale", tNone:"Ingen", tBtn:"Book denne bon",
+    bellH:"Bestilling klar.", bellP:"Ring med klokken for at booke dit tjek.",
     testH:"Hvilken tallerken betaler huslejen?",
-    testP:"De fleste ejere styrer efter vareforbrug i procent. Vælg den ret, du helst vil sælge 50 af i aften.",
-    dAm:"Ret A · Hovedret", dAh:"Pandestegt fisk, sæsonens grønt", dBm:"Ret B · Bistro-klassiker", dBh:"Husets pasta, urteemulsion",
-    pPrice:"Pris", pCost:"Vareforbrug", pick:"Vælg denne →", perA:"Tilbage pr. tallerken A", perB:"Tilbage pr. tallerken B",
+    testP:"Du har lært at holde vareforbruget nede. Så her er en nem en. Hvilken af de to vil du helst sælge 50 af i aften?",
+    dAm:"Ret A · Hovedret", dAh:"Svamperisotto, lagret parmesan", dAp:"165 kr", dAt:"Lærebogs-vareforbrug",
+    dBm:"Ret B · Hovedret", dBh:"Dry-aged ribeye, pebersauce", dBp:"255 kr", dBt:"Over målet",
+    pPrice:"Menupris", pCost:"Vareforbrug", pick:"Sælg denne →", perA:"Risotto efterlader", perB:"Ribeye efterlader",
     calcH:"Hvad er hullerne værd hos dig?",
     calcP:"Flyt skyderne, så de passer til din restaurant. Det er en illustration baseret på typiske huller. Dine rigtige tal kommer fra dit eget menukort, og det er det, tjekket er til.",
     lCov:"Kuverter pr. dag", lChk:"Gennemsnitligt forbrug pr. gæst", lFc:"Vareforbrug i dag",
     rHead:"Månedlig læk-rapport", rDays:"22 servicedage", r1:"Forbrug pr. gæst", r2:"Portion- & indkøbsdrift",
-    r2s:"Vind 2,5 % af omsætningen tilbage, som forsvinder i prep og indkøb.", r3:"Menu-mix",
+    r2s:"Vind 2,5 % af omsætningen tilbage, som forsvinder i prep, portioner og indkøb.", r3:"Menu-mix",
     rTot:"Muligt pr. måned", rCta:"Tjek det på mit rigtige menukort", fine:"Kun en illustration, ikke et løfte. Antagelserne står ved hver linje.",
+    workH:"Det arbejder jeg faktisk med.", workP:"Økonomi, ledelse og daglig drift. Hele forretningen, ikke kun regnearket. For restauranter, caféer og hoteller.",
+    w1h:"Tal & prissætning", w1k:"Ved du, hvad hver ret lægger i kassen?", w1p:"Kalkulation af hver ret, prissætning efter dækningsbidrag i stedet for mavefornemmelse, vareforbrug og omkostningsstyring. Mine kunder får mit eget kalkulations- og regnskabsværktøj.",
+    w2h:"Menupsykologi", w2k:"Dit menukort er din bedste sælger. Eller din værste.", w2p:"Menu engineering: hvilke retter du skal skubbe, hvor de står på kortet, og hvordan du guider gæsten til et bedre valg for både gæsten og dig.",
+    w3h:"Gæster", w3k:"To ens steder en tirsdag aften. Det ene har kø.", w3p:"Hvordan gæster opdager dig, husker dig og vælger dig. Gæsterejsen, din ideelle gæst og en markedsføringsrytme, du kan holde. Ingen dans på Instagram påkrævet.",
+    w4h:"Køkken & mennesker", w4k:"Færre timer, større effekt.", w4p:"Effektiv køkkendrift, lean processer, ledelse og at holde på dine dygtige medarbejdere. Fra en certificeret lean-konsulent, der selv har stået i køkkenet.",
+    waysK:"Sådan kan vi arbejde sammen", wy1:"1:1 mentorskab & coaching", wy2:"Onlinekursus med coaching", wy3:"Customer Magnet Masterclass", wy4:"Bogen",
     whoH:"Hvem står på passet.",
-    bio:"Jeg er vokset op på en traditionel kro på Fyn og har arbejdet i branchen hele mit liv. I dag hjælper jeg ejere af restauranter, caféer og hoteller med at få styr på økonomi, ledelse og drift. I et sprog alle forstår, i øjenhøjde, og uden oppustede kurser.",
-    k1:"Køkkener", v1:"Kok i 1 til 3 stjernede Michelin-køkkener", k2:"Branchen", v2:"25+ år, i 7 lande", k3:"Rådgivning", v3:"Restauranter og hoteller, 8+ år",
-    k4:"Uddannelse", v4:"Executive MBA, London. BA i Ernæring & Sundhed", k5:"Metode", v5:"Certificeret projektleder, lean-konsulent og coach", k6:"Forfatter",
-    proofK:"Fra Bents kunder",
-    q1:"\u201ENår jeg prissatte mine varer, gættede jeg, og jeg var ikke sikker på, om jeg overhovedet tjente penge. Med Bents hjælp lærte jeg at regne mine produkter og tilbud rigtigt ud. Det gav mig en enorm ro og et solidt grundlag for mine beslutninger.\u201C",
-    a1t:"Café-ejer", a2t:"Ny restaurantejer",
-    q2:"\u201EJeg havde aldrig været chef før. Bent har ikke kun hjulpet mig med at få styr på økonomien, men også med at få en mere bæredygtig hverdag. I dag arbejder jeg færre timer, men med større effekt.\u201C",
-    sig:"Signeret af Bent", bookK:"Bogen", bookH:"Bestil et signeret eksemplar direkte fra Bent.",
-    bookP:"<em>Opskriften på Succes i Restaurationsbranchen.</em> Menupsykologi, prissætning, omkostningsstyring og at holde på gode medarbejdere. Bent har eksemplarer derhjemme. Han signerer dit og sender det. Du betaler kun forsendelsen.",
+    bio:"Jeg er vokset op på en traditionel kro på Fyn og har arbejdet i branchen hele mit liv, som kok, leder og manager. I dag hjælper jeg ejere af restauranter, caféer og hoteller med at få overblik over hele forretningen. I et sprog alle forstår, i øjenhøjde.",
+    said:"\u201EHan rådgiver ikke kun om tal, men også om mennesker.\u201C<span>En kunde om samarbejdet med Bent</span>",
+    k1:"Køkkener", v1:"Kok i 1 til 3 stjernede Michelin-køkkener", k2:"Branchen", v2:"25+ år, i 7 lande", k3:"Rådgivning", v3:"Restaurant- og hotelkonsulent, 8+ år",
+    k4:"Uddannelse", v4:"Executive MBA, London. BA i Ernæring & Sundhed", k5:"Metode", v5:"Certificeret projektleder, lean-konsulent, life- og business coach", k6:"Forfatter",
+    proofK:"Fra mine kunder",
+    q1:"\u201EJeg famlede i blinde, når jeg skulle prissætte mine varer, og jeg var usikker på, om jeg overhovedet tjente penge. Med Bents kursus og hjælp fik jeg adgang til hans regnskabsværktøj og lærte at regne korrekt på mine produkter og tilbud. Det gav mig en kæmpe ro i maven og et solidt grundlag at træffe beslutninger ud fra.\u201C",
+    a2t:"Ny restaurantejer",
+    q2:"\u201EJeg havde aldrig prøvet at være chef før. Jeg begyndte at holde personalemøder, hvor vi sammen fandt løsninger, og det løftede både stemningen og samarbejdet. Bent har ikke blot hjulpet mig med at få styr på økonomien, men også med at få en mere bæredygtig hverdag. I dag arbejder jeg færre timer, men med større effekt.\u201C",
+    sig:"Signeret af Bent", bookK:"Bogen", bookH:"Bestil et signeret eksemplar direkte fra mig.",
+    bookP:"<em>Opskriften på Succes i Restaurationsbranchen.</em> Menupsykologi, prissætning, omkostningsstyring, effektiv køkkendrift, at finde din ideelle gæst og at holde på gode medarbejdere. Jeg har eksemplarer derhjemme. Jeg signerer dit og sender det. Du betaler kun forsendelsen.",
+    bookF:"160 sider · Dansk · Engelsk udgave: The Art of a Thriving Restaurant",
     fName:"Dit navn", fEmail:"E-mail", fAddr:"Leveringsadresse", fPhone:"Telefon til MobilePay (valgfrit)", fQty:"Antal",
-    bBtn:"Bestil mit signerede eksemplar", bNote:"Du betaler intet på denne side. Bent svarer med fragtprisen, og hvordan du betaler.",
+    bBtn:"Bestil mit signerede eksemplar", bNote:"Du betaler intet på denne side. Jeg svarer med fragtprisen, og hvordan du betaler.",
     faqH:"Lige svar.",
-    fq1:"Er tjekket virkelig gratis?", fa1:"Ja. 20 minutter med Bent, uden omkostninger. Giver det mening at arbejde sammen bagefter, fortæller han hvordan. Hvis ikke, går du stadig derfra med et klart første fix.",
-    fq2:"Får jeg en salgstale?", fa2:"Nej. Samtalen handler om dit menukort og dine tal. Bent går dem igennem med dig og siger, hvad han ser.",
+    fq1:"Er tjekket virkelig gratis?", fa1:"Ja. 20 minutter med mig, uden omkostninger. Giver det mening at arbejde sammen bagefter, fortæller jeg hvordan. Hvis ikke, går du stadig derfra med et klart første fix.",
+    fq2:"Får jeg en salgstale?", fa2:"Nej. Samtalen handler om dit menukort og dine tal. Jeg går dem igennem med dig og siger, hvad jeg ser.",
     fq3:"Hvad skal jeg have klar?", fa3:"Dit nuværende menukort med priser, og sidste måneds vareforbrug, hvis du kender det. Det er nok til at starte.",
     fq4:"Vi har travlt. Er det ikke nok?", fa4:"Fyldte borde er ingen garanti for en sund bundlinje. Priser, portioner, drift og de retter gæsterne vælger, afgør hvor meget af omsætningen du faktisk beholder.",
-    fq5:"Arbejder du også med hoteller?", fa5:"Ja. Bent har arbejdet som restaurant- og hotelkonsulent i mere end 8 år.",
+    fq5:"Arbejder du også med hoteller?", fa5:"Ja. Jeg har arbejdet som restaurant- og hotelkonsulent i mere end 8 år, med restauranter, caféer og hotellernes food & beverage.",
     fq6:"Dansk eller engelsk?", fa6:"Begge dele. Sig hvad du foretrækker, når du booker.",
-    bkH:"Læg dit menukort på passet.", bkP:"Send dine oplysninger, så vender Bent personligt tilbage for at aftale et tidspunkt. Hav dit menukort og sidste måneds vareforbrug klar.",
+    bkH:"Læg dit menukort på passet.", bkP:"Send dine oplysninger, så vender jeg personligt tilbage for at aftale et tidspunkt. Hav dit menukort og sidste måneds vareforbrug klar.",
     talk:"Vil du hellere snakke?", fVenue:"Restaurant, café eller hotel", fCity:"By", fMsg:"Største hovedpine lige nu (valgfrit)",
-    fBtn:"Book mit gratis 20-min tjek", fNote:"Gratis, 1-til-1, uforpligtende. Bent svarer personligt.",
-    bod:"Bogen hos BoD", mCta:"Book gratis 20-min tjek", mCall:"Ring"
+    fBtn:"Book mit gratis 20-min tjek", fNote:"Gratis, 1-til-1, uforpligtende. Jeg svarer personligt.",
+    fBook:"Signeret bog", mCta:"Book gratis 20-min tjek", mCall:"Ring",
+    popH:"Et signeret eksemplar, direkte fra mig.", popP:"Min bog om prissætning, menupsykologi og at holde på gode folk. Jeg signerer og sender den. Du betaler kun fragten.", popB:"Få mit signerede eksemplar"
   };
   var EN = {};
   var els = document.querySelectorAll("[data-k]");
   els.forEach(function(el){ EN[el.getAttribute("data-k")] = el.innerHTML; });
-  var st = { lang:"en", cur:"DKK" };
-  var RATE = { DKK:1, EUR:1/7.46 };
+  var st = { lang:"en" };
+  function cur(){ return st.lang === "da" ? "DKK" : "EUR"; }
+  function loc(){ return st.lang === "da" ? "da-DK" : "en-GB"; }
+  function money(dkk, dec){
+    var v = cur() === "EUR" ? dkk / 7.46 : dkk;
+    var s = v.toLocaleString(loc(), { minimumFractionDigits: dec || 0, maximumFractionDigits: dec || 0 });
+    return cur() === "DKK" ? s + " kr" : "€" + s;
+  }
+  function native(v, dec){ // value already in the active currency
+    var s = v.toLocaleString(loc(), { minimumFractionDigits: dec || 0, maximumFractionDigits: dec || 0 });
+    return cur() === "DKK" ? s + " kr" : "€" + s;
+  }
 
   function setLang(l){
     st.lang = l; document.documentElement.lang = l;
@@ -604,17 +769,13 @@ footer a:hover{color:#fff}
   }
   document.querySelectorAll("[data-lang]").forEach(function(b){ b.addEventListener("click", function(){ setLang(b.dataset.lang); }); });
 
-  function money(dkk){
-    var v = Math.round(dkk * RATE[st.cur]);
-    var s = v.toLocaleString(st.lang === "da" ? "da-DK" : "en-GB");
-    return st.cur === "DKK" ? s + " kr" : "€" + s;
-  }
   var sCov = document.getElementById("sCov"), sChk = document.getElementById("sChk"), sFc = document.getElementById("sFc");
   var T = {};
   function calc(){
     var cov = +sCov.value, chk = +sChk.value, fc = +sFc.value, days = 22;
     var up = cov * 20 * days, drift = cov * chk * days * 0.025, mix = cov * 0.15 * days * 30, tot = up + drift + mix;
     T = { cov:cov, chk:chk, fc:fc, tot:tot };
+    var da = st.lang === "da";
     document.getElementById("oCov").textContent = cov;
     document.getElementById("oChk").textContent = money(chk);
     document.getElementById("oFc").textContent = fc + "%";
@@ -622,52 +783,79 @@ footer a:hover{color:#fff}
     document.getElementById("a2").textContent = "+" + money(drift);
     document.getElementById("a3").textContent = "+" + money(mix);
     document.getElementById("aT").textContent = "+" + money(tot);
-    var da = st.lang === "da";
-    document.getElementById("aY").textContent = (da ? "≈ " : "≈ ") + "+" + money(tot * 12) + (da ? " om året" : " a year");
-    document.getElementById("r1s").textContent = da ? "+" + money(20) + " pr. kuvert via timing på gulvet og vin/dessert-rytme. Ingen nye gæster." : "+" + money(20) + " per cover from floor timing and wine/dessert rhythm. No new guests needed.";
+    document.getElementById("aY").textContent = "≈ +" + money(tot * 12) + (da ? " om året" : " a year");
+    document.getElementById("r1s").textContent = da ? "+" + money(20) + " pr. kuvert via timing på gulvet og vin/dessert-rytme. Ingen nye gæster." : "+" + money(20, 2) + " per cover from floor timing and wine/dessert rhythm. No new guests needed.";
     document.getElementById("r3s").textContent = da ? "15 % af gæsterne guidet fra fyld-retter til retter med højere dækningsbidrag (+" + money(30) + ")." : "Guiding 15% of guests from low-margin fillers to higher-contribution dishes (+" + money(30) + ").";
     document.getElementById("estLine").textContent = da ? "Dit estimat: " + cov + " kuverter/dag · " + money(chk) + " pr. gæst · " + fc + "% vareforbrug" : "Your estimate: " + cov + " covers/day · " + money(chk) + " per guest · " + fc + "% food cost";
     document.getElementById("estVal").textContent = "+" + money(tot) + (da ? " / md." : " / month");
   }
   [sCov, sChk, sFc].forEach(function(s){ s.addEventListener("input", calc); });
-  document.querySelectorAll("[data-cur]").forEach(function(b){ b.addEventListener("click", function(){ st.cur = b.dataset.cur; document.querySelectorAll("[data-cur]").forEach(function(x){ x.classList.toggle("on", x === b); }); calc(); }); });
 
   var lastPick = null;
   function reveal(p){
     lastPick = p; var da = st.lang === "da";
+    var pa = da ? 165 : 22, pb = da ? 255 : 34;
+    var ka = pa * 0.78, kb = pb * 0.66, diff = kb - ka, night = diff * 50, month = night * 22;
     document.getElementById("dishA").classList.toggle("pick", p === "A");
     document.getElementById("dishB").classList.toggle("pick", p === "B");
+    document.getElementById("kA").textContent = native(ka, 2);
+    document.getElementById("kB").textContent = native(kb, 2);
+    document.getElementById("kA").parentNode.className = "lose";
     var h = document.getElementById("revH"), t = document.getElementById("revP");
+    var D = native(diff, 2), N = native(night), M = native(month);
     if (p === "A") {
-      h.textContent = da ? "Rigtigt. Du banker kroner, ikke procenter." : "Right. You bank kroner, not percentages.";
-      t.innerHTML = da ? "Ret A har det \u201Edårligste\u201C vareforbrug, men efterlader 43 kr mere pr. tallerken. 50 tallerkener i aften er 2.150 kr. Det er præcis den slags, vi finder på dit menukort. <a href='#book-call'>Book tjekket →</a>" : "Dish A has the \u201Cworse\u201D food cost, but leaves 43 kr more per plate. 50 plates tonight is 2,150 kr. That's exactly the kind of thing we find on your menu. <a href='#book-call'>Book the check →</a>";
+      h.textContent = da ? "Vent, hvad? Den \u201Esikre\u201C ret taber." : "Wait, really? The \u201Csafe\u201D dish loses.";
+      t.innerHTML = da
+        ? "Risottoen har lærebogens vareforbrug på 22 %. Men den efterlader kun " + native(ka, 2) + " pr. tallerken. Ribeyen på 34 % efterlader " + native(kb, 2) + ". Det er <b>" + D + " mindre på hver tallerken</b>, du var glad for at sælge. 50 tallerkener i aften er " + N + ". Over 22 serviceaftener: <b>" + M + " om måneden</b>. Du banker kroner, ikke procenter. <a href='#book-call'>Find dine på 20 minutter →</a>"
+        : "The risotto has the textbook 22% food cost. But it only leaves " + native(ka, 2) + " a plate. The ribeye at 34% leaves " + native(kb, 2) + ". That's <b>" + D + " less on every plate</b> you were happy to sell. 50 plates tonight is " + N + ". Over 22 service nights: <b>" + M + " a month</b>. You bank cash, not percentages. <a href='#book-call'>Find yours in 20 minutes →</a>";
     } else {
-      h.textContent = da ? "Det vælger de fleste. Og det koster." : "Most owners pick B. It costs them.";
-      t.innerHTML = da ? "25 % ser bedre ud på papiret, men Ret A efterlader 43 kr mere pr. tallerken. 50 tallerkener i aften er 2.150 kr, du ikke fik. Du banker kroner, ikke procenter. <a href='#book-call'>Find dine på 20 minutter →</a>" : "25% looks better on paper, but Dish A leaves 43 kr more per plate. 50 plates tonight is 2,150 kr you didn't make. You bank kroner, not percentages. <a href='#book-call'>Find yours in 20 minutes →</a>";
+      h.textContent = da ? "Rigtigt. De fleste vælger forkert her." : "Right. Most owners get this one wrong.";
+      t.innerHTML = da
+        ? "Oplært i vareforbrug i procent vælger de fleste risottoen på 22 %. Men ribeyen efterlader " + native(kb, 2) + " pr. tallerken mod " + native(ka, 2) + ". <b>" + D + " mere hver gang.</b> 50 tallerkener er " + N + " i aften, " + M + " om måneden. Du banker kroner, ikke procenter. <a href='#book-call'>Lad os finde dine →</a>"
+        : "Trained on food cost %, most owners pick the 22% risotto. But the ribeye leaves " + native(kb, 2) + " a plate against " + native(ka, 2) + ". <b>" + D + " more every time.</b> 50 plates is " + N + " tonight, " + M + " a month. You bank cash, not percentages. <a href='#book-call'>Let's find yours →</a>";
     }
     document.getElementById("reveal").classList.add("on");
   }
   document.getElementById("dishA").addEventListener("click", function(){ reveal("A"); });
   document.getElementById("dishB").addEventListener("click", function(){ reveal("B"); });
 
+  // pass bell
+  var ac = null;
+  function ding(){
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      var t0 = ac.currentTime, out = ac.createGain(); out.gain.value = 0.18; out.connect(ac.destination);
+      [[2093,1],[4186,.35],[5274,.18],[6272,.1]].forEach(function(p){
+        var o = ac.createOscillator(), g = ac.createGain();
+        o.type = "sine"; o.frequency.value = p[0];
+        g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(p[1], t0 + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.6 / (1 + p[0] / 4000));
+        o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + 1.8);
+      });
+    } catch (e) {}
+  }
+  var bell = document.getElementById("bell");
+  bell.addEventListener("click", function(){
+    bell.classList.remove("ring"); void bell.offsetWidth; bell.classList.add("ring"); ding();
+    if (navigator.vibrate) navigator.vibrate(12);
+    setTimeout(function(){ document.getElementById("book-call").scrollIntoView({ behavior: motion ? "smooth" : "auto" }); setTimeout(function(){ document.getElementById("f-name").focus({ preventScroll: true }); }, 900); }, 650);
+  });
+
   function v(id){ return document.getElementById(id).value.trim(); }
   document.getElementById("checkForm").addEventListener("submit", function(e){
-    e.preventDefault(); var da = st.lang === "da";
-    if (!v("f-name") || !v("f-email") || !v("f-venue")) { document.getElementById("f-name").reportValidity(); var ok0 = document.getElementById("checkOk"); ok0.textContent = da ? "Udfyld navn, sted og e-mail." : "Please fill in your name, venue and email."; ok0.classList.add("on"); return; }
+    e.preventDefault(); var da = st.lang === "da"; var ok = document.getElementById("checkOk");
+    if (!v("f-name") || !v("f-email") || !v("f-venue")) { ok.textContent = da ? "Udfyld navn, sted og e-mail." : "Please fill in your name, venue and email."; ok.classList.add("on"); return; }
     var lines = [
       (da ? "Navn: " : "Name: ") + v("f-name"), (da ? "Sted: " : "Venue: ") + v("f-venue"), "Email: " + v("f-email"), (da ? "By: " : "City: ") + v("f-city"),
       (da ? "Største hovedpine: " : "Biggest headache: ") + v("f-msg"), "",
       (da ? "Beregner: " : "Calculator: ") + T.cov + (da ? " kuverter/dag, " : " covers/day, ") + money(T.chk) + ", " + T.fc + "% → +" + money(T.tot) + (da ? " / md." : " / month")
     ];
     var subject = (da ? "Menu & Margin Tjek: " : "Menu & Margin Check: ") + v("f-venue");
-    var ok = document.getElementById("checkOk");
     ok.textContent = da ? "Din e-mail til bent@bentandreasen.com åbner nu med dine oplysninger. Tryk bare send. Du kan også ringe på +45 24 25 70 50." : "Your email to bent@bentandreasen.com is opening with your details filled in. Just press send. You can also call +45 24 25 70 50.";
     ok.classList.add("on");
     window.location.href = "mailto:bent@bentandreasen.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
   });
   document.getElementById("bookForm").addEventListener("submit", function(e){
-    e.preventDefault(); var da = st.lang === "da";
-    var ok = document.getElementById("bookOk");
+    e.preventDefault(); var da = st.lang === "da"; var ok = document.getElementById("bookOk");
     if (!v("b-name") || !v("b-email") || !v("b-addr")) { ok.textContent = da ? "Udfyld navn, e-mail og adresse." : "Please fill in your name, email and address."; ok.classList.add("on"); return; }
     var lines = [ (da ? "Navn: " : "Name: ") + v("b-name"), "Email: " + v("b-email"), (da ? "Adresse: " : "Address: ") + v("b-addr"), (da ? "Telefon (MobilePay): " : "Phone (MobilePay): ") + v("b-phone"), (da ? "Antal: " : "Copies: ") + v("b-qty") ];
     var subject = da ? "Signeret bog: " + v("b-name") : "Signed book order: " + v("b-name");
@@ -677,15 +865,67 @@ footer a:hover{color:#fff}
     if (BOOK_PAYMENT_LINK) setTimeout(function(){ window.open(BOOK_PAYMENT_LINK, "_blank", "noopener"); }, 600);
   });
 
-  // sticky mobile CTA: show once hero CTA is gone, hide over booking form
+  // motion
+  var motion = !window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window;
+  if (motion) {
+    document.documentElement.classList.add("js-motion");
+    var groups = [
+      [".pass h2,.test h2,.calc h2,.work h2,.who h2,.faq h2,.book h2,.booking h2,.offer h2", 0],
+      [".pass-head p,.test-head p,.calc .sub,.work-head p,.offer .sub,.who .bio,.who .said,.book .sub,.book .facts,.booking .sub", .12],
+      [".leak", .12], [".steps li", .1], [".promise", 0], [".plate", .12], [".sl", .08], [".area", .1], [".ways", 0],
+      [".spec div", .06], [".q1,.proof .att,.q2wrap", .1], [".cover", 0], ["details", .06], [".est,.contact", .1], [".form .f,.form .btn", .05], [".bellbox", 0], [".proof .mono,.k", 0]
+    ];
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -12% 0px", threshold: 0.08 });
+    groups.forEach(function(g){
+      var seen = new Map();
+      document.querySelectorAll(g[0]).forEach(function(el){
+        if (el.closest(".hero")) return;
+        var p = el.parentNode, i = seen.get(p) || 0; seen.set(p, i + 1);
+        el.classList.add("rv"); if (el.matches(".steps li")) el.classList.add("l");
+        el.style.setProperty("--d", (i * g[1]).toFixed(2) + "s");
+        io.observe(el);
+      });
+    });
+    var tk = document.getElementById("ticket"), ts = document.querySelector(".tshadow");
+    new IntersectionObserver(function(es, o){ if (es[0].isIntersecting) { tk.classList.add("in"); ts.classList.add("in"); o.disconnect(); } }, { threshold: 0.2 }).observe(document.querySelector(".rail"));
+    var rc = document.getElementById("receipt");
+    rc.querySelectorAll(".line,.hr,.total,.yr").forEach(function(el, i){ el.style.setProperty("--d", (0.15 + i * 0.16).toFixed(2) + "s"); });
+    new IntersectionObserver(function(es, o){ if (es[0].isIntersecting) { rc.classList.add("in"); o.disconnect(); } }, { threshold: 0.25 }).observe(rc);
+    // hero portrait depth
+    var img = document.getElementById("heroImg"), ticking = false;
+    function par(){ var y = window.scrollY; if (y < 1200) img.style.transform = "translate3d(0," + (y * 0.18).toFixed(1) + "px,0) scale(" + (1.08 + y * 0.00008).toFixed(4) + ")"; ticking = false; }
+    window.addEventListener("scroll", function(){ if (!ticking) { ticking = true; requestAnimationFrame(par); } }, { passive: true });
+  }
+
+  // sticky mobile CTA
   var bar = document.getElementById("mbar"), heroBtn = document.getElementById("heroCta"), bk = document.getElementById("book-call");
-  var heroGone = false, bkIn = false;
+  var heroGone = false, bkIn = false, bookIn = false;
   function upd(){ bar.classList.toggle("on", heroGone && !bkIn); }
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function(es){ heroGone = !es[0].isIntersecting; upd(); }).observe(heroBtn);
-    new IntersectionObserver(function(es){ bkIn = es[0].isIntersecting; upd(); }, { threshold: 0.15 }).observe(bk);
+    new IntersectionObserver(function(es){ bkIn = es[0].isIntersecting; upd(); hidePopIf(); }, { threshold: 0.1 }).observe(bk);
+    new IntersectionObserver(function(es){ bookIn = es[0].isIntersecting; if (bookIn) { seenBook = true; hidePop(); } }, { threshold: 0.2 }).observe(document.getElementById("signed-book"));
   }
-  calc();
+
+  // signed book slide-up: once per session, after ~50% of the page
+  var pop = document.getElementById("pop"), seenBook = false, popShown = false;
+  var KEY = "bentBookPop";
+  function hidePop(){ pop.classList.remove("on"); pop.setAttribute("aria-hidden", "true"); }
+  function hidePopIf(){ if (bkIn) hidePop(); }
+  function checkPop(){
+    if (popShown || seenBook) return;
+    try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
+    var h = document.documentElement.scrollHeight - innerHeight, p = h > 0 ? scrollY / h : 0;
+    if (p > 0.48 && !bkIn && !bookIn) {
+      popShown = true; pop.classList.add("on"); pop.setAttribute("aria-hidden", "false");
+      try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
+    }
+  }
+  window.addEventListener("scroll", checkPop, { passive: true });
+  document.getElementById("popX").addEventListener("click", hidePop);
+  document.getElementById("popGo").addEventListener("click", hidePop);
+
+  setLang("en");
 })();
 </script>
 </body>
