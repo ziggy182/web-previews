@@ -1,75 +1,176 @@
 <!doctype html>
-<html lang="en">
+<html lang="da">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Bornholm — an island close to everything</title>
-<meta name="description" content="An interactive 3D map of Bornholm: Hammershus, Gudhjem, Østerlars, Almindingen and Dueodde. A concept for Destination Bornholm.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oplev Bornholm i 3D | Bornholms officielle turistguide</title>
+<meta name="description" content="Følg Bornholm fra klipperne ved Hammershus til klitterne ved Dueodde – en interaktiv rejse i 3D fra Bornholms officielle turistguide.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
-<script type="importmap">{"imports":{"three":"./assets/three/three.module.js"}}</script>
+<script type="importmap">{ "imports": { "three": "./assets/three/three.module.js" } }</script>
 </head>
 <body>
-<div id="stage"></div>
-<div class="grade"></div>
-<div id="labels"></div>
-<div class="veil" id="veil"><div class="veil-in"><span class="veil-word">Bornholm</span><span class="veil-sub">Charting the island…</span></div></div>
 
-<header class="top">
-  <a class="brand" href="#" id="home" aria-label="Back to the whole island">
-    <span class="brand-word">Bornholm</span>
-    <span class="brand-sub">Destination Bornholm</span>
-  </a>
-  <div class="light" role="radiogroup" aria-label="Light">
-    <button class="on" data-light="golden" role="radio" aria-checked="true">Golden<span class="hm"> hour</span></button>
-    <button data-light="midsummer" role="radio" aria-checked="false">Midsummer</button>
-    <button data-light="twilight" role="radio" aria-checked="false">Twilight</button>
+<div id="loader" aria-hidden="true">
+  <img src="assets/img/logo.svg" alt="" width="150" height="44">
+  <div class="loader-bar"><span id="loaderFill"></span></div>
+  <p>Henter øen …</p>
+</div>
+
+<header class="site-header">
+  <div class="header-pill">
+    <a class="logo" href="https://www.bornholminfo.dk/" aria-label="Bornholm Info"><img src="assets/img/logo.svg" alt="Bornholm Info" width="150" height="44"></a>
+    <nav class="main-nav" aria-label="Hovedmenu">
+      <a href="https://www.bornholminfo.dk/visit/oplevelser">Se &amp; Opleve</a>
+      <a href="https://www.bornholminfo.dk/visit/kyst-og-natur">Kyst &amp; Natur</a>
+      <a href="https://www.bornholminfo.dk/visit/oeliv">Øliv</a>
+      <a href="https://www.bornholminfo.dk/visit/smagen-af-bornholm">Smag &amp; Sans</a>
+      <a href="https://www.bornholminfo.dk/visit/ferie-paa-bornholm">Rejse &amp; Ferieform</a>
+      <a href="https://www.bornholminfo.dk/explore">Planlæg din tur</a>
+    </nav>
+    <div class="header-tools">
+      <a class="tool tool-text" href="https://www.bornholminfo.dk/">Vores sider <svg viewBox="0 0 24 24" width="14" height="14"><path d="M6 9l6 6 6-6"/></svg></a>
+      <a class="tool" href="https://www.bornholminfo.com/" aria-label="Sprog"><svg viewBox="0 0 24 24" width="16" height="16"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18"/></svg><svg viewBox="0 0 24 24" width="12" height="12"><path d="M6 9l6 6 6-6"/></svg></a>
+      <a class="tool" href="https://www.bornholminfo.dk/" aria-label="Søg"><svg viewBox="0 0 24 24" width="16" height="16"><circle cx="10" cy="10" r="7"/><path d="M21 21l-6-6"/></svg></a>
+    </div>
   </div>
 </header>
 
-<section class="intro" id="intro">
-  <p class="kicker">The official travel guide, reimagined</p>
-  <h1>Bornholm,<br><em>closer than you think.</em></h1>
-  <p class="lede">Rocky coastlines, white sandy beaches and fishing villages, all without long distances. Turn the island, then pick a place to fly in.</p>
-  <div class="intro-ctas">
-    <button class="btn btn-ink" id="startTour">Start with Hammershus</button>
-    <button class="btn btn-line" id="getHere">Getting here</button>
+<canvas id="scene" aria-label="3D-model af Bornholm"></canvas>
+<div id="labels" aria-hidden="true"></div>
+
+<nav class="rail" aria-label="Kapitler">
+  <button data-go="1"><span>Hammershus</span></button>
+  <button data-go="2"><span>Gudhjem</span></button>
+  <button data-go="3"><span>Almindingen</span></button>
+  <button data-go="4"><span>Dueodde</span></button>
+  <button data-go="5"><span>Planlæg</span></button>
+</nav>
+
+<main id="story">
+  <section class="chapter hero" data-idx="0">
+    <div class="hero-inner">
+      <ol class="crumbs"><li><a href="https://www.bornholminfo.dk/">Bornholm</a></li><li>Oplev Bornholm i 3D</li></ol>
+      <p class="kicker">Den officielle rejseguide</p>
+      <h1>Bornholm fra nord til syd</h1>
+      <p class="lede">Rul ned og følg øen fra klipperne ved Hammershus til de hvide klitter ved Dueodde. Undervejs finder du inspiration til din næste tur.</p>
+      <div class="cta-row">
+        <a class="btn btn-solid" href="#kap-1" data-go="1">Start rejsen</a>
+        <a class="btn btn-ghost" href="https://www.bornholminfo.dk/explore">Planlæg din tur</a>
+      </div>
+    </div>
+    <div class="scroll-hint"><span></span>Rul for at udforske</div>
+  </section>
+
+  <section class="chapter" id="kap-1" data-idx="1">
+    <article class="card">
+      <p class="card-area"><span class="num">1</span>Nordbornholm</p>
+      <h2>Hammershus og klipperne mod nord</h2>
+      <p>Nordeuropas største borgruin ligger højt over havet på Hammerknuden. Herfra fører stierne langs granitkysten ned til Hammerhavn, forbi Opalsøen og videre mod Sandvig og Allinge.</p>
+      <figure class="photo-pair">
+        <img src="assets/img/hammershus.webp" alt="Hammershus troner på Nordbornholm" loading="lazy">
+        <img src="assets/img/hammerhavn.jpg" alt="Hammerhavnens bådfart skimtes mellem klipperne" loading="lazy">
+      </figure>
+      <ul class="facts">
+        <li><strong>Borgruin</strong>fra 1200-tallet</li>
+        <li><strong>Bådfart</strong>fra Hammerhavn</li>
+        <li><strong>Opalsøen</strong>i det gamle stenbrud</li>
+      </ul>
+      <a class="more" href="https://www.bornholminfo.dk/visit/oplevelser"><i></i>Se oplevelser på Nordbornholm</a>
+    </article>
+  </section>
+
+  <section class="chapter" id="kap-2" data-idx="2">
+    <article class="card">
+      <p class="card-area"><span class="num">2</span>Nordøstkysten</p>
+      <h2>Gudhjem, røgerier og kunsthåndværk</h2>
+      <p>Små bindingsværkshuse ligger tæt ned ad bakken mod havnen. Nordøstkysten er kendt for røgerier, glaspustere og keramikere – og for udsigten fra Bokul ud over Østersøen.</p>
+      <figure class="photo-pair">
+        <img src="assets/img/gudhjem-faar.jpg" alt="Udsigt ned mod Gudhjem by med græssende får" loading="lazy">
+        <img src="assets/img/hasle-rogeri.jpg" alt="Hasle Røgeri" loading="lazy">
+      </figure>
+      <ul class="facts">
+        <li><strong>Røget sild</strong>fra skorstenene ved havnen</li>
+        <li><strong>Glas og keramik</strong>i åbne værksteder</li>
+        <li><strong>Kyststien</strong>til Melsted og Helligdommen</li>
+      </ul>
+      <a class="more" href="https://www.bornholminfo.dk/visit/smagen-af-bornholm"><i></i>Smag &amp; Sans på Bornholm</a>
+    </article>
+  </section>
+
+  <section class="chapter" id="kap-3" data-idx="3">
+    <article class="card">
+      <p class="card-area"><span class="num">3</span>Midt på øen</p>
+      <h2>Almindingen og Ekkodalen</h2>
+      <p>En af Danmarks største skove dækker øens højeste punkt, Rytterknægten. I sprækkedalen Ekkodalen kaster klippevæggene råbet tilbage, og i skovens indhegning lever en flok europæiske bisoner.</p>
+      <figure class="photo-pair">
+        <img src="assets/img/ekkodalen.webp" alt="Ekkodalen i smukt efterårslys" loading="lazy">
+        <img src="assets/img/dondalen.webp" alt="Døndalen i fuld fald om foråret" loading="lazy">
+      </figure>
+      <ul class="facts">
+        <li><strong>162 m</strong>Rytterknægten, øens top</li>
+        <li><strong>Bisoner</strong>i Almindingen</li>
+        <li><strong>Sprækkedale</strong>og skovsøer</li>
+      </ul>
+      <a class="more" href="https://www.bornholminfo.dk/visit/kyst-og-natur"><i></i>Kyst &amp; Natur på Bornholm</a>
+    </article>
+  </section>
+
+  <section class="chapter" id="kap-4" data-idx="4">
+    <article class="card">
+      <p class="card-area"><span class="num">4</span>Sydspidsen</p>
+      <h2>Dueodde og de hvide klitter</h2>
+      <p>Mod syd bliver landskabet fladt og sandet. Ved Dueodde er sandet så fint, at det engang blev brugt i timeglas, og fyrtårnet rager op over klitplantagen. Et stykke oppe ad kysten ligger Snogebæk med røgeri og mole.</p>
+      <figure class="photo-pair">
+        <img src="assets/img/snogebaek.jpg" alt="Par på molen i Snogebæk" loading="lazy">
+        <img src="assets/img/listed.webp" alt="Aftenstemning ved vandet i Listed" loading="lazy">
+      </figure>
+      <ul class="facts">
+        <li><strong>Dueodde Fyr</strong>Danmarks højeste fyrtårn</li>
+        <li><strong>Hvidt sand</strong>langs sydkysten</li>
+        <li><strong>Snogebæk</strong>røgeri og mole</li>
+      </ul>
+      <a class="more" href="https://www.bornholminfo.dk/visit/kyst-og-natur"><i></i>Strande på Bornholm</a>
+    </article>
+  </section>
+
+  <section class="chapter plan" id="kap-5" data-idx="5">
+    <article class="card card-plan">
+      <p class="card-area"><span class="num">5</span>Hele øen</p>
+      <h2>Kom tættere på Bornholm</h2>
+      <p>Øen er kun omkring 40 kilometer på den lange led, så klipper, skov, byer og strand ligger tæt. Find overnatning, færgeforbindelser og oplevelser til din tur.</p>
+      <div class="cta-row">
+        <a class="btn btn-solid" href="https://www.bornholminfo.dk/explore">Planlæg din tur</a>
+        <a class="btn btn-ghost dark" href="https://www.bornholminfo.dk/visit/ferie-paa-bornholm">Rejse &amp; Ferieform</a>
+      </div>
+    </article>
+  </section>
+</main>
+
+<section class="continue">
+  <div class="wrap">
+    <h2>Fortsæt på opdagelse</h2>
+    <p class="sub">Bornholms officielle rejseportal samler inspiration til din ferie – oplevelser, natur, spisesteder og overnatning, hele året rundt.</p>
+    <div class="cards">
+      <a class="tile" href="https://www.bornholminfo.dk/visit/oplevelser"><img src="assets/img/hammershus.webp" alt="Hammershus" loading="lazy"><div><h3>Se &amp; Opleve</h3><span class="more"><i></i>Læs mere</span></div></a>
+      <a class="tile" href="https://www.bornholminfo.dk/visit/kyst-og-natur"><img src="assets/img/opalsoen.webp" alt="Opalsøen i vinterklæder" loading="lazy"><div><h3>Kyst &amp; Natur</h3><span class="more"><i></i>Læs mere</span></div></a>
+      <a class="tile" href="https://www.bornholminfo.dk/visit/oeliv"><img src="assets/img/gudhjem-stensojler.jpg" alt="På opdagelse blandt stensøjlerne i Gudhjem" loading="lazy"><div><h3>Øliv</h3><span class="more"><i></i>Læs mere</span></div></a>
+      <a class="tile" href="https://www.bornholminfo.dk/visit/smagen-af-bornholm"><img src="assets/img/hasle-rogeri.jpg" alt="Hasle Røgeri" loading="lazy"><div><h3>Smag &amp; Sans</h3><span class="more"><i></i>Læs mere</span></div></a>
+    </div>
   </div>
 </section>
 
-<aside class="card" id="card" aria-live="polite" hidden>
-  <button class="card-x" id="cardClose" aria-label="Back to the whole island">←&nbsp; Whole island</button>
-  <div class="card-scroll">
-    <p class="card-area" id="cArea"></p>
-    <h2 id="cTitle"></h2>
-    <p class="card-lede" id="cLede"></p>
-    <dl class="facts" id="cFacts"></dl>
-    <div class="planner" id="planner">
-      <h3>Plan your Bornholm escape</h3>
-      <p class="pl-q">When are you coming?</p>
-      <div class="seg" id="season">
-        <button data-s="spring">Spring</button><button data-s="summer" class="on">Summer</button><button data-s="autumn">Autumn</button><button data-s="winter">Winter</button>
-      </div>
-      <p class="pl-q">What pulls you there?</p>
-      <div class="chips" id="interest">
-        <button data-i="food" class="on">Food &amp; craft</button><button data-i="nature">Nature &amp; cliffs</button><button data-i="beaches">Beaches</button><button data-i="culture">Culture</button>
-      </div>
-      <ol class="itin" id="itin"></ol>
-      <p class="itin-note" id="itinNote"></p>
-      <a class="btn btn-ink wide" href="https://bornholm.info/en/" target="_blank" rel="noopener">Plan it on bornholm.info</a>
-    </div>
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div><img src="assets/img/logo.svg" alt="Bornholm Info" width="150" height="44"><p>Bornholms officielle turistguide</p></div>
+    <div><h3>Andre sider</h3><a href="https://bornholm.info/lejrskole/">Lejrskole</a><a href="https://bornholm.info/erhverv/">Erhverv</a><a href="https://bornholm.info/erhverv/presse/">Presse</a></div>
+    <div><h3>Sprog</h3><a href="https://www.bornholminfo.dk/">Dansk</a><a href="https://www.bornholminfo.com/">English</a><a href="https://www.bornholminfo.eu/">Deutsch</a></div>
   </div>
-</aside>
-
-<nav class="dock" id="dock" aria-label="Places on Bornholm"></nav>
-
-<div class="mapkit" aria-hidden="true">
-  <div class="compass" id="compass"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-opacity=".35"/><path d="M20 5 L24 20 L20 18 L16 20 Z" fill="currentColor"/><path d="M20 35 L24 20 L20 22 L16 20 Z" fill="currentColor" fill-opacity=".25"/></svg><span>N</span></div>
-  <div class="scale"><div class="scale-bar" id="scaleBar"></div><span id="scaleTxt">5 km</span></div>
-  <p class="coords">55°08′ N &nbsp;14°55′ E &nbsp;·&nbsp; Baltic Sea</p>
-</div>
-<p class="credit">A concept for Destination Bornholm · drag to turn, scroll to zoom</p>
+  <p class="wrap credit">Fotos: bornholminfo.dk · 3D-terræn er en stiliseret model</p>
+</footer>
 
 <script type="module" src="assets/scene.js"></script>
 </body>
