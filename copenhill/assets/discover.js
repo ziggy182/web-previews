@@ -15,7 +15,7 @@ let renderer;
 try {
   renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
 } catch (e) { document.documentElement.classList.add('no-webgl'); window.__chReady && window.__chReady(); throw e; }
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
 renderer.setSize(innerWidth, innerHeight, false);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -476,7 +476,7 @@ function updateCamera(s) {
 const labels = [...document.querySelectorAll('[data-anchor]')].map((el) => ({ el, p: new THREE.Vector3(...el.dataset.anchor.split(',').map(Number)), ch: +el.dataset.show }));
 const pv = new THREE.Vector3();
 function updateLabels(s) {
-  const overview = innerWidth > 900 ? 1 - smooth(0.15, 0.55, s) : 0;
+  const overview = 0; // hide 3D markers on opening hero photo
   for (const L of labels) { const vis = Math.max(1 - smooth(0.12, 0.42, Math.abs(s - L.ch)), overview);
     pv.copy(L.p).project(camera); const off = pv.z > 1 || Math.abs(pv.x) > 1.1 || Math.abs(pv.y) > 1.1;
     L.el.style.opacity = off ? 0 : vis.toFixed(3); L.el.classList.toggle('live', !off && vis > 0.2);
