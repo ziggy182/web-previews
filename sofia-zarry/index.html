@@ -80,9 +80,11 @@ a{color:inherit}
 
 /* ===== 2. A word from Sofia ===== */
 .about{padding:72px 22px 40px;max-width:1120px;margin:0 auto;display:grid;gap:40px}
-.about figure{margin:0}
-.about .photo{border-radius:3px;overflow:hidden;aspect-ratio:4/5;background:var(--sand)}
-.about .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.portrait{position:relative;margin:0 auto;width:min(54vw,224px)}
+.portrait::before{content:"";position:absolute;inset:-10px;border:1px solid rgba(10,111,115,.3);border-radius:50% 50% 14px 14px / 40% 40% 14px 14px;pointer-events:none}
+.portrait .mat{display:block;padding:8px;background:var(--sand);border-radius:50% 50% 10px 10px / 40% 40% 10px 10px;box-shadow:0 26px 46px -30px rgba(22,62,63,.55)}
+.portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:50% 50% 5px 5px / 40% 40% 5px 5px}
+.about .mobile-photo{margin:10px auto 8px}
 .about figcaption{font-family:var(--display);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin-top:12px}
 .about h2{font-family:var(--serif);font-weight:300;font-size:clamp(30px,7.6vw,46px);line-height:1.12;margin:0 0 22px;color:var(--teal);letter-spacing:-.01em}
 .about p{margin:0 0 16px;max-width:38ch}
@@ -157,8 +159,9 @@ a.item:hover h3{color:var(--teal)}
   .path{grid-template-columns:1fr 22px;grid-template-rows:auto auto;padding:26px 24px;min-height:210px;align-content:space-between}
   .path .glyph{grid-column:1/-1}
   .path .go{align-self:end}
-  .hero-photo{position:relative;margin:28px 28px 28px 0;border-radius:4px;overflow:hidden}
-  .hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+  .hero-portrait{display:grid;place-items:center;padding:64px 72px 64px 24px}
+  .hero-portrait .portrait{width:min(25vw,350px)}
+  .hero-portrait .portrait::before{inset:-14px}
   .about{grid-template-columns:1fr;max-width:760px;padding:110px 40px 40px;text-align:left}
   .about .mobile-photo{display:none}
   dialog.panel{width:min(640px,92vw);max-height:88vh;margin:auto;border-radius:22px}
@@ -166,7 +169,7 @@ a.item:hover h3{color:var(--teal)}
   .panel header{padding:34px 36px 28px}
   .panel .body{padding:8px 36px 28px}
 }
-@media (max-width:899px){ .hero-photo{display:none} }
+@media (max-width:899px){ .hero-portrait{display:none} }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -285,16 +288,14 @@ a.item:hover h3{color:var(--teal)}
     </nav>
   </div>
 
-  <figure class="hero-photo" style="margin-bottom:28px">
-    <img src="assets/sofia.jpg" width="900" height="1200" alt="Sofia Zarry">
-  </figure>
+  <div class="hero-portrait">
+    <figure class="portrait" style="margin:0"><span class="mat"><img src="assets/sofia.jpg" width="800" height="1000" alt="Portrait of Sofia Zarry"></span></figure>
+  </div>
 </section>
 
 <!-- ===== 2. A WORD FROM SOFIA ===== -->
 <section class="about" aria-labelledby="about-title">
-  <figure class="mobile-photo">
-    <div class="photo"><img src="assets/sofia.jpg" width="900" height="1200" alt="Sofia Zarry" loading="lazy"></div>
-  </figure>
+  <figure class="portrait mobile-photo"><span class="mat"><img src="assets/sofia.jpg" width="800" height="1000" alt="Portrait of Sofia Zarry" loading="lazy"></span></figure>
   <div>
     <h2 id="about-title">Becoming yourself is not about escaping life. It is about learning to meet it more fully.</h2>
     <p>I work with people standing at a crossroads inside themselves, between who they have learned to be and who they are beneath it all.</p>
