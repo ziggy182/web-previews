@@ -3,8 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bent Andreasen — Restaurant Profit &amp; Menu Consultant</title>
-<meta name="description" content="30 years in 1–3★ Michelin kitchens & Executive MBA. Interactive restaurant profit-leak simulator and free 20-minute Menu & Margin Check with Bent Andreasen.">
+<title>Bent Andreasen — Free 20-Minute Menu &amp; Margin Check for Restaurants &amp; Cafés</title>
+<meta name="description" content="Michelin chef and Executive MBA. Book a free 20-minute Menu &amp; Margin Check with Bent Andreasen and find out where your restaurant or café is losing profit.">
+<meta property="og:title" content="Bent Andreasen — Free 20-Minute Menu &amp; Margin Check">
+<meta property="og:description" content="Bring your menu and last month's food cost. Leave knowing where the money is going and what to fix first.">
+<meta property="og:image" content="https://ziggy182.github.io/web-previews/assets/bent-andreasen.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,8 +17,8 @@
   --ivory: #FCFBF8;
   --stone: #EAE2D3;
   --ink: #1B1815;
-  --ink-soft: #524B43;
-  --ink-mute: #82786D;
+  --ink-soft: #4E4740;
+  --ink-mute: #6E655B;
   --line: #DCD2C1;
   --accent: #7C3A2D;
   --accent-dark: #5E291F;
@@ -25,735 +28,228 @@
   --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --pad: clamp(18px, 4.5vw, 56px);
 }
-
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-
-body {
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--sans);
-  font-size: 15.5px;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-}
-
+body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
 button { font-family: inherit; cursor: pointer; }
-
-.wrap {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 0 var(--pad);
-}
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--pad); }
+em { font-style: italic; }
 
 /* Header */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  background: rgba(245, 240, 230, 0.94);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--line);
-}
-
-.header-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 68px;
-}
-
-.wordmark {
-  font-family: var(--serif);
-  font-size: 22px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-}
-
-.header-controls {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.seg {
-  display: inline-flex;
-  background: var(--stone);
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  padding: 2px;
-}
-
-.seg button {
-  background: transparent;
-  border: 0;
-  padding: 5px 9px;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--ink-soft);
-  border-radius: 2px;
-  transition: background 0.15s ease, color 0.15s ease;
-}
-
-.seg button.active {
-  background: var(--ivory);
-  color: var(--ink);
-  box-shadow: 0 1px 2px rgba(27, 24, 21, 0.08);
-}
-
-.btn-header {
-  background: var(--accent);
-  color: #FAF7F2;
-  border: 0;
-  border-radius: 3px;
-  padding: 9px 15px;
-  font-size: 13.5px;
-  font-weight: 600;
-  white-space: nowrap;
-  transition: background 0.16s ease;
-}
-
+.site-header { position: sticky; top: 0; z-index: 40; background: rgba(245, 240, 230, 0.95); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
+.wordmark { font-family: var(--serif); font-size: 22px; font-weight: 500; letter-spacing: -0.01em; white-space: nowrap; }
+.wordmark span { font-family: var(--sans); font-size: 12.5px; font-weight: 500; color: var(--ink-mute); margin-left: 10px; letter-spacing: 0; }
+.header-controls { display: flex; align-items: center; gap: 10px; }
+.seg { display: inline-flex; background: var(--stone); border: 1px solid var(--line); border-radius: 3px; padding: 2px; }
+.seg button { background: transparent; border: 0; padding: 5px 9px; font-size: 12.5px; font-weight: 600; color: var(--ink-soft); border-radius: 2px; }
+.seg button.active { background: var(--ivory); color: var(--ink); box-shadow: 0 1px 2px rgba(27, 24, 21, 0.08); }
+.btn-header { background: var(--accent); color: #FAF7F2; border-radius: 3px; padding: 9px 15px; font-size: 13.5px; font-weight: 600; white-space: nowrap; }
 .btn-header:hover { background: var(--accent-dark); }
 
-/* Hero + Simulator Above the Fold */
-.hero {
-  padding: clamp(28px, 3.6vw, 48px) 0 clamp(44px, 5vw, 72px);
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
-  gap: clamp(26px, 4vw, 54px);
-  align-items: start;
-}
-
-.hero-left {
-  padding-top: 6px;
-}
-
-.kicker {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--accent);
-  margin-bottom: 14px;
-}
-
-.hero h1 {
-  font-family: var(--serif);
-  font-size: clamp(36px, 4.1vw, 54px);
-  font-weight: 400;
-  line-height: 1.07;
-  letter-spacing: -0.02em;
-  margin-bottom: 18px;
-}
-
-.hero h1 em {
-  font-style: italic;
-  color: var(--accent);
-}
-
-.hero-lead {
-  font-size: 16px;
-  line-height: 1.65;
-  color: var(--ink-soft);
-  margin-bottom: 24px;
-  max-width: 46ch;
-}
-
-.hero-photo-card {
-  position: relative;
-  border-radius: 2px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  background: var(--stone);
-}
-
-.hero-photo-card img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-}
-
-.hero-photo-caption {
-  padding: 11px 14px;
-  background: var(--ivory);
-  border-top: 1px solid var(--line);
-  font-size: 13px;
-  color: var(--ink-soft);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-}
-
-.hero-photo-caption strong {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-/* Tactile Simulator Card */
-.sim-card {
-  background: var(--ivory);
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  box-shadow: 0 14px 36px rgba(27, 24, 21, 0.06);
-  overflow: hidden;
-}
-
-.sim-head {
-  padding: 20px 26px 16px;
-  border-bottom: 1px solid var(--line);
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.sim-head h2 {
-  font-family: var(--serif);
-  font-size: 25px;
-  font-weight: 400;
-  line-height: 1.2;
-}
-
-.sim-note {
-  font-size: 12.5px;
-  color: var(--ink-mute);
-}
-
-.sim-sliders {
-  padding: 20px 26px 18px;
-  display: grid;
-  gap: 18px;
-  border-bottom: 1px solid var(--line);
-}
-
-.slider-row label {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  font-size: 14px;
-  color: var(--ink-soft);
-  margin-bottom: 8px;
-}
-
-.slider-val {
-  font-family: var(--serif);
-  font-size: 21px;
-  font-weight: 500;
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
-}
-
-input[type="range"] {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: 5px;
-  background: var(--stone);
-  border-radius: 3px;
-  outline: none;
-}
-
-input[type="range"]::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: var(--accent);
-  border: 2px solid var(--ivory);
-  box-shadow: 0 2px 6px rgba(27, 24, 21, 0.28);
-  cursor: pointer;
-  transition: transform 0.12s ease;
-}
-
-input[type="range"]::-webkit-slider-thumb:hover {
-  transform: scale(1.1);
-}
-
-input[type="range"]::-moz-range-thumb {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: var(--accent);
-  border: 2px solid var(--ivory);
-  box-shadow: 0 2px 6px rgba(27, 24, 21, 0.28);
-  cursor: pointer;
-}
-
-/* Breakdown Ledger */
-.sim-ledger {
-  padding: 16px 26px;
-  background: #F9F6F0;
-  border-bottom: 1px solid var(--line);
-}
-
-.ledger-row {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 12px;
-  align-items: baseline;
-  padding: 9px 0;
-  border-bottom: 1px dashed var(--line);
-}
-
-.ledger-row:last-child { border-bottom: 0; }
-
-.ledger-title {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.ledger-sub {
-  display: block;
-  font-size: 12.5px;
-  font-weight: 400;
-  color: var(--ink-mute);
-}
-
-.ledger-amt {
-  font-family: var(--serif);
-  font-size: 20px;
-  font-weight: 500;
-  color: var(--olive);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.sim-total {
-  padding: 20px 26px 22px;
-  background: var(--ivory);
-}
-
-.total-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin-bottom: 16px;
-}
-
-.total-label {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--ink-soft);
-}
-
-.total-numbers {
-  text-align: right;
-}
-
-.total-mo {
-  font-family: var(--serif);
-  font-size: clamp(28px, 3vw, 36px);
-  font-weight: 500;
-  line-height: 1.05;
-  color: var(--olive);
-  font-variant-numeric: tabular-nums;
-}
-
-.total-yr {
-  display: block;
-  font-size: 13px;
-  color: var(--ink-mute);
-  margin-top: 3px;
-  font-variant-numeric: tabular-nums;
-}
-
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  background: var(--accent);
-  color: #FAF7F2;
-  border: 0;
-  border-radius: 3px;
-  padding: 15px 20px;
-  font-size: 15px;
-  font-weight: 600;
-  transition: background 0.16s ease;
-}
-
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 3px; padding: 15px 24px; font-size: 15.5px; font-weight: 600; line-height: 1.3; text-align: center; border: 1.5px solid transparent; transition: background 0.16s ease, border-color 0.16s ease; }
+.btn-primary { background: var(--accent); color: #FAF7F2; }
 .btn-primary:hover { background: var(--accent-dark); }
+.btn-outline { border-color: var(--ink); color: var(--ink); background: transparent; }
+.btn-outline:hover { background: rgba(27,24,21,0.05); }
+.btn-block { width: 100%; }
 
-.sim-foot-note {
-  margin-top: 10px;
-  text-align: center;
-  font-size: 12.5px;
-  color: var(--ink-mute);
-}
+/* Hero */
+.hero { padding: clamp(30px, 4vw, 60px) 0 clamp(40px, 5vw, 72px); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: clamp(28px, 4.5vw, 64px); align-items: center; }
+.kicker { font-size: 14px; font-weight: 600; color: var(--accent); margin-bottom: 14px; }
+.hero h1 { font-family: var(--serif); font-size: clamp(38px, 4.5vw, 60px); font-weight: 400; line-height: 1.04; letter-spacing: -0.022em; margin-bottom: 20px; }
+.hero h1 em { color: var(--accent); }
+.hero-lead { font-size: clamp(16.5px, 1.3vw, 18.5px); line-height: 1.6; color: var(--ink-soft); max-width: 52ch; margin-bottom: 26px; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-bottom: 14px; }
+.hero-actions .btn-primary { min-width: 280px; }
+.hero-call { font-size: 15px; font-weight: 600; color: var(--ink); border-bottom: 1px solid var(--line); padding-bottom: 1px; }
+.hero-call:hover { border-bottom-color: var(--accent); color: var(--accent); }
+.hero-micro { font-size: 13.5px; color: var(--ink-mute); margin-bottom: 30px; }
+.bent-line { display: flex; align-items: center; gap: 16px; padding-top: 22px; border-top: 1px solid var(--line); max-width: 560px; }
+.bent-line img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: 50% 30%; border: 2px solid var(--ivory); box-shadow: 0 2px 10px rgba(27,24,21,0.14); flex: none; }
+.bent-line strong { display: block; font-size: 15px; font-weight: 700; }
+.bent-line span { display: block; font-size: 14px; color: var(--ink-soft); line-height: 1.5; }
 
-/* Section 2: Interactive Menu Trap Micro-Demo */
-.section {
-  padding: clamp(52px, 6.5vw, 88px) 0;
-  border-top: 1px solid var(--line);
-}
+/* Offer card */
+.offer-card { background: var(--ivory); border: 1px solid var(--line); border-radius: 4px; box-shadow: 0 16px 40px rgba(27, 24, 21, 0.07); overflow: hidden; }
+.offer-top { padding: 24px 28px 20px; border-bottom: 1px solid var(--line); }
+.offer-label { display: inline-block; font-size: 13px; font-weight: 700; color: var(--olive); background: var(--olive-bg); border: 1px solid #C8D9CB; border-radius: 999px; padding: 3px 11px; margin-bottom: 12px; }
+.offer-top h2 { font-family: var(--serif); font-size: clamp(26px, 2.4vw, 32px); font-weight: 400; line-height: 1.15; }
+.offer-top p { margin-top: 8px; font-size: 14.5px; color: var(--ink-soft); }
+.offer-body { padding: 20px 28px 8px; display: grid; gap: 18px; }
+.offer-block h3 { font-size: 13.5px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+.check-list { list-style: none; display: grid; gap: 7px; }
+.check-list li { position: relative; padding-left: 26px; font-size: 15px; color: var(--ink-soft); line-height: 1.5; }
+.check-list li::before { content: ""; position: absolute; left: 2px; top: 7px; width: 11px; height: 6px; border-left: 2px solid var(--olive); border-bottom: 2px solid var(--olive); transform: rotate(-45deg); }
+.check-list.bring li::before { left: 4px; top: 8px; width: 7px; height: 7px; border: 0; border-radius: 50%; background: var(--accent); transform: none; }
+.offer-foot { padding: 18px 28px 24px; }
+.offer-foot .micro { margin-top: 10px; text-align: center; font-size: 13px; color: var(--ink-mute); }
 
+/* Sections */
+.section { padding: clamp(52px, 6.5vw, 88px) 0; border-top: 1px solid var(--line); }
 .section-ivory { background: var(--ivory); }
 .section-stone { background: var(--stone); }
+.section-head { margin-bottom: 34px; max-width: 700px; }
+.section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+.section-head h2 { font-family: var(--serif); font-size: clamp(30px, 3.5vw, 44px); font-weight: 400; line-height: 1.12; letter-spacing: -0.015em; margin-bottom: 12px; }
+.section-head p { font-size: 16.5px; color: var(--ink-soft); }
 
-.trap-wrap {
-  max-width: 960px;
-  margin: 0 auto;
-}
+/* Steps */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; counter-reset: step; }
+.step { background: var(--paper); border: 1px solid var(--line); border-radius: 3px; padding: 26px 26px 28px; }
+.step-num { font-family: var(--serif); font-size: 34px; line-height: 1; color: var(--accent); margin-bottom: 14px; }
+.step h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+.step p { font-size: 15px; color: var(--ink-soft); }
+.steps-cta { margin-top: 32px; display: flex; justify-content: center; }
 
-.section-head {
-  margin-bottom: 32px;
-  max-width: 660px;
-}
-
-.section-head h2 {
-  font-family: var(--serif);
-  font-size: clamp(30px, 3.5vw, 42px);
-  font-weight: 400;
-  line-height: 1.14;
-  letter-spacing: -0.015em;
-  margin-bottom: 10px;
-}
-
-.section-head p {
-  font-size: 16px;
-  color: var(--ink-soft);
-}
-
-.dish-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-}
-
-.dish-card {
-  text-align: left;
-  background: var(--paper);
-  border: 1.5px solid var(--line);
-  border-radius: 3px;
-  padding: 24px 26px;
-  transition: border-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
-  position: relative;
-}
-
-.dish-card:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(27, 24, 21, 0.06);
-}
-
-.dish-card.picked-win {
-  border-color: var(--olive);
-  background: var(--olive-bg);
-}
-
-.dish-card.picked-lose {
-  border-color: var(--accent);
-  background: #F7ECE9;
-}
-
-.dish-tag {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--ink-mute);
-  margin-bottom: 8px;
-  display: block;
-}
-
-.dish-name {
-  font-family: var(--serif);
-  font-size: 26px;
-  font-weight: 400;
-  color: var(--ink);
-  margin-bottom: 14px;
-}
-
-.dish-stats {
-  display: flex;
-  gap: 24px;
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
-  font-size: 14px;
-  color: var(--ink-soft);
-}
-
-.dish-stats strong {
-  display: block;
-  font-size: 19px;
-  font-family: var(--serif);
-  color: var(--ink);
-  font-weight: 500;
-}
-
-.dish-prompt {
-  margin-top: 16px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--accent);
-}
-
-.trap-reveal {
-  display: none;
-  margin-top: 22px;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--olive);
-  padding: 24px 26px;
-  border-radius: 3px;
-}
-
+/* Menu trap */
+.trap-wrap { max-width: 980px; margin: 0 auto; }
+.dish-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.dish-card { text-align: left; background: var(--paper); border: 1.5px solid var(--line); border-radius: 3px; padding: 24px 26px; transition: border-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease; }
+.dish-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(27, 24, 21, 0.06); }
+.dish-card.picked-win { border-color: var(--olive); background: var(--olive-bg); }
+.dish-card.picked-lose { border-color: var(--accent); background: #F7ECE9; }
+.dish-tag { font-size: 12.5px; font-weight: 600; color: var(--ink-mute); margin-bottom: 8px; display: block; }
+.dish-name { font-family: var(--serif); font-size: 26px; font-weight: 400; color: var(--ink); margin-bottom: 14px; }
+.dish-stats { display: flex; gap: 24px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-soft); }
+.dish-stats strong { display: block; font-size: 19px; font-family: var(--serif); color: var(--ink); font-weight: 500; }
+.dish-prompt { margin-top: 16px; font-size: 13px; font-weight: 600; color: var(--accent); }
+.trap-reveal { display: none; margin-top: 22px; background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--olive); padding: 24px 26px; border-radius: 3px; }
 .trap-reveal.open { display: block; }
-
-.trap-verdict {
-  font-family: var(--serif);
-  font-size: 24px;
-  color: var(--ink);
-  margin-bottom: 8px;
-}
-
-.trap-explain {
-  font-size: 15px;
-  color: var(--ink-soft);
-  max-width: 66ch;
-  margin-bottom: 18px;
-}
-
-.bar-compare {
-  display: grid;
-  gap: 10px;
-  max-width: 560px;
-}
-
-.bar-row {
-  display: grid;
-  grid-template-columns: 150px 1fr auto;
-  gap: 12px;
-  align-items: center;
-  font-size: 13.5px;
-}
-
-.bar-track {
-  height: 10px;
-  background: var(--stone);
-  border-radius: 2px;
-  overflow: hidden;
-}
-
+.trap-verdict { font-family: var(--serif); font-size: 24px; color: var(--ink); margin-bottom: 8px; }
+.trap-explain { font-size: 15px; color: var(--ink-soft); max-width: 70ch; margin-bottom: 18px; }
+.bar-compare { display: grid; gap: 10px; max-width: 560px; margin-bottom: 20px; }
+.bar-row { display: grid; grid-template-columns: 150px 1fr auto; gap: 12px; align-items: center; font-size: 13.5px; }
+.bar-track { height: 10px; background: var(--stone); border-radius: 2px; overflow: hidden; }
 .bar-fill-a { height: 100%; width: 100%; background: var(--olive); }
-.bar-fill-b { height: 100%; width: 63%; background: var(--ink-mute); }
+.bar-fill-b { height: 100%; width: 63%; background: #8C8277; }
+.trap-cta { font-size: 15px; font-weight: 600; color: var(--accent); border-bottom: 1px solid rgba(124,58,45,0.4); padding-bottom: 2px; }
 
-/* Section 3: Compact Proof (Book + Real Quote + Credentials) */
-.proof-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: clamp(28px, 4.5vw, 60px);
-  align-items: center;
-}
+/* Simulator */
+.sim-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 4.5vw, 60px); align-items: start; }
+.sim-intro h2 { font-family: var(--serif); font-size: clamp(30px, 3.3vw, 42px); font-weight: 400; line-height: 1.12; letter-spacing: -0.015em; margin-bottom: 14px; }
+.sim-intro p { font-size: 16px; color: var(--ink-soft); margin-bottom: 14px; }
+.sim-intro .assume { font-size: 13.5px; color: var(--ink-mute); }
+.sim-card { background: var(--ivory); border: 1px solid var(--line); border-radius: 4px; box-shadow: 0 14px 36px rgba(27, 24, 21, 0.06); overflow: hidden; }
+.sim-tools { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 26px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--ink-mute); }
+.sim-sliders { padding: 20px 26px 18px; display: grid; gap: 18px; border-bottom: 1px solid var(--line); }
+.slider-row label { display: flex; justify-content: space-between; align-items: baseline; font-size: 14.5px; color: var(--ink-soft); margin-bottom: 8px; }
+.slider-val { font-family: var(--serif); font-size: 21px; font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
+input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 5px; background: var(--stone); border-radius: 3px; outline: none; }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); border: 2px solid var(--ivory); box-shadow: 0 2px 6px rgba(27, 24, 21, 0.28); cursor: pointer; }
+input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--accent); border: 2px solid var(--ivory); box-shadow: 0 2px 6px rgba(27, 24, 21, 0.28); cursor: pointer; }
+input[type="range"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.sim-ledger { padding: 14px 26px; background: #F9F6F0; border-bottom: 1px solid var(--line); }
+.ledger-row { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: baseline; padding: 9px 0; border-bottom: 1px dashed var(--line); }
+.ledger-row:last-child { border-bottom: 0; }
+.ledger-title { font-size: 14.5px; font-weight: 600; color: var(--ink); }
+.ledger-sub { display: block; font-size: 13px; font-weight: 400; color: var(--ink-mute); }
+.ledger-amt { font-family: var(--serif); font-size: 20px; font-weight: 500; color: var(--olive); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sim-total { padding: 20px 26px 22px; }
+.total-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+.total-label { font-size: 14px; font-weight: 600; color: var(--ink-soft); }
+.total-numbers { text-align: right; }
+.total-mo { font-family: var(--serif); font-size: clamp(28px, 3vw, 36px); font-weight: 500; line-height: 1.05; color: var(--olive); font-variant-numeric: tabular-nums; }
+.total-yr { display: block; font-size: 13px; color: var(--ink-mute); margin-top: 3px; font-variant-numeric: tabular-nums; }
 
-.book-row {
-  display: grid;
-  grid-template-columns: 156px 1fr;
-  gap: 26px;
-  align-items: center;
-}
+/* Proof */
+.proof-top { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: clamp(28px, 4.5vw, 64px); align-items: center; margin-bottom: clamp(36px, 4.5vw, 56px); }
+.portrait-card { position: relative; }
+.portrait-card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 3px; border: 1px solid var(--line); }
+.about h2 { font-family: var(--serif); font-size: clamp(28px, 3.2vw, 42px); font-weight: 400; line-height: 1.14; letter-spacing: -0.015em; margin-bottom: 14px; }
+.about > p { font-size: 16px; color: var(--ink-soft); max-width: 64ch; margin-bottom: 20px; }
+.cred-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 28px; margin-bottom: 26px; }
+.cred-list li { position: relative; padding-left: 18px; font-size: 15px; color: var(--ink); }
+.cred-list li::before { content: ""; position: absolute; left: 0; top: 10px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.book-inline { display: flex; align-items: center; gap: 20px; padding: 16px 18px; background: var(--ivory); border: 1px solid var(--line); border-radius: 3px; max-width: 620px; }
+.book-inline img { width: 74px; flex: none; border-radius: 2px; box-shadow: 0 8px 18px rgba(27, 24, 21, 0.18); }
+.book-inline p { font-size: 14.5px; color: var(--ink-soft); }
+.book-inline strong { color: var(--ink); font-weight: 600; }
+.book-inline a { font-weight: 600; color: var(--accent); border-bottom: 1px solid rgba(124,58,45,0.35); }
+.quotes { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.quote-card { background: var(--ivory); border: 1px solid var(--line); padding: clamp(24px, 3vw, 34px); border-radius: 3px; display: flex; flex-direction: column; }
+.quote-title { font-size: 14px; font-weight: 700; color: var(--accent); margin-bottom: 10px; }
+.quote-card blockquote { font-family: var(--serif); font-size: 20px; line-height: 1.5; color: var(--ink); margin-bottom: 16px; }
+.quote-attr { font-size: 13.5px; color: var(--ink-mute); margin-top: auto; }
 
-.book-cover {
-  width: 156px;
-  border-radius: 2px;
-  box-shadow: 0 14px 28px rgba(27, 24, 21, 0.16);
-}
+/* FAQ */
+.faq-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 4.5vw, 64px); align-items: start; }
+.faq-grid h2 { font-family: var(--serif); font-size: clamp(30px, 3.3vw, 42px); font-weight: 400; line-height: 1.12; letter-spacing: -0.015em; margin-bottom: 12px; }
+.faq-grid .faq-lead { font-size: 16px; color: var(--ink-soft); }
+.faq-list { border-top: 1px solid var(--line); }
+.faq-list details { border-bottom: 1px solid var(--line); }
+.faq-list summary { list-style: none; cursor: pointer; padding: 18px 40px 18px 0; position: relative; font-size: 17px; font-weight: 600; }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after { content: "+"; position: absolute; right: 4px; top: 14px; font-family: var(--serif); font-size: 26px; font-weight: 400; color: var(--accent); }
+.faq-list details[open] summary::after { content: "–"; }
+.faq-list details p { padding: 0 0 20px; font-size: 15.5px; color: var(--ink-soft); max-width: 66ch; }
 
-.proof-copy h2 {
-  font-family: var(--serif);
-  font-size: clamp(26px, 2.8vw, 34px);
-  font-weight: 400;
-  line-height: 1.18;
-  margin-bottom: 12px;
-}
-
-.proof-copy p {
-  font-size: 14.5px;
-  color: var(--ink-soft);
-  line-height: 1.68;
-  margin-bottom: 12px;
-}
-
-.proof-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--accent);
-  margin-top: 10px;
-}
-
-.proof-links a {
-  border-bottom: 1px solid rgba(124, 58, 45, 0.35);
-  padding-bottom: 2px;
-}
-
-.quote-card {
-  background: var(--ivory);
-  border: 1px solid var(--line);
-  padding: clamp(24px, 3.2vw, 34px);
-  border-radius: 3px;
-}
-
-.quote-card blockquote {
-  font-family: var(--serif);
-  font-size: 19px;
-  line-height: 1.54;
-  color: var(--ink);
-  margin-bottom: 16px;
-}
-
-.quote-attr {
-  font-size: 13px;
-  color: var(--ink-mute);
-}
-
-/* Section 4: Focused Direct Booking */
-.book-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-  gap: clamp(28px, 4.5vw, 64px);
-  align-items: start;
-}
-
-.book-summary-pill {
-  background: var(--olive-bg);
-  border: 1px solid #C8D9CB;
-  padding: 13px 16px;
-  border-radius: 3px;
-  font-size: 13.5px;
-  color: var(--olive);
-  margin: 18px 0 22px;
-}
-
-.direct-meta {
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
-  font-size: 14.5px;
-  line-height: 1.85;
-  color: var(--ink-soft);
-}
-
-.direct-meta a {
-  color: var(--ink);
-  font-weight: 500;
-  border-bottom: 1px solid var(--line);
-}
-
-.direct-meta a:hover {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
-}
-
-.form-card {
-  background: var(--ivory);
-  border: 1px solid var(--line);
-  padding: clamp(22px, 3.2vw, 34px);
-  border-radius: 3px;
-}
-
+/* Booking */
+.book-grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: clamp(28px, 4.5vw, 64px); align-items: start; }
+.book-copy h2 { font-family: var(--serif); font-size: clamp(30px, 3.5vw, 44px); font-weight: 400; line-height: 1.12; letter-spacing: -0.015em; margin-bottom: 14px; }
+.book-copy > p { color: var(--ink-soft); max-width: 48ch; font-size: 16.5px; }
+.book-summary-pill { background: var(--olive-bg); border: 1px solid #C8D9CB; padding: 13px 16px; border-radius: 3px; font-size: 14px; color: var(--olive); margin: 20px 0; }
+.book-recap { margin: 20px 0; }
+.direct-meta { padding-top: 18px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.9; color: var(--ink-soft); }
+.direct-meta a { color: var(--ink); font-weight: 600; border-bottom: 1px solid var(--line); }
+.direct-meta a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+.form-card { background: var(--ivory); border: 1px solid var(--line); padding: clamp(22px, 3.2vw, 34px); border-radius: 4px; box-shadow: 0 14px 36px rgba(27, 24, 21, 0.06); }
+.form-card h3 { font-family: var(--serif); font-size: 26px; font-weight: 400; margin-bottom: 18px; }
 .form-row { margin-bottom: 14px; }
-.form-row-2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.form-card label {
-  display: block;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--ink);
-  margin-bottom: 5px;
-}
-
-.form-card input,
-.form-card textarea {
-  width: 100%;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 2px;
-  padding: 10px 12px;
-  font-family: var(--sans);
-  font-size: 14.5px;
-  color: var(--ink);
-}
-
-.form-card input:focus,
-.form-card textarea:focus {
-  outline: none;
-  border-color: var(--accent);
-  background: #fff;
-}
-
-.form-card textarea {
-  min-height: 82px;
-  resize: vertical;
-}
-
-.form-status {
-  display: none;
-  margin-top: 12px;
-  padding: 11px 13px;
-  background: var(--stone);
-  border-left: 3px solid var(--accent);
-  font-size: 13.5px;
-}
+.form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-card label { display: block; font-size: 13.5px; font-weight: 600; color: var(--ink); margin-bottom: 5px; }
+.form-card input, .form-card textarea { width: 100%; background: var(--paper); border: 1px solid var(--line); border-radius: 2px; padding: 11px 12px; font-family: var(--sans); font-size: 16px; color: var(--ink); }
+.form-card input:focus, .form-card textarea:focus { outline: none; border-color: var(--accent); background: #fff; }
+.form-card textarea { min-height: 82px; resize: vertical; }
+.form-status { display: none; margin-top: 12px; padding: 11px 13px; background: var(--stone); border-left: 3px solid var(--accent); font-size: 14px; }
+.form-alt { margin-top: 12px; text-align: center; font-size: 13.5px; color: var(--ink-mute); }
+.form-alt a { color: var(--ink); font-weight: 600; }
 
 /* Footer */
-.site-footer {
-  border-top: 1px solid var(--line);
-  padding: 28px 0 38px;
-  font-size: 13px;
-  color: var(--ink-mute);
-}
-
-.footer-inner {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 12px 24px;
-}
-
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px 20px;
-}
-
+.site-footer { border-top: 1px solid var(--line); padding: 28px 0 38px; font-size: 13.5px; color: var(--ink-mute); }
+.footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 14px 20px; }
 .footer-links a:hover { color: var(--ink); }
 
-@media (max-width: 960px) {
-  .hero-grid,
-  .proof-grid,
-  .book-grid {
-    grid-template-columns: 1fr;
-  }
-}
+/* Mobile sticky CTA */
+.mobile-cta { display: none; }
 
+@media (max-width: 980px) {
+  .hero-grid, .sim-grid, .faq-grid, .book-grid, .proof-top { grid-template-columns: 1fr; }
+  .proof-top { gap: 26px; }
+  .portrait-card { max-width: 280px; }
+  .steps { grid-template-columns: 1fr; gap: 14px; }
+  .step { display: grid; grid-template-columns: 44px 1fr; column-gap: 12px; padding: 20px 20px 22px; }
+  .step-num { margin-bottom: 0; }
+  .step p { grid-column: 2; }
+  .quotes { grid-template-columns: 1fr; }
+}
 @media (max-width: 640px) {
-  .dish-grid,
-  .book-row,
-  .form-row-2 {
-    grid-template-columns: 1fr;
-  }
-  .book-cover { width: 140px; }
-  .btn-header { display: none; }
-  .header-inner { min-height: 60px; }
+  body { padding-bottom: 76px; }
+  .dish-grid, .form-row-2, .cred-list { grid-template-columns: 1fr; }
+  .header-inner { min-height: 58px; gap: 10px; }
   .wordmark { font-size: 19px; }
-  .sim-head, .sim-sliders, .sim-ledger, .sim-total { padding-left: 18px; padding-right: 18px; }
-  .bar-row { grid-template-columns: 110px 1fr auto; }
+  .wordmark span { display: none; }
+  .header-controls { gap: 6px; }
+  .seg button { padding: 5px 7px; font-size: 12px; }
+  .btn-header { display: none; }
+  .hero { padding-top: 26px; }
+  .hero-actions .btn { width: 100%; }
+  .hero-call { display: inline-block; }
+  .bent-line img { width: 62px; height: 62px; }
+  .offer-top, .offer-body, .offer-foot { padding-left: 20px; padding-right: 20px; }
+  .sim-tools, .sim-sliders, .sim-ledger, .sim-total { padding-left: 18px; padding-right: 18px; }
+  .sim-tools { flex-wrap: wrap; }
+  .bar-row { grid-template-columns: 104px 1fr auto; gap: 8px; }
+  .book-inline { align-items: flex-start; }
+  .mobile-cta { display: flex; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(252, 251, 248, 0.96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--line); transform: translateY(110%); transition: transform 0.22s ease; }
+  .mobile-cta.show { transform: translateY(0); }
+  .mobile-cta .btn { flex: 1; padding: 13px 14px; font-size: 15px; }
+  .mobile-cta .call { flex: none; width: 50px; padding: 0; border-color: var(--line); }
 }
 </style>
 </head>
@@ -761,115 +257,103 @@ input[type="range"]::-moz-range-thumb {
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="wordmark" href="#top">Bent Andreasen</a>
+    <a class="wordmark" href="#top">Bent Andreasen<span data-i18n="brandSub">Restaurant Profit Consultant</span></a>
     <div class="header-controls">
       <div class="seg" role="group" aria-label="Language">
         <button type="button" id="lang-en" class="active" data-lang="en">EN</button>
         <button type="button" id="lang-da" data-lang="da">DA</button>
       </div>
-      <div class="seg" role="group" aria-label="Currency">
-        <button type="button" id="cur-DKK" class="active" data-cur="DKK">DKK</button>
-        <button type="button" id="cur-EUR" data-cur="EUR">EUR</button>
-        <button type="button" id="cur-USD" data-cur="USD">USD</button>
-      </div>
-      <a class="btn-header" href="#book-call" data-i18n="navCta">Book 20-min check</a>
+      <a class="btn-header" href="#book-call" data-i18n="navCta">Book my free check</a>
     </div>
   </div>
 </header>
 
 <main id="top">
+  <!-- HERO: value equation + named offer -->
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-left">
-        <p class="kicker" data-i18n="kicker">30 years in 1–3★ Michelin kitchens · Executive MBA (London)</p>
-        <h1 data-i18n-html="heroH1">Where is your restaurant <em>quietly leaking</em> profit?</h1>
-        <p class="hero-lead" data-i18n="heroLead">I help independent restaurant and café owners fix hidden menu costs and turn busy tables into real bottom-line profit — no fluff, no bloated courses, real fixes.</p>
+        <p class="kicker" data-i18n="kicker">For independent restaurant &amp; café owners</p>
+        <h1 data-i18n-html="heroH1">Busy every night, but the profit <em>isn't showing up?</em></h1>
+        <p class="hero-lead" data-i18n="heroLead">In a free 20-minute Menu &amp; Margin Check, Bent goes through your real menu with you and shows you where the money is going — and what to fix first. No new guests needed.</p>
 
-        <div class="hero-photo-card">
-          <img src="https://web-previews-studio.netlify.app/bent-andreasen/assets/hero.jpg" alt="Sunlit Copenhagen independent bistro dining room set before evening service" width="1280" height="720">
-          <div class="hero-photo-caption">
-            <span data-i18n="photoCaption">Busy tables don't guarantee healthy margins.</span>
-            <strong>Copenhagen · Worldwide</strong>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#book-call" data-i18n="heroCta">Book my free 20-min check</a>
+          <a class="hero-call" href="tel:+4524257050" data-i18n="heroCall">or call Bent: +45 24 25 70 50</a>
+        </div>
+        <p class="hero-micro" data-i18n="heroMicro">Free · 1-on-1 with Bent · English or Danish · No obligation</p>
+
+        <div class="bent-line">
+          <img src="assets/bent-andreasen.jpg" alt="Bent Andreasen" width="400" height="500">
+          <div>
+            <strong>Bent Andreasen</strong>
+            <span data-i18n-html="bentCreds">Michelin chef · Executive MBA, London · 25+ years in hospitality · Author of <em>Opskriften på Succes i Restaurationsbranchen</em></span>
           </div>
         </div>
       </div>
 
-      <section class="sim-card" aria-label="Restaurant Profit-Leak Simulator">
-        <div class="sim-head">
-          <h2 data-i18n="simTitle">Profit-Leak Simulator</h2>
-          <span class="sim-note" data-i18n="simNote">Based on 22 service days / month</span>
+      <aside class="offer-card" aria-label="Free 20-Minute Menu &amp; Margin Check">
+        <div class="offer-top">
+          <span class="offer-label" data-i18n="offerLabel">Free · 20 minutes</span>
+          <h2 data-i18n="offerTitle">The Menu &amp; Margin Check</h2>
+          <p data-i18n="offerSub">A working call with Bent about your restaurant — not a sales presentation.</p>
         </div>
-
-        <div class="sim-sliders">
-          <div class="slider-row">
-            <label for="sl-covers">
-              <span data-i18n="lblCovers">Covers per day</span>
-              <span class="slider-val" id="val-covers">80</span>
-            </label>
-            <input id="sl-covers" type="range" min="40" max="250" step="5" value="80">
+        <div class="offer-body">
+          <div class="offer-block">
+            <h3 data-i18n="bringTitle">What to have ready</h3>
+            <ul class="check-list bring">
+              <li data-i18n="bring1">Your current menu with prices</li>
+              <li data-i18n="bring2">Last month's food cost, if you have it</li>
+              <li data-i18n="bring3">Your biggest headache right now</li>
+            </ul>
           </div>
-
-          <div class="slider-row">
-            <label for="sl-check">
-              <span data-i18n="lblCheck">Average check per guest</span>
-              <span class="slider-val" id="val-check">285 kr</span>
-            </label>
-            <input id="sl-check" type="range" min="120" max="650" step="5" value="285">
-          </div>
-
-          <div class="slider-row">
-            <label for="sl-food">
-              <span data-i18n="lblFood">Current food cost %</span>
-              <span class="slider-val" id="val-food">33%</span>
-            </label>
-            <input id="sl-food" type="range" min="24" max="42" step="1" value="33">
+          <div class="offer-block">
+            <h3 data-i18n="leaveTitle">What you walk away with</h3>
+            <ul class="check-list">
+              <li data-i18n="leave1">Where your menu and pricing are costing you margin</li>
+              <li data-i18n="leave2">The first thing to fix, and why it comes first</li>
+              <li data-i18n="leave3">A straight answer from a chef who has run the numbers himself</li>
+            </ul>
           </div>
         </div>
-
-        <div class="sim-ledger">
-          <div class="ledger-row">
-            <div>
-              <span class="ledger-title" data-i18n="leak1Title">Average check uplift</span>
-              <span class="ledger-sub" id="leak1-sub">+20 kr per cover via floor timing &amp; wine/dessert rhythm — zero new guests needed</span>
-            </div>
-            <span class="ledger-amt" id="out-leak1">+35,200 kr</span>
-          </div>
-
-          <div class="ledger-row">
-            <div>
-              <span class="ledger-title" data-i18n="leak2Title">Portion creep &amp; over-ordering</span>
-              <span class="ledger-sub" id="leak2-sub">Recovering 2.5% hidden food cost drift in kitchen prep &amp; ordering</span>
-            </div>
-            <span class="ledger-amt" id="out-leak2">+12,540 kr</span>
-          </div>
-
-          <div class="ledger-row">
-            <div>
-              <span class="ledger-title" data-i18n="leak3Title">Menu engineering shift</span>
-              <span class="ledger-sub" data-i18n="leak3Sub">Guiding 15% of guests from low-margin fillers to high-contribution dishes</span>
-            </div>
-            <span class="ledger-amt" id="out-leak3">+7,920 kr</span>
-          </div>
+        <div class="offer-foot">
+          <a class="btn btn-primary btn-block" href="#book-call" data-i18n="offerCta">Book my free 20-min check</a>
+          <p class="micro" data-i18n="offerMicro">Takes 1 minute to request · Bent replies personally</p>
         </div>
-
-        <div class="sim-total">
-          <div class="total-row">
-            <span class="total-label" data-i18n="totalLabel">Estimated recoverable profit</span>
-            <div class="total-numbers">
-              <span class="total-mo" id="out-total-mo">+55,660 kr / mo</span>
-              <span class="total-yr" id="out-total-yr">+667,920 kr / year</span>
-            </div>
-          </div>
-
-          <a class="btn-primary" href="#book-call" data-i18n="simCta">Find these exact numbers on your real menu — Free 20-min check</a>
-          <p class="sim-foot-note" data-i18n="simFoot">Direct 1-on-1 call with Bent · English or Danish · No pitch deck</p>
-        </div>
-      </section>
+      </aside>
     </div>
   </section>
 
-  <!-- Interactive Menu Trap Micro-Demo -->
-  <section class="section section-ivory" id="menu-trap">
+  <!-- HOW IT WORKS -->
+  <section class="section section-ivory" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-i18n="howTitle">How the 20-minute check works</h2>
+        <p data-i18n="howSub">Three simple steps. You don't prepare a report — just bring what you already have.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3 data-i18n="step1T">Request your time</h3>
+          <p data-i18n="step1P">Fill in the short form below or call Bent directly. Tell him a little about your place.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3 data-i18n="step2T">Go through your menu together</h3>
+          <p data-i18n="step2P">In 20 minutes, Bent looks at your prices, food cost and dish mix with you, and asks the questions that find the leaks.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3 data-i18n="step3T">Leave with your first fix</h3>
+          <p data-i18n="step3P">You know where the margin is going and what to change first. What you do next is entirely up to you.</p>
+        </div>
+      </div>
+      <div class="steps-cta"><a class="btn btn-primary" href="#book-call" data-i18n="howCta">Book my free 20-min check</a></div>
+    </div>
+  </section>
+
+  <!-- MENU TRAP -->
+  <section class="section" id="menu-trap">
     <div class="wrap trap-wrap">
       <div class="section-head">
         <p class="kicker" data-i18n="trapKicker">The 10-second menu test</p>
@@ -892,8 +376,8 @@ input[type="range"]::-moz-range-thumb {
           <span class="dish-tag" data-i18n="dishBTag">Dish B · Bistro classic</span>
           <div class="dish-name" data-i18n="dishBName">House pasta &amp; herb emulsion</div>
           <div class="dish-stats">
-            <div><span data-i18n="lblMenuPrice2">Menu price</span><strong id="trap-price-b">95 kr</strong></div>
-            <div><span data-i18n="lblFoodPct2">Food cost</span><strong>25%</strong></div>
+            <div><span data-i18n="lblMenuPrice">Menu price</span><strong id="trap-price-b">95 kr</strong></div>
+            <div><span data-i18n="lblFoodPct">Food cost</span><strong>25%</strong></div>
           </div>
           <p class="dish-prompt" data-i18n="clickPickB">Click to pick Dish B &rarr;</p>
         </button>
@@ -906,7 +390,7 @@ input[type="range"]::-moz-range-thumb {
           <div class="bar-row">
             <strong data-i18n="barLabelA">Dish A (35% cost)</strong>
             <div class="bar-track"><div class="bar-fill-a"></div></div>
-            <strong id="bar-val-a" style="color:var(--olive);">113 kr</strong>
+            <strong id="bar-val-a" style="color:var(--olive);">114 kr</strong>
           </div>
           <div class="bar-row">
             <span data-i18n="barLabelB">Dish B (25% cost)</span>
@@ -914,79 +398,206 @@ input[type="range"]::-moz-range-thumb {
             <span id="bar-val-b">71 kr</span>
           </div>
         </div>
+        <a class="trap-cta" href="#book-call" data-i18n="trapCta">See which of your dishes earn the most — book the free check &rarr;</a>
       </div>
     </div>
   </section>
 
-  <!-- Compact High-Trust Proof -->
-  <section class="section section-stone" id="proof">
-    <div class="wrap proof-grid">
-      <div class="book-row">
-        <img class="book-cover" src="https://web-previews-studio.netlify.app/bent-andreasen/assets/book-cover.webp" alt="Opskriften på Succes i Restaurationsbranchen by Bent Andreasen" width="564" height="800">
-        <div class="proof-copy">
-          <p class="kicker" style="margin-bottom:8px;" data-i18n="proofKicker">Background &amp; Book</p>
-          <h2 data-i18n="proofTitle">Raised on a Danish inn. Trained in Michelin kitchens.</h2>
-          <p data-i18n="proofBody">Bent grew up on a traditional <em>kro</em> on Fyn and spent his career in hospitality — from 1–3★ Michelin kitchens to a BA in Nutrition &amp; Health, an Executive MBA from London, and daily food-quality work with Danish companies at Eurofins. His 2024 book, <em>Opskriften på Succes i Restaurationsbranchen</em> (BoD, 160 pages), puts real restaurant math into plain language.</p>
-          <div class="proof-links">
-            <a href="https://bogshop.bod.dk/opskriften-pa-succes-i-restaurationsbranchen-bent-andreasen-9788743058281" target="_blank" rel="noopener" data-i18n="linkBod">Order book on BoD &rarr;</a>
-            <a href="https://www.goodreads.com/author/list/7780857.Bent_Andreasen" target="_blank" rel="noopener">Goodreads &rarr;</a>
+  <!-- SIMULATOR -->
+  <section class="section section-stone" id="simulator">
+    <div class="wrap sim-grid">
+      <div class="sim-intro">
+        <h2 data-i18n="simTitle">What could the leaks be worth in your place?</h2>
+        <p data-i18n="simIntro">Move the sliders to match your restaurant. The calculator shows what three common leaks could add up to over a month.</p>
+        <p class="assume" data-i18n="simAssume">Illustration based on 22 service days a month and the assumptions shown next to each line. Your real numbers come from your own menu — that's what the check is for.</p>
+      </div>
+
+      <div class="sim-card">
+        <div class="sim-tools">
+          <span data-i18n="simNote">Currency</span>
+          <div class="seg" role="group" aria-label="Currency">
+            <button type="button" id="cur-DKK" class="active" data-cur="DKK">DKK</button>
+            <button type="button" id="cur-EUR" data-cur="EUR">EUR</button>
+            <button type="button" id="cur-USD" data-cur="USD">USD</button>
+          </div>
+        </div>
+        <div class="sim-sliders">
+          <div class="slider-row">
+            <label for="sl-covers"><span data-i18n="lblCovers">Covers per day</span><span class="slider-val" id="val-covers">80</span></label>
+            <input id="sl-covers" type="range" min="40" max="250" step="5" value="80">
+          </div>
+          <div class="slider-row">
+            <label for="sl-check"><span data-i18n="lblCheck">Average check per guest</span><span class="slider-val" id="val-check">285 kr</span></label>
+            <input id="sl-check" type="range" min="120" max="650" step="5" value="285">
+          </div>
+          <div class="slider-row">
+            <label for="sl-food"><span data-i18n="lblFood">Current food cost %</span><span class="slider-val" id="val-food">33%</span></label>
+            <input id="sl-food" type="range" min="24" max="42" step="1" value="33">
+          </div>
+        </div>
+
+        <div class="sim-ledger">
+          <div class="ledger-row">
+            <div>
+              <span class="ledger-title" data-i18n="leak1Title">Average check uplift</span>
+              <span class="ledger-sub" id="leak1-sub">+20 kr per cover via floor timing &amp; wine/dessert rhythm — zero new guests needed</span>
+            </div>
+            <span class="ledger-amt" id="out-leak1">+35,200 kr</span>
+          </div>
+          <div class="ledger-row">
+            <div>
+              <span class="ledger-title" data-i18n="leak2Title">Portion creep &amp; over-ordering</span>
+              <span class="ledger-sub" id="leak2-sub">Recovering 2.5% hidden food cost drift in kitchen prep &amp; ordering</span>
+            </div>
+            <span class="ledger-amt" id="out-leak2">+12,540 kr</span>
+          </div>
+          <div class="ledger-row">
+            <div>
+              <span class="ledger-title" data-i18n="leak3Title">Menu engineering shift</span>
+              <span class="ledger-sub" data-i18n="leak3Sub">Guiding 15% of guests from low-margin fillers to high-contribution dishes</span>
+            </div>
+            <span class="ledger-amt" id="out-leak3">+7,920 kr</span>
+          </div>
+        </div>
+
+        <div class="sim-total">
+          <div class="total-row">
+            <span class="total-label" data-i18n="totalLabel">Illustrative monthly potential</span>
+            <div class="total-numbers">
+              <span class="total-mo" id="out-total-mo">+55,660 kr / mo</span>
+              <span class="total-yr" id="out-total-yr">+667,920 kr / year</span>
+            </div>
+          </div>
+          <a class="btn btn-primary btn-block" href="#book-call" data-i18n="simCta">Check these numbers on my real menu — free</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROOF -->
+  <section class="section section-ivory" id="proof">
+    <div class="wrap">
+      <div class="proof-top">
+        <div class="portrait-card">
+          <img src="assets/bent-andreasen.jpg" alt="Bent Andreasen, Michelin chef and restaurant profit consultant" width="400" height="500" loading="lazy">
+        </div>
+        <div class="about">
+          <h2 data-i18n="proofTitle">A chef who learned to read the numbers.</h2>
+          <p data-i18n="proofBody">Bent grew up on a traditional kro on Fyn and has worked in hospitality his whole life, including 1–3★ Michelin kitchens. Today he helps restaurant and café owners get control of their finances, leadership and daily operations — in plain language, and at eye level.</p>
+          <ul class="cred-list">
+            <li data-i18n="cred1">Chef from 1–3★ Michelin kitchens</li>
+            <li data-i18n="cred2">25+ years in hospitality, 7 countries</li>
+            <li data-i18n="cred3">Restaurant &amp; hotel consultant for 8+ years</li>
+            <li data-i18n="cred4">Executive MBA, London</li>
+            <li data-i18n="cred5">BA in Nutrition &amp; Health</li>
+            <li data-i18n="cred6">Certified project manager, lean consultant &amp; coach</li>
+          </ul>
+          <div class="book-inline">
+            <img src="assets/book-cover.webp" alt="Book cover: Opskriften på Succes i Restaurationsbranchen by Bent Andreasen" width="564" height="800" loading="lazy">
+            <p><strong data-i18n-html="bookT">Author of <em>Opskriften på Succes i Restaurationsbranchen</em> (2024).</strong> <span data-i18n="bookD">Menu psychology, pricing, cost control and keeping good staff.</span><br><a href="https://bogshop.bod.dk/opskriften-pa-succes-i-restaurationsbranchen-bent-andreasen-9788743058281" target="_blank" rel="noopener" data-i18n="linkBod">See the book on BoD &rarr;</a></p>
           </div>
         </div>
       </div>
 
-      <aside class="quote-card" aria-label="Client quote">
-        <blockquote data-i18n="clientQuote">&ldquo;Before working with Bent, I was full of worry — especially about the finances of my café. I was guessing when pricing my items and wasn't sure if I was even making money. With Bent's help and accounting tool, I learned to calculate my products properly. It gave me real peace of mind and the confidence to say no to work that didn't pay — without guilt.&rdquo;</blockquote>
-        <p class="quote-attr" data-i18n="clientAttr">Independent café owner, Denmark</p>
-      </aside>
+      <div class="quotes">
+        <figure class="quote-card">
+          <p class="quote-title" data-i18n="q1T">Tryghed, overblik og sund økonomi</p>
+          <blockquote data-i18n="q1">"Before I started working with Bent, I was full of worry — especially about the finances of my café. I was guessing when pricing my items, and I wasn't sure if I was even making money. With Bent's course and help I got access to his accounting tool and learned to calculate my products and offers correctly. It gave me a huge peace of mind and a solid basis for making decisions."</blockquote>
+          <figcaption class="quote-attr" data-i18n="q1A">Café owner, from Bent's client testimonials</figcaption>
+        </figure>
+        <figure class="quote-card">
+          <p class="quote-title" data-i18n="q2T">Lederskab, medarbejderdialog og balance</p>
+          <blockquote data-i18n="q2">"Bent has been a huge support on my journey as a new restaurant owner. I had never been a boss before... Bent has not only helped me get the finances under control, but also to get a more sustainable everyday life. Today I work fewer hours, but with greater effect. It all hangs together better — and it wouldn't have without Bent."</blockquote>
+          <figcaption class="quote-attr" data-i18n="q2A">New restaurant owner, from Bent's client testimonials</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
-  <!-- Focused Direct Booking -->
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="wrap faq-grid">
+      <div>
+        <h2 data-i18n="faqTitle">Questions before you book</h2>
+        <p class="faq-lead" data-i18n="faqLead">Short answers, so you know exactly what you're signing up for.</p>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary data-i18n="faq1Q">Is the check really free?</summary>
+          <p data-i18n="faq1A">Yes. It's 20 minutes with Bent, and it costs nothing. If it makes sense to work together afterwards, he'll tell you how. If not, you still leave with a clear first fix.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq2Q">Will I get a sales pitch?</summary>
+          <p data-i18n="faq2A">The call is about your menu and your numbers. Bent goes through them with you and tells you straight what he sees.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq3Q">What should I have ready?</summary>
+          <p data-i18n="faq3A">Your current menu with prices, and last month's food cost if you know it. That's enough to get started.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq4Q">My restaurant is busy. Isn't that enough?</summary>
+          <p data-i18n="faq4A">Busy tables don't guarantee a healthy bottom line. Pricing, portions, food cost drift and the mix of dishes guests choose all decide how much of the revenue you actually keep.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq5Q">Danish or English?</summary>
+          <p data-i18n="faq5A">Both. Just tell Bent which you prefer when you book.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
   <section class="section section-ivory" id="book-call">
     <div class="wrap book-grid">
-      <div>
+      <div class="book-copy">
         <p class="kicker" data-i18n="bookKicker">Free 20-Minute Menu &amp; Margin Check</p>
-        <h2 style="font-family:var(--serif);font-size:clamp(30px,3.5vw,42px);font-weight:400;line-height:1.14;margin-bottom:14px;" data-i18n="bookTitle">Let's find these exact numbers on your real menu.</h2>
-        <p style="color:var(--ink-soft);max-width:46ch;" data-i18n="bookSub">Bring your current menu and last month's food cost. In 20 minutes, Bent will tell you straight where margin is sitting on the table — no obligation, no 100,000 kr course pitch.</p>
+        <h2 data-i18n="bookTitle">Find out where your money is going — in 20 minutes.</h2>
+        <p data-i18n="bookSub">Send your details and Bent will get back to you personally to agree a time. Have your menu and last month's food cost ready for the call.</p>
 
-        <div class="book-summary-pill" id="sim-summary-pill">
-          Your simulator estimate: 80 covers/day · 285 kr check · 33% food cost &rarr; <strong>+55,660 kr / mo</strong>
-        </div>
+        <div class="book-summary-pill" id="sim-summary-pill">Your calculator estimate: 80 covers/day · 285 kr check · 33% food cost &rarr; <strong>+55,660 kr / mo</strong></div>
+
+        <ul class="check-list book-recap">
+          <li data-i18n="leave1">Where your menu and pricing are costing you margin</li>
+          <li data-i18n="leave2">The first thing to fix, and why it comes first</li>
+          <li data-i18n="recap3">Free, 1-on-1, no obligation</li>
+        </ul>
 
         <div class="direct-meta">
-          <p><strong data-i18n="lblEmail">Email:</strong> <a href="mailto:bent@bentandreasen.com">bent@bentandreasen.com</a></p>
           <p><strong data-i18n="lblPhone">Phone:</strong> <a href="tel:+4524257050">+45 24 25 70 50</a></p>
+          <p><strong data-i18n="lblEmail">Email:</strong> <a href="mailto:bent@bentandreasen.com">bent@bentandreasen.com</a></p>
           <p><strong data-i18n="lblOffice">Office:</strong> Backersvej 6, 2300 Copenhagen · banordic consulting · CVR DK-40141049</p>
         </div>
       </div>
 
       <form class="form-card" id="checkForm">
+        <h3 data-i18n="formTitle">Request your free check</h3>
         <div class="form-row form-row-2">
           <div>
             <label for="f-name" data-i18n="fName">Your name</label>
-            <input id="f-name" type="text" required placeholder="Mads Lind">
+            <input id="f-name" type="text" required autocomplete="name" placeholder="Mads Lind">
           </div>
           <div>
             <label for="f-venue" data-i18n="fVenue">Restaurant or café</label>
-            <input id="f-venue" type="text" required placeholder="Bistro Nord">
+            <input id="f-venue" type="text" required autocomplete="organization" placeholder="Bistro Nord">
           </div>
         </div>
         <div class="form-row form-row-2">
           <div>
             <label for="f-email" data-i18n="fEmail">Email</label>
-            <input id="f-email" type="email" required placeholder="you@restaurant.com">
+            <input id="f-email" type="email" required autocomplete="email" placeholder="you@restaurant.com">
           </div>
           <div>
             <label for="f-city" data-i18n="fCity">City</label>
-            <input id="f-city" type="text" placeholder="Copenhagen">
+            <input id="f-city" type="text" autocomplete="address-level2" placeholder="Copenhagen">
           </div>
         </div>
         <div class="form-row">
           <label for="f-note" data-i18n="fNote">Biggest headache right now (optional)</label>
-          <textarea id="f-note" placeholder="Food cost, menu pricing, quiet midweek tables..."></textarea>
+          <textarea id="f-note" placeholder="Food cost, menu pricing, quiet midweek tables..." data-i18n-placeholder="fNotePh"></textarea>
         </div>
-        <button type="submit" class="btn-primary" data-i18n="fSubmit">Book my free 20-min Menu &amp; Margin Check</button>
+        <button type="submit" class="btn btn-primary btn-block" data-i18n="fSubmit">Book my free 20-min Menu &amp; Margin Check</button>
         <div class="form-status" id="formStatus" role="status"></div>
+        <p class="form-alt"><span data-i18n="formAlt">Prefer to talk?</span> <a href="tel:+4524257050">+45 24 25 70 50</a></p>
       </form>
     </div>
   </section>
@@ -1004,35 +615,56 @@ input[type="range"]::-moz-range-thumb {
   </div>
 </footer>
 
+<div class="mobile-cta" id="mobileCta" aria-hidden="true">
+  <a class="btn btn-primary" href="#book-call" data-i18n="mobileCta">Book my free 20-min check</a>
+  <a class="btn btn-outline call" href="tel:+4524257050" aria-label="Call Bent">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+  </a>
+</div>
+
 <script>
 (function () {
-  var state = { lang: "en", cur: "DKK", pickedDish: null };
+  var state = { lang: "en", cur: "DKK", pickedDish: null, simTouched: false };
 
   var currencies = {
-    DKK: { rate: 1, checkMin: 120, checkMax: 650, checkStep: 5, checkDefault: 285, uplift: 20, engPerCover: 30, dishA: 175, dishB: 95 },
-    EUR: { rate: 1 / 7.45, checkMin: 16, checkMax: 90, checkStep: 1, checkDefault: 38, uplift: 3, engPerCover: 4, dishA: 24, dishB: 13 },
-    USD: { rate: 1 / 6.9, checkMin: 18, checkMax: 95, checkStep: 1, checkDefault: 42, uplift: 3, engPerCover: 4.5, dishA: 26, dishB: 14 }
+    DKK: { checkMin: 120, checkMax: 650, checkStep: 5, uplift: 20, engPerCover: 30, dishA: 175, dishB: 95 },
+    EUR: { checkMin: 16, checkMax: 90, checkStep: 1, uplift: 3, engPerCover: 4, dishA: 24, dishB: 13 },
+    USD: { checkMin: 18, checkMax: 95, checkStep: 1, uplift: 3, engPerCover: 4.5, dishA: 26, dishB: 14 }
   };
 
   var dict = {
     en: {
-      navCta: "Book 20-min check",
-      kicker: "30 years in 1–3★ Michelin kitchens · Executive MBA (London)",
-      heroH1: "Where is your restaurant <em>quietly leaking</em> profit?",
-      heroLead: "I help independent restaurant and café owners fix hidden menu costs and turn busy tables into real bottom-line profit — no fluff, no bloated courses, real fixes.",
-      photoCaption: "Busy tables don't guarantee healthy margins.",
-      simTitle: "Profit-Leak Simulator",
-      simNote: "Based on 22 service days / month",
-      lblCovers: "Covers per day",
-      lblCheck: "Average check per guest",
-      lblFood: "Current food cost %",
-      leak1Title: "Average check uplift",
-      leak2Title: "Portion creep & over-ordering",
-      leak3Title: "Menu engineering shift",
-      leak3Sub: "Guiding 15% of guests from low-margin fillers to high-contribution dishes",
-      totalLabel: "Estimated recoverable profit",
-      simCta: "Find these exact numbers on your real menu — Free 20-min check",
-      simFoot: "Direct 1-on-1 call with Bent · English or Danish · No pitch deck",
+      brandSub: "Restaurant Profit Consultant",
+      navCta: "Book my free check",
+      kicker: "For independent restaurant & café owners",
+      heroH1: "Busy every night, but the profit <em>isn't showing up?</em>",
+      heroLead: "In a free 20-minute Menu & Margin Check, Bent goes through your real menu with you and shows you where the money is going — and what to fix first. No new guests needed.",
+      heroCta: "Book my free 20-min check",
+      heroCall: "or call Bent: +45 24 25 70 50",
+      heroMicro: "Free · 1-on-1 with Bent · English or Danish · No obligation",
+      bentCreds: "Michelin chef · Executive MBA, London · 25+ years in hospitality · Author of <em>Opskriften på Succes i Restaurationsbranchen</em>",
+      offerLabel: "Free · 20 minutes",
+      offerTitle: "The Menu & Margin Check",
+      offerSub: "A working call with Bent about your restaurant — not a sales presentation.",
+      bringTitle: "What to have ready",
+      bring1: "Your current menu with prices",
+      bring2: "Last month's food cost, if you have it",
+      bring3: "Your biggest headache right now",
+      leaveTitle: "What you walk away with",
+      leave1: "Where your menu and pricing are costing you margin",
+      leave2: "The first thing to fix, and why it comes first",
+      leave3: "A straight answer from a chef who has run the numbers himself",
+      offerCta: "Book my free 20-min check",
+      offerMicro: "Takes 1 minute to request · Bent replies personally",
+      howTitle: "How the 20-minute check works",
+      howSub: "Three simple steps. You don't prepare a report — just bring what you already have.",
+      step1T: "Request your time",
+      step1P: "Fill in the short form below or call Bent directly. Tell him a little about your place.",
+      step2T: "Go through your menu together",
+      step2P: "In 20 minutes, Bent looks at your prices, food cost and dish mix with you, and asks the questions that find the leaks.",
+      step3T: "Leave with your first fix",
+      step3P: "You know where the margin is going and what to change first. What you do next is entirely up to you.",
+      howCta: "Book my free 20-min check",
       trapKicker: "The 10-second menu test",
       trapTitle: "Which dish actually makes you more money?",
       trapSub: "Almost every restaurateur tracks food cost percentage. Click the dish you would rather sell 50 plates of tonight.",
@@ -1041,31 +673,71 @@ input[type="range"]::-moz-range-thumb {
       dishBTag: "Dish B · Bistro classic",
       dishBName: "House pasta & herb emulsion",
       lblMenuPrice: "Menu price",
-      lblMenuPrice2: "Menu price",
       lblFoodPct: "Food cost",
-      lblFoodPct2: "Food cost",
       clickPick: "Click to pick Dish A →",
       clickPickB: "Click to pick Dish B →",
       barLabelA: "Dish A (35% cost)",
       barLabelB: "Dish B (25% cost)",
-      proofKicker: "Background & Book",
-      proofTitle: "Raised on a Danish inn. Trained in Michelin kitchens.",
-      proofBody: "Bent grew up on a traditional kro on Fyn and spent his career in hospitality — from 1–3★ Michelin kitchens to a BA in Nutrition & Health, an Executive MBA from London, and daily food-quality work with Danish companies at Eurofins. His 2024 book, Opskriften på Succes i Restaurationsbranchen (BoD, 160 pages), puts real restaurant math into plain language.",
-      linkBod: "Order book on BoD →",
-      clientQuote: "“Before working with Bent, I was full of worry — especially about the finances of my café. I was guessing when pricing my items and wasn't sure if I was even making money. With Bent's help and accounting tool, I learned to calculate my products properly. It gave me real peace of mind and the confidence to say no to work that didn't pay — without guilt.”",
-      clientAttr: "Independent café owner, Denmark",
+      trapCta: "See which of your dishes earn the most — book the free check →",
+      simTitle: "What could the leaks be worth in your place?",
+      simIntro: "Move the sliders to match your restaurant. The calculator shows what three common leaks could add up to over a month.",
+      simAssume: "Illustration based on 22 service days a month and the assumptions shown next to each line. Your real numbers come from your own menu — that's what the check is for.",
+      simNote: "Currency",
+      lblCovers: "Covers per day",
+      lblCheck: "Average check per guest",
+      lblFood: "Current food cost %",
+      leak1Title: "Average check uplift",
+      leak2Title: "Portion creep & over-ordering",
+      leak3Title: "Menu engineering shift",
+      leak3Sub: "Guiding 15% of guests from low-margin fillers to high-contribution dishes",
+      totalLabel: "Illustrative monthly potential",
+      simCta: "Check these numbers on my real menu — free",
+      proofTitle: "A chef who learned to read the numbers.",
+      proofBody: "Bent grew up on a traditional kro on Fyn and has worked in hospitality his whole life, including 1–3★ Michelin kitchens. Today he helps restaurant and café owners get control of their finances, leadership and daily operations — in plain language, and at eye level.",
+      cred1: "Chef from 1–3★ Michelin kitchens",
+      cred2: "25+ years in hospitality, 7 countries",
+      cred3: "Restaurant & hotel consultant for 8+ years",
+      cred4: "Executive MBA, London",
+      cred5: "BA in Nutrition & Health",
+      cred6: "Certified project manager, lean consultant & coach",
+      bookT: "Author of <em>Opskriften på Succes i Restaurationsbranchen</em> (2024).",
+      bookD: "Menu psychology, pricing, cost control and keeping good staff.",
+      linkBod: "See the book on BoD →",
+      q1T: "Security, overview and healthy finances",
+      q1: "“Before I started working with Bent, I was full of worry — especially about the finances of my café. I was guessing when pricing my items, and I wasn't sure if I was even making money. With Bent's course and help I got access to his accounting tool and learned to calculate my products and offers correctly. It gave me a huge peace of mind and a solid basis for making decisions.”",
+      q1A: "Café owner, from Bent's client testimonials",
+      q2T: "Leadership, staff dialogue and balance",
+      q2: "“Bent has been a huge support on my journey as a new restaurant owner. I had never been a boss before… Bent has not only helped me get the finances under control, but also to get a more sustainable everyday life. Today I work fewer hours, but with greater effect. It all hangs together better — and it wouldn't have without Bent.”",
+      q2A: "New restaurant owner, from Bent's client testimonials",
+      faqTitle: "Questions before you book",
+      faqLead: "Short answers, so you know exactly what you're signing up for.",
+      faq1Q: "Is the check really free?",
+      faq1A: "Yes. It's 20 minutes with Bent, and it costs nothing. If it makes sense to work together afterwards, he'll tell you how. If not, you still leave with a clear first fix.",
+      faq2Q: "Will I get a sales pitch?",
+      faq2A: "The call is about your menu and your numbers. Bent goes through them with you and tells you straight what he sees.",
+      faq3Q: "What should I have ready?",
+      faq3A: "Your current menu with prices, and last month's food cost if you know it. That's enough to get started.",
+      faq4Q: "My restaurant is busy. Isn't that enough?",
+      faq4A: "Busy tables don't guarantee a healthy bottom line. Pricing, portions, food cost drift and the mix of dishes guests choose all decide how much of the revenue you actually keep.",
+      faq5Q: "Danish or English?",
+      faq5A: "Both. Just tell Bent which you prefer when you book.",
       bookKicker: "Free 20-Minute Menu & Margin Check",
-      bookTitle: "Let's find these exact numbers on your real menu.",
-      bookSub: "Bring your current menu and last month's food cost. In 20 minutes, Bent will tell you straight where margin is sitting on the table — no obligation, no 100,000 kr course pitch.",
+      bookTitle: "Find out where your money is going — in 20 minutes.",
+      bookSub: "Send your details and Bent will get back to you personally to agree a time. Have your menu and last month's food cost ready for the call.",
+      recap3: "Free, 1-on-1, no obligation",
       lblEmail: "Email:",
       lblPhone: "Phone:",
       lblOffice: "Office:",
+      formTitle: "Request your free check",
       fName: "Your name",
       fVenue: "Restaurant or café",
       fEmail: "Email",
       fCity: "City",
       fNote: "Biggest headache right now (optional)",
+      fNotePh: "Food cost, menu pricing, quiet midweek tables...",
       fSubmit: "Book my free 20-min Menu & Margin Check",
+      formAlt: "Prefer to talk?",
+      mobileCta: "Book my free 20-min check",
       perMo: "/ mo",
       perYr: "/ year",
       verdictRight: "Spot on — Dish A wins by a mile.",
@@ -1073,23 +745,37 @@ input[type="range"]::-moz-range-thumb {
       trapExplain: "You cannot deposit a percentage in the bank. Dish A has a higher food cost % (35%), yet leaves far more actual cash per plate to pay wages, rent, and profit. Chasing a lower percentage often starves your bottom line."
     },
     da: {
-      navCta: "Book 20-min tjek",
-      kicker: "30 år i 1–3★ Michelin-køkkener · Executive MBA (London)",
-      heroH1: "Hvor <em>siver pengene stille ud</em> i din restaurant?",
-      heroLead: "Jeg hjælper selvstændige restauratører og caféejere med at finde de skjulte omkostninger i menukortet og forvandle travle aftener til reel bundlinje — ingen varm luft, kun konkrete greb.",
-      photoCaption: "Fulde borde giver kun overskud, hvis økonomien bag menukortet holder.",
-      simTitle: "Bundlinje- & Lækageberegner",
-      simNote: "Beregnet ud fra 22 åbningsdage / md.",
-      lblCovers: "Kuverter pr. dag",
-      lblCheck: "Gennemsnitsregning pr. gæst",
-      lblFood: "Nuværende kostpris %",
-      leak1Title: "Løft i gennemsnitsregning",
-      leak2Title: "Portionsglid & overbestilling",
-      leak3Title: "Menukort-psykologi & ret-mix",
-      leak3Sub: "Når 15% af gæsterne vælger retter med højere dækningsbidrag i kroner",
-      totalLabel: "Estimeret potentiale på bundlinjen",
-      simCta: "Lad os finde tallene på dit eget menukort — Gratis 20-min tjek",
-      simFoot: "Direkte 1-til-1 samtale med Bent · Dansk eller engelsk · Ingen salgsgas",
+      brandSub: "Restaurant Profit Consultant",
+      navCta: "Book mit gratis tjek",
+      kicker: "Til selvstændige restauratører & caféejere",
+      heroH1: "Fuldt hus hver aften, men overskuddet <em>udebliver?</em>",
+      heroLead: "På et gratis 20-minutters Menu- & Margin-tjek gennemgår Bent dit rigtige menukort sammen med dig og viser, hvor pengene forsvinder hen — og hvad du skal rette først. Uden én ny gæst.",
+      heroCta: "Book mit gratis 20-min tjek",
+      heroCall: "eller ring til Bent: +45 24 25 70 50",
+      heroMicro: "Gratis · 1-til-1 med Bent · Dansk eller engelsk · Uforpligtende",
+      bentCreds: "Michelin-kok · Executive MBA, London · 25+ år i branchen · Forfatter til <em>Opskriften på Succes i Restaurationsbranchen</em>",
+      offerLabel: "Gratis · 20 minutter",
+      offerTitle: "Menu- & Margin-tjekket",
+      offerSub: "En arbejdssamtale med Bent om din restaurant — ikke en salgspræsentation.",
+      bringTitle: "Hav klar",
+      bring1: "Dit nuværende menukort med priser",
+      bring2: "Sidste måneds vareforbrug, hvis du har det",
+      bring3: "Din største hovedpine lige nu",
+      leaveTitle: "Det går du fra samtalen med",
+      leave1: "Hvor dit menukort og dine priser koster dig avance",
+      leave2: "Det første, du skal rette, og hvorfor det kommer først",
+      leave3: "Et ærligt svar fra en kok, der selv har regnet på det",
+      offerCta: "Book mit gratis 20-min tjek",
+      offerMicro: "Tager 1 minut at bestille · Bent svarer personligt",
+      howTitle: "Sådan foregår 20-minutters tjekket",
+      howSub: "Tre enkle trin. Du skal ikke forberede en rapport — bare hav det, du allerede har.",
+      step1T: "Bestil din tid",
+      step1P: "Udfyld den korte formular nedenfor eller ring direkte til Bent. Fortæl lidt om dit sted.",
+      step2T: "Gennemgå menukortet sammen",
+      step2P: "På 20 minutter kigger Bent på dine priser, dit vareforbrug og dit ret-mix sammen med dig og stiller de spørgsmål, der finder lækagerne.",
+      step3T: "Gå derfra med dit første greb",
+      step3P: "Du ved, hvor avancen forsvinder hen, og hvad du skal ændre først. Hvad du gør derefter, bestemmer du helt selv.",
+      howCta: "Book mit gratis 20-min tjek",
       trapKicker: "10-sekunders menutesten",
       trapTitle: "Hvilken ret tjener du faktisk flest penge på?",
       trapSub: "Næsten alle i branchen kigger på kostprisprocenten. Klik på den ret, du helst vil sælge 50 portioner af i aften.",
@@ -1098,31 +784,71 @@ input[type="range"]::-moz-range-thumb {
       dishBTag: "Ret B · Bistroklassiker",
       dishBName: "Husets pasta & urteemulsion",
       lblMenuPrice: "Menupris",
-      lblMenuPrice2: "Menupris",
       lblFoodPct: "Kostpris",
-      lblFoodPct2: "Kostpris",
       clickPick: "Klik for at vælge Ret A →",
       clickPickB: "Klik for at vælge Ret B →",
       barLabelA: "Ret A (35% kostpris)",
       barLabelB: "Ret B (25% kostpris)",
-      proofKicker: "Baggrund & Bog",
-      proofTitle: "Opvokset på en fynsk kro. Uddannet i Michelin-køkkener.",
-      proofBody: "Bent har været i branchen hele sit liv — fra kok i 1–3★ Michelin-køkkener til BA i Ernæring og Sundhed, Executive MBA fra London og dagligt arbejde med fødevarekvalitet hos Eurofins. Hans bog fra 2024, Opskriften på Succes i Restaurationsbranchen (BoD, 160 sider), gør restaurantøkonomi jordnær og håndgribelig.",
-      linkBod: "Bestil bogen hos BoD →",
-      clientQuote: "“Inden jeg begyndte samarbejdet med Bent, var jeg fyldt med bekymringer – især omkring økonomien i min café. Jeg famlede i blinde, når jeg skulle prissætte mine varer. Med Bents hjælp og regnskabsværktøj lærte jeg at regne korrekt på mine produkter og tilbud. Det gav mig en kæmpe ro i maven og modet til at sige nej til opgaver, der ikke kunne betale sig – uden dårlig samvittighed.”",
-      clientAttr: "Selvstændig caféejer, Danmark",
+      trapCta: "Se hvilke af dine retter, der tjener mest — book det gratis tjek →",
+      simTitle: "Hvad kan lækagerne være værd hos dig?",
+      simIntro: "Flyt på skyderne, så de passer til din restaurant. Beregneren viser, hvad tre almindelige lækager kan løbe op i på en måned.",
+      simAssume: "Illustration baseret på 22 åbningsdage om måneden og de antagelser, der står ved hver linje. Dine rigtige tal kommer fra dit eget menukort — det er det, tjekket er til.",
+      simNote: "Valuta",
+      lblCovers: "Kuverter pr. dag",
+      lblCheck: "Gennemsnitsregning pr. gæst",
+      lblFood: "Nuværende kostpris %",
+      leak1Title: "Løft i gennemsnitsregning",
+      leak2Title: "Portionsglid & overbestilling",
+      leak3Title: "Menukort-psykologi & ret-mix",
+      leak3Sub: "Når 15% af gæsterne vælger retter med højere dækningsbidrag i kroner",
+      totalLabel: "Illustrativt potentiale pr. måned",
+      simCta: "Tjek tallene på mit eget menukort — gratis",
+      proofTitle: "En kok, der lærte at læse tallene.",
+      proofBody: "Bent voksede op på en god kro på Fyn og har været i branchen hele sit liv, blandt andet i 1–3★ Michelin-køkkener. I dag hjælper han restauratører og caféejere med at få styr på økonomi, ledelse og den daglige drift — i et sprog, man forstår, og i øjenhøjde.",
+      cred1: "Kok fra 1–3★ Michelin-køkkener",
+      cred2: "25+ år i branchen, 7 lande",
+      cred3: "Restaurant- & hotelkonsulent i 8+ år",
+      cred4: "Executive MBA, London",
+      cred5: "BA i Ernæring og Sundhed",
+      cred6: "Certificeret projektleder, lean-konsulent & coach",
+      bookT: "Forfatter til <em>Opskriften på Succes i Restaurationsbranchen</em> (2024).",
+      bookD: "Menupsykologi, prissætning, omkostningsstyring og fastholdelse af dygtigt personale.",
+      linkBod: "Se bogen hos BoD →",
+      q1T: "Tryghed, overblik og sund økonomi",
+      q1: "“Inden jeg begyndte samarbejdet med Bent, var jeg fyldt med bekymringer – især omkring økonomien i min café. Jeg famlede i blinde, når jeg skulle prissætte mine varer, og jeg var usikker på, om jeg overhovedet tjente penge. Med Bents kursus og hjælp fik jeg adgang til hans regnskabsværktøj og lærte at regne korrekt på mine produkter og tilbud. Det gav mig en kæmpe ro i maven og et solidt grundlag at træffe beslutninger ud fra.”",
+      q1A: "Caféejer, fra Bents kundeudtalelser",
+      q2T: "Lederskab, medarbejderdialog og balance",
+      q2: "“Bent har været en kæmpe støtte i min rejse som ny restaurantejer. Jeg havde aldrig prøvet at være chef før… Bent har ikke blot hjulpet mig med at få styr på økonomien, men også med at få en mere bæredygtig hverdag. I dag arbejder jeg færre timer, men med større effekt. Det hele hænger bedre sammen – og det havde det ikke gjort uden Bent.”",
+      q2A: "Ny restaurantejer, fra Bents kundeudtalelser",
+      faqTitle: "Spørgsmål, før du booker",
+      faqLead: "Korte svar, så du ved præcis, hvad du siger ja til.",
+      faq1Q: "Er tjekket virkelig gratis?",
+      faq1A: "Ja. Det er 20 minutter med Bent, og det koster ikke noget. Hvis det giver mening at arbejde sammen bagefter, fortæller han hvordan. Hvis ikke, går du stadig derfra med et klart første greb.",
+      faq2Q: "Får jeg en salgstale?",
+      faq2A: "Samtalen handler om dit menukort og dine tal. Bent gennemgår dem sammen med dig og siger ligeud, hvad han ser.",
+      faq3Q: "Hvad skal jeg have klar?",
+      faq3A: "Dit nuværende menukort med priser og sidste måneds vareforbrug, hvis du kender det. Det er nok til at komme i gang.",
+      faq4Q: "Min restaurant har travlt. Er det ikke nok?",
+      faq4A: "Fulde borde er ingen garanti for en sund bundlinje. Priser, portioner, stigende vareforbrug og hvilke retter gæsterne vælger, afgør, hvor meget af omsætningen du faktisk beholder.",
+      faq5Q: "Dansk eller engelsk?",
+      faq5A: "Begge dele. Skriv bare til Bent, hvad du foretrækker, når du booker.",
       bookKicker: "Gratis 20-minutters Menu- & Margin-tjek",
-      bookTitle: "Lad os finde de her tal på dit eget menukort.",
-      bookSub: "Medbring dit menukort og sidste måneds vareforbrug. På 20 minutter giver Bent dig et ærligt billede af, hvor der ligger penge på bordet — helt uforpligtende.",
+      bookTitle: "Find ud af, hvor pengene bliver af — på 20 minutter.",
+      bookSub: "Send dine oplysninger, så vender Bent personligt tilbage for at aftale en tid. Hav dit menukort og sidste måneds vareforbrug klar til samtalen.",
+      recap3: "Gratis, 1-til-1, uforpligtende",
       lblEmail: "E-mail:",
       lblPhone: "Telefon:",
       lblOffice: "Kontor:",
+      formTitle: "Bestil dit gratis tjek",
       fName: "Dit navn",
       fVenue: "Restaurant eller café",
       fEmail: "E-mail",
       fCity: "By",
       fNote: "Største udfordring lige nu (valgfrit)",
+      fNotePh: "Vareforbrug, priser på menukortet, stille hverdagsaftener...",
       fSubmit: "Book mit gratis 20-min Menu- & Margin-tjek",
+      formAlt: "Vil du hellere ringe?",
+      mobileCta: "Book mit gratis 20-min tjek",
       perMo: "/ md.",
       perYr: "/ år",
       verdictRight: "Helt rigtigt — Ret A vinder stort.",
@@ -1151,51 +877,41 @@ input[type="range"]::-moz-range-thumb {
     var days = 22;
     var monthlyCovers = covers * days;
     var monthlyRev = monthlyCovers * check;
-
-    // 1. Average check uplift (Bent's exact +20 kr / +€3 / +$3 per cover math)
     var leak1 = monthlyCovers * c.uplift;
-
-    // 2. Portion creep & over-ordering recovery (1.5% to 4% depending on current food cost %)
     var recoverPct = Math.max(0.015, Math.min(0.04, (foodPct - 24) * 0.002 + 0.012));
     var leak2 = monthlyRev * recoverPct;
-
-    // 3. Menu engineering shift (15% of covers shifted to higher-contribution dishes)
     var leak3 = monthlyCovers * 0.15 * c.engPerCover;
-
     var totalMo = leak1 + leak2 + leak3;
     var totalYr = totalMo * 12;
+    var d = dict[state.lang];
 
     document.getElementById("val-covers").textContent = covers;
     document.getElementById("val-check").textContent = fmt(check);
     document.getElementById("val-food").textContent = foodPct + "%";
-
     document.getElementById("out-leak1").textContent = "+" + fmt(leak1);
     document.getElementById("out-leak2").textContent = "+" + fmt(leak2);
     document.getElementById("out-leak3").textContent = "+" + fmt(leak3);
-
-    var d = dict[state.lang];
     document.getElementById("out-total-mo").textContent = "+" + fmt(totalMo) + " " + d.perMo;
     document.getElementById("out-total-yr").textContent = "+" + fmt(totalYr) + " " + d.perYr;
 
+    var pct = (recoverPct * 100).toFixed(1);
     if (state.lang === "da") {
       document.getElementById("leak1-sub").textContent = "+" + fmt(c.uplift) + " pr. gæst via timing på gulvet, vin & dessert — uden én ny gæst";
-      document.getElementById("leak2-sub").textContent = "Genfind " + (recoverPct * 100).toFixed(1).replace(".", ",") + "% skjult råvarespild og portionsglid i køkkenet";
+      document.getElementById("leak2-sub").textContent = "Genfind " + pct.replace(".", ",") + "% skjult råvarespild og portionsglid i køkkenet";
       document.getElementById("sim-summary-pill").innerHTML = "Dit beregnede potentiale: " + covers + " kuverter/dag · " + fmt(check) + " gns. · " + foodPct + "% kostpris &rarr; <strong>+" + fmt(totalMo) + " / md.</strong>";
     } else {
       document.getElementById("leak1-sub").textContent = "+" + fmt(c.uplift) + " per cover via floor timing & wine/dessert rhythm — zero new guests needed";
-      document.getElementById("leak2-sub").textContent = "Recovering " + (recoverPct * 100).toFixed(1) + "% hidden food cost drift in kitchen prep & ordering";
-      document.getElementById("sim-summary-pill").innerHTML = "Your simulator estimate: " + covers + " covers/day · " + fmt(check) + " avg check · " + foodPct + "% food cost &rarr; <strong>+" + fmt(totalMo) + " / mo</strong>";
+      document.getElementById("leak2-sub").textContent = "Recovering " + pct + "% hidden food cost drift in kitchen prep & ordering";
+      document.getElementById("sim-summary-pill").innerHTML = "Your calculator estimate: " + covers + " covers/day · " + fmt(check) + " avg check · " + foodPct + "% food cost &rarr; <strong>+" + fmt(totalMo) + " / mo</strong>";
     }
+    document.getElementById("sim-summary-pill").style.display = state.simTouched ? "" : "none";
 
-    // Update Menu Trap currency values
-    var contribA = Math.round(c.dishA * 0.65);
-    var contribB = Math.round(c.dishB * 0.75);
     document.getElementById("trap-price-a").textContent = fmt(c.dishA);
     document.getElementById("trap-price-b").textContent = fmt(c.dishB);
-    document.getElementById("bar-val-a").textContent = fmt(contribA);
-    document.getElementById("bar-val-b").textContent = fmt(contribB);
+    document.getElementById("bar-val-a").textContent = fmt(c.dishA * 0.65);
+    document.getElementById("bar-val-b").textContent = fmt(c.dishB * 0.75);
 
-    window.__bentSimSummary = covers + " covers/day, " + fmt(check) + " avg check, " + foodPct + "% food cost (est. +" + fmt(totalMo) + "/mo)";
+    window.__bentSimSummary = covers + " covers/day, " + fmt(check) + " avg check, " + foodPct + "% food cost (illustrative +" + fmt(totalMo) + "/mo)";
   }
 
   function applyLang() {
@@ -1208,6 +924,10 @@ input[type="range"]::-moz-range-thumb {
     document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
       var k = el.getAttribute("data-i18n-html");
       if (d[k]) el.innerHTML = d[k];
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n-placeholder");
+      if (d[k]) el.setAttribute("placeholder", d[k]);
     });
     document.getElementById("lang-en").classList.toggle("active", state.lang === "en");
     document.getElementById("lang-da").classList.toggle("active", state.lang === "da");
@@ -1239,60 +959,77 @@ input[type="range"]::-moz-range-thumb {
     btnB.classList.remove("picked-win", "picked-lose");
     btnA.classList.add("picked-win");
     if (pick === "B") btnB.classList.add("picked-lose");
-
     document.getElementById("trap-verdict").textContent = pick === "A" ? d.verdictRight : d.verdictWrong;
     document.getElementById("trap-explain").textContent = d.trapExplain;
     document.getElementById("trap-reveal").classList.add("open");
   }
 
-  slCovers.addEventListener("input", updateSim);
-  slCheck.addEventListener("input", updateSim);
-  slFood.addEventListener("input", updateSim);
-
+  [slCovers, slCheck, slFood].forEach(function (el) {
+    el.addEventListener("input", function () { state.simTouched = true; updateSim(); });
+  });
   document.getElementById("lang-en").addEventListener("click", function () { state.lang = "en"; applyLang(); });
   document.getElementById("lang-da").addEventListener("click", function () { state.lang = "da"; applyLang(); });
-
   document.getElementById("cur-DKK").addEventListener("click", function () { setCurrency("DKK"); });
   document.getElementById("cur-EUR").addEventListener("click", function () { setCurrency("EUR"); });
   document.getElementById("cur-USD").addEventListener("click", function () { setCurrency("USD"); });
-
   document.getElementById("btn-dish-a").addEventListener("click", function () { renderTrapReveal("A"); });
   document.getElementById("btn-dish-b").addEventListener("click", function () { renderTrapReveal("B"); });
 
   document.getElementById("checkForm").addEventListener("submit", function (e) {
     e.preventDefault();
+    var da = state.lang === "da";
     var name = document.getElementById("f-name").value.trim();
     var venue = document.getElementById("f-venue").value.trim();
     var email = document.getElementById("f-email").value.trim();
     var city = document.getElementById("f-city").value.trim();
     var note = document.getElementById("f-note").value.trim();
 
-    var subject = "20-min Menu & Margin Check — " + (venue || name);
-    var body = [
-      "Hi Bent,",
-      "",
-      "I'd like to book a free 20-minute Menu & Margin Check.",
-      "",
+    var subject = (da ? "Gratis 20-min Menu- & Margin-tjek — " : "Free 20-min Menu & Margin Check — ") + (venue || name);
+    var lines = da ? [
+      "Hej Bent,", "",
+      "Jeg vil gerne booke et gratis 20-minutters Menu- & Margin-tjek.", "",
+      "Navn: " + name,
+      "Restaurant / café: " + venue,
+      "By: " + (city || "—"),
+      "E-mail: " + email
+    ] : [
+      "Hi Bent,", "",
+      "I'd like to book a free 20-minute Menu & Margin Check.", "",
       "Name: " + name,
-      "Restaurant / Café: " + venue,
+      "Restaurant / café: " + venue,
       "City: " + (city || "—"),
-      "Email: " + email,
-      "Simulator numbers: " + (window.__bentSimSummary || ""),
-      "",
-      "Notes:",
-      note || "(None)"
-    ].join("\n");
+      "Email: " + email
+    ];
+    if (state.simTouched) lines.push((da ? "Tal fra beregneren: " : "Calculator numbers: ") + (window.__bentSimSummary || ""));
+    lines.push("", da ? "Besked:" : "Notes:", note || (da ? "(Ingen)" : "(None)"));
 
     var st = document.getElementById("formStatus");
     st.style.display = "block";
-    st.textContent = state.lang === "da"
-      ? "Åbner din mail til bent@bentandreasen.com med dine tal udfyldt. Du kan også ringe direkte på +45 24 25 70 50."
-      : "Opening your email draft to bent@bentandreasen.com with your simulator numbers attached. You can also call +45 24 25 70 50.";
+    st.textContent = da
+      ? "Din mail til bent@bentandreasen.com åbner nu med dine oplysninger udfyldt — tryk bare send. Du kan også ringe på +45 24 25 70 50."
+      : "Your email to bent@bentandreasen.com is opening with your details filled in — just press send. You can also call +45 24 25 70 50.";
 
-    window.location.href = "mailto:bent@bentandreasen.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    window.location.href = "mailto:bent@bentandreasen.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
   });
 
+  // Mobile sticky CTA: show after the hero's main button scrolls away, hide over the booking form
+  var bar = document.getElementById("mobileCta");
+  var heroBtn = document.querySelector(".hero-actions .btn-primary");
+  var book = document.getElementById("book-call");
+  function updateBar() {
+    if (window.innerWidth > 640) { bar.classList.remove("show"); return; }
+    var past = heroBtn.getBoundingClientRect().bottom < 0;
+    var r = book.getBoundingClientRect();
+    var overBook = r.top < window.innerHeight * 0.8 && r.bottom > 0;
+    var on = past && !overBook;
+    bar.classList.toggle("show", on);
+    bar.setAttribute("aria-hidden", on ? "false" : "true");
+  }
+  window.addEventListener("scroll", updateBar, { passive: true });
+  window.addEventListener("resize", updateBar);
+
   applyLang();
+  updateBar();
 })();
 </script>
 </body>
