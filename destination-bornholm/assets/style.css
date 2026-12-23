@@ -11,7 +11,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 
 /* loader */
 #loader{position:fixed;inset:0;z-index:100;background:#f4f1ea;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .9s ease,visibility .9s}
-#loader.done{opacity:0;visibility:hidden}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
 #loader img{width:150px;height:auto}
 .loader-bar{width:180px;height:2px;background:#ddd6ca;border-radius:2px;overflow:hidden}
 .loader-bar span{display:block;height:100%;width:0;background:var(--green);transition:width .25s ease}
@@ -137,3 +137,14 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
   .foot-grid>div:first-child{grid-column:1/-1}
 }
 @media (prefers-reduced-motion:reduce){.card{transition:none}.scroll-hint span{animation:none}}
+
+/* clickable map labels */
+#labels .pin,#labels .town{background:none;border:0;padding:0;margin:0;font-family:inherit;line-height:normal;cursor:pointer;pointer-events:none;-webkit-tap-highlight-color:transparent}
+#labels .town{padding:2px 4px}
+#labels .pin .tag{cursor:pointer}
+#labels .pin:hover .tag,#labels .pin:focus-visible .tag{transform:translateX(-50%) scale(1.1);box-shadow:0 8px 24px rgba(30,25,15,.24)}
+#labels .pin:hover .tag b{background:var(--red)}
+#labels .town:hover{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+#labels button:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:999px}
+.chapter.hero > *{pointer-events:none}
+.chapter.hero a,.chapter.hero button,.chapter.hero h1,.chapter.hero p,.chapter.hero .crumbs{pointer-events:auto}
