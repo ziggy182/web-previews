@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sofia Zarry · Anthropotherapist · The Coherence Process</title>
+<meta name="description" content="Sofia Zarry, anthropotherapist, therapist and hypnotherapist. A quiet entrance into the journey of becoming you, through The Coherence Process.">
+<meta name="theme-color" content="#F5EFDB">
+<!--
+  ============================================================
+  SOFIA ZARRY · front page prototype
+  ------------------------------------------------------------
+  One self-contained file: HTML + CSS + a few lines of JS.
+  External pieces: Google Fonts, and one photo in /assets.
+  All symbols are inline SVG (see the <svg> sprite right after
+  <body>), so they stay crisp and can be recoloured with CSS.
+
+  For Systeme.io: paste the <style> block into the page's
+  custom CSS / head code, the <body> content into a "Raw HTML"
+  block, and the <script> at the end into the footer code.
+  Upload assets/sofia-at-home.jpg and swap its URL below.
+  ============================================================
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Marcellus&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+
+<style>
+/* ---------- 1. Brand colours (from Sofia's Canva palette) ---------- */
+:root{
+  --linen:   #F5EFDB;  /* main: warm linen, the "walls of the room" */
+  --sand:    #ECDCC8;  /* optional: sand / skin / clay */
+  --turq:    #88D2D1;  /* main: turquoise, sky and shallow water */
+  --sea:     #6AB8B7;  /* optional: softer sea */
+  --teal:    #0A6F73;  /* main: deep teal, her signature colour */
+  --lagoon:  #068B8F;  /* optional: brighter lagoon teal */
+  --ember:   #C76A2A;  /* main: burnt orange, warmth and fire */
+
+  --ink:     #163E3F;  /* text: teal pushed almost to black */
+  --ink-soft:#3F6362;
+  --paper-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 18px 40px -22px rgba(22,62,63,.45);
+
+  --display: "Marcellus", "Optima", "Candara", serif;   /* matches her logo lettering */
+  --serif:   "Newsreader", "Georgia", serif;             /* warm reading voice */
+  --hand:    "Caveat", "Segoe Print", cursive;           /* her own handwriting, for notes */
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0; background:var(--linen); color:var(--ink);
+  font-family:var(--serif); font-size:18px; line-height:1.6; font-weight:350;
+  font-optical-sizing:auto; -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+/* Paper grain over everything, so nothing feels like a flat screen */
+body::after{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:50; opacity:.22; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- 2. Top bar ---------- */
+.top{
+  position:absolute; top:0; left:0; right:0; z-index:5;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:max(18px, env(safe-area-inset-top)) 22px 0;
+}
+.brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--teal)}
+.brand svg{width:30px;height:30px}
+.brand span{font-family:var(--display); letter-spacing:.16em; font-size:15px; line-height:1}
+.top .hello{font-family:var(--hand); font-size:22px; color:var(--teal); text-decoration:none; opacity:.9}
+
+/* ---------- 3. Arrival: sky & water ---------- */
+.arrival{
+  position:relative; min-height:100svh; overflow:hidden;
+  display:grid; place-items:center; text-align:center;
+  padding:96px 24px 170px;
+  background:linear-gradient(180deg,#E9F4F0 0%, #F1F2E4 55%, var(--linen) 100%);
+}
+.sky{position:absolute; inset:-8% -10% 0; width:120%; height:110%; z-index:0}
+.sky .drift-a{animation:drift 26s ease-in-out infinite alternate}
+.sky .drift-b{animation:drift 34s ease-in-out infinite alternate-reverse}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(28px,14px)}}
+
+.arrival-inner{position:relative; z-index:2; max-width:620px}
+.moon{
+  width:min(46vw,210px); aspect-ratio:1; margin:0 auto 30px; position:relative;
+  animation:breathe 9s ease-in-out infinite;
+}
+.moon svg{width:100%;height:100%;overflow:visible}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+/* the dots of the Coherence symbol arrive one by one, like breaths */
+.moon .dot{opacity:0; animation:dotIn .7s ease forwards}
+@keyframes dotIn{from{opacity:0; transform:translateY(3px)}to{opacity:1; transform:none}}
+
+.arrival h1{
+  font-family:var(--serif); font-weight:300; font-size:clamp(46px, 13vw, 92px);
+  line-height:.98; letter-spacing:-.02em; margin:0 0 14px; color:var(--teal);
+}
+.arrival h1 em{font-style:italic; color:var(--ember)}
+.arrival .lede{font-size:clamp(18px,4.6vw,22px); line-height:1.5; color:var(--ink); margin:0 auto; max-width:30ch}
+.arrival .roles{margin:20px 0 0; font-family:var(--display); font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--teal); opacity:.85}
+
+.breath{
+  position:absolute; left:50%; bottom:64px; transform:translateX(-50%); z-index:2;
+  display:flex; flex-direction:column; align-items:center; gap:6px; text-decoration:none;
+  font-family:var(--hand); font-size:21px; color:var(--teal);
+}
+.breath i{display:block; width:5px; height:5px; border-radius:50%; background:var(--teal); opacity:.25; animation:fall 2.4s ease-in-out infinite}
+.breath i:nth-child(3){animation-delay:.3s}.breath i:nth-child(4){animation-delay:.6s}
+@keyframes fall{0%,100%{opacity:.18}50%{opacity:.9}}
+
+/* the shoreline where water meets the floor of the room */
+.shore{position:absolute; left:0; right:0; bottom:-1px; width:100%; height:110px; z-index:1}
+
+/* ---------- 4. The living room ---------- */
+.room{position:relative; padding:20px 24px 30px; max-width:1100px; margin:0 auto}
+.room-grid{display:grid; gap:44px; align-items:center}
+.portrait{position:relative; width:min(66%, 300px); margin:0 auto; transform:rotate(-2deg)}
+.portrait .frame{
+  border-radius:999px 999px 22px 22px; overflow:hidden; background:var(--sand);
+  padding:10px; box-shadow:var(--paper-shadow);
+}
+.portrait img{border-radius:999px 999px 14px 14px; aspect-ratio:4/5; object-fit:cover; width:100%}
+.portrait .note{
+  position:absolute; right:-34px; bottom:-34px; transform:rotate(5deg);
+  font-family:var(--hand); font-size:22px; line-height:1.05; color:var(--ember); text-align:right; max-width:13ch;
+}
+.portrait .stamp{position:absolute; left:-18px; top:42%; width:54px; height:54px; transform:rotate(-12deg)}
+
+.room-text h2{
+  font-family:var(--serif); font-weight:300; font-size:clamp(34px,8.4vw,52px); line-height:1.05;
+  margin:0 0 18px; color:var(--teal); letter-spacing:-.01em;
+}
+.room-text h2 em{color:var(--ember)}
+.room-text p{margin:0 0 16px; max-width:36ch}
+.room-text .quiet{color:var(--ink-soft); font-style:italic}
+.room-text .method{display:inline-flex; align-items:center; gap:10px; font-family:var(--display); letter-spacing:.14em; text-transform:uppercase; font-size:13px; color:var(--teal); margin-top:6px}
+.room-text .method svg{width:26px;height:26px}
+
+/* ---------- 5. The two doorways ---------- */
+.doors{position:relative; padding:70px 20px 40px; text-align:center}
+.doors h2{
+  font-family:var(--serif); font-weight:300; font-style:italic; font-size:clamp(30px,7.4vw,46px);
+  color:var(--teal); margin:0 0 6px; line-height:1.1;
+}
+.doors .sub{margin:0 auto 34px; color:var(--ink-soft); max-width:30ch}
+
+.stones{position:relative; display:grid; gap:14px; max-width:980px; margin:0 auto}
+.trail{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:0}
+
+.stone{
+  position:relative; z-index:1; appearance:none; border:0; background:none; cursor:pointer; color:inherit; font:inherit;
+  display:grid; justify-items:center; gap:14px; padding:6px; text-align:center;
+  -webkit-tap-highlight-color:transparent;
+}
+.stone .disc{position:relative; width:min(64vw,270px); aspect-ratio:1; transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.stone .disc svg{width:100%;height:100%;overflow:visible}
+.stone .glyph{position:absolute; inset:24%; color:var(--linen)}
+.stone .glyph svg{width:100%;height:100%}
+.stone .label{
+  position:absolute; left:0; right:0; bottom:17%; font-family:var(--display); letter-spacing:.16em;
+  font-size:clamp(12px,3.4vw,14px); color:var(--linen); text-transform:uppercase;
+}
+.stone h3{font-family:var(--serif); font-weight:400; font-size:28px; line-height:1.1; margin:0; color:var(--teal)}
+.stone.warm h3{color:var(--ember)}
+.stone p{margin:0; max-width:25ch; font-size:16.5px; line-height:1.45; color:var(--ink-soft)}
+.stone .open{font-family:var(--hand); font-size:22px; color:var(--teal); margin-top:-4px}
+.stone.warm .open{color:var(--ember)}
+.stone:hover .disc,.stone:focus-visible .disc{transform:scale(1.035) rotate(-2deg)}
+.stone:active .disc{transform:scale(.97)}
+.stone:focus-visible{outline:none}
+.stone:focus-visible h3{text-decoration:underline; text-underline-offset:6px; text-decoration-thickness:1px}
+/* mobile: stepping stones, one a little left, one a little right */
+.stone.first{justify-self:start; margin-left:2%}
+.stone.second{justify-self:end; margin-right:2%; margin-top:-6px}
+
+/* ---------- 6. Signature ---------- */
+.signature{padding:40px 24px 54px; text-align:center}
+.signature .with-love{font-family:var(--hand); font-size:clamp(34px,9vw,52px); line-height:1.05; color:var(--teal); margin:0}
+.signature .with-love span{color:var(--ember)}
+.signature .mark{width:44px;height:44px;margin:18px auto 0; color:var(--teal)}
+.social{display:flex; flex-wrap:wrap; justify-content:center; gap:8px 20px; margin:26px 0 12px; padding:0; list-style:none}
+.social a{font-family:var(--display); letter-spacing:.14em; font-size:12.5px; text-transform:uppercase; text-decoration:none; color:var(--teal); padding:6px 0}
+.social a:hover{color:var(--ember)}
+.fine{font-size:14px; color:var(--ink-soft); margin:0}
+.fine a{text-decoration-color:rgba(10,111,115,.35); text-underline-offset:3px}
+
+/* ---------- 7. Doorway panels (open when a stone is tapped) ---------- */
+dialog.panel{
+  border:0; padding:0; color:var(--ink); background:var(--linen);
+  width:100%; max-width:100%; max-height:90svh; margin:auto 0 0; border-radius:28px 28px 0 0;
+  box-shadow:0 -20px 60px -20px rgba(22,62,63,.45);
+  overflow:hidden; display:none; flex-direction:column;
+}
+dialog.panel[open]{display:flex; animation:rise .55s cubic-bezier(.2,.8,.2,1)}
+dialog.panel::backdrop{background:rgba(10,60,62,.38); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); animation:fade .4s ease}
+@keyframes rise{from{transform:translateY(40px); opacity:0}to{transform:none; opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.panel .wash{position:relative; padding:30px 26px 24px; color:var(--linen); overflow:hidden; flex:0 0 auto}
+.panel .wash > svg.bg{position:absolute; inset:0; width:100%; height:100%; z-index:0}
+.panel .wash > *:not(.bg):not(.close){position:relative; z-index:1}
+.panel .handle{display:block; width:42px; height:4px; border-radius:4px; background:rgba(245,239,219,.6); margin:-14px auto 18px}
+.panel .head{display:flex; align-items:center; gap:16px}
+.panel .head svg{width:52px;height:52px; flex:0 0 auto}
+.panel h2{font-family:var(--serif); font-weight:300; font-size:34px; line-height:1.05; margin:0}
+.panel .intro{margin:12px 0 0; font-size:17px; line-height:1.5; opacity:.95; max-width:40ch}
+.panel .close{
+  position:absolute; top:16px; right:16px; z-index:2; width:40px; height:40px; border-radius:50%;
+  border:1px solid rgba(245,239,219,.55); background:rgba(245,239,219,.12); color:var(--linen); font-size:22px; line-height:1; cursor:pointer;
+}
+.panel .body{overflow-y:auto; padding:8px 18px 26px; -webkit-overflow-scrolling:touch; overscroll-behavior:contain}
+.panel ul{list-style:none; margin:0; padding:0}
+.panel li + li{border-top:1px dashed rgba(10,111,115,.22)}
+.panel .row{display:grid; grid-template-columns:40px 1fr auto; gap:14px; align-items:center; padding:16px 8px; text-decoration:none; border-radius:16px; transition:background .25s}
+.panel .row:hover,.panel .row:focus-visible{background:rgba(136,210,209,.18); outline:none}
+.panel .row svg{width:34px;height:34px; color:var(--teal)}
+.panel.warm .row svg{color:var(--ember)}
+.panel .row b{display:block; font-family:var(--serif); font-weight:500; font-size:19px; line-height:1.25; color:var(--ink)}
+.panel .row small{display:block; font-size:15px; line-height:1.4; color:var(--ink-soft); margin-top:2px}
+.panel .row .go{font-family:var(--hand); font-size:22px; color:var(--teal); white-space:nowrap}
+.panel.warm .row .go{color:var(--ember)}
+.panel .soon{font-family:var(--hand); font-size:18px; color:var(--ink-soft); white-space:nowrap}
+.panel .socials{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px}
+.panel .socials a{font-size:14px; text-decoration:none; color:var(--teal); border:1px solid rgba(10,111,115,.3); border-radius:999px; padding:5px 12px}
+.panel .foot{padding:16px 8px 0; text-align:center}
+.panel .foot p{margin:0 0 4px; font-size:15.5px; color:var(--ink-soft)}
+.panel .foot .love{font-family:var(--hand); font-size:28px; color:var(--teal); margin-top:8px}
+.panel.warm .foot .love{color:var(--ember)}
+
+/* ---------- 8. Gentle reveal on scroll (only when JS runs) ---------- */
+.js .reveal{opacity:0; transform:translateY(18px); transition:opacity 1s ease, transform 1s cubic-bezier(.2,.8,.2,1)}
+.js .reveal.in{opacity:1; transform:none}
+
+/* ---------- 9. Larger screens ---------- */
+@media (min-width:820px){
+  body{font-size:19px}
+  .top{padding:28px 44px 0}
+  .arrival{padding:120px 48px 170px}
+  .arrival-inner{display:grid; grid-template-columns:1.15fr .85fr; gap:40px; align-items:center; text-align:left; max-width:1120px; width:100%}
+  .moon{order:2; width:min(34vw,400px); margin:0 auto}
+  .arrival .lede{margin:0; max-width:32ch}
+  .shore{height:150px}
+  .room{padding:60px 48px 40px}
+  .room-grid{grid-template-columns:.9fr 1.1fr; gap:80px}
+  .portrait{width:min(100%,380px)}
+  .doors{padding:90px 48px 60px}
+  .stones{grid-template-columns:1fr 1fr; gap:40px; align-items:start}
+  .stone.first,.stone.second{justify-self:center; margin:0}
+  .stone.second{margin-top:70px}
+  .stone .disc{width:min(30vw,330px)}
+  dialog.panel{width:min(660px,92vw); max-height:86vh; margin:auto; border-radius:30px; box-shadow:0 40px 90px -30px rgba(22,62,63,.55)}
+  .panel .handle{display:none}
+  .panel .wash{padding:38px 40px 30px}
+  .panel .body{padding:10px 28px 30px}
+  .signature{padding:60px 24px 70px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important; transition:none!important}
+  .moon .dot{opacity:1}
+  .js .reveal{opacity:1; transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     SYMBOL SPRITE
+     Hand-drawn versions of Sofia's petroglyph symbols.
+     Use anywhere with: <svg><use href="#s-coherence"/></svg>
+     They take the colour of the text around them (currentColor).
+     ============================================================ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- slightly uneven edges, like paint on stone -->
+    <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- watercolour discs, like her Canva medallions -->
+    <filter id="watercolour" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="9" result="edge"/>
+      <feDisplacementMap in="SourceGraphic" in2="edge" scale="6" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="5" seed="3" result="m"/>
+      <feColorMatrix in="m" type="saturate" values="0" result="grey"/>
+      <feComponentTransfer in="grey" result="contrast"><feFuncR type="linear" slope="1.9" intercept="-.45"/><feFuncG type="linear" slope="1.9" intercept="-.45"/><feFuncB type="linear" slope="1.9" intercept="-.45"/></feComponentTransfer>
+      <feBlend in="contrast" in2="shape" mode="soft-light" result="wash"/>
+      <feComposite in="wash" in2="shape" operator="in"/>
+    </filter>
+
+    <radialGradient id="g-teal" cx="42%" cy="38%" r="70%">
+      <stop offset="0" stop-color="#2E9A9C"/><stop offset=".55" stop-color="#11807F"/><stop offset="1" stop-color="#0A6F73"/>
+    </radialGradient>
+    <radialGradient id="g-ember" cx="45%" cy="40%" r="72%">
+      <stop offset="0" stop-color="#E08A45"/><stop offset=".55" stop-color="#C76A2A"/><stop offset="1" stop-color="#9E4E1C"/>
+    </radialGradient>
+    <radialGradient id="g-moon" cx="40%" cy="35%" r="75%">
+      <stop offset="0" stop-color="#3AA7A6"/><stop offset=".6" stop-color="#068B8F"/><stop offset="1" stop-color="#0A6F73"/>
+    </radialGradient>
+
+    <!-- The Coherence Process: one path, held on both sides -->
+    <symbol id="s-coherence" viewBox="0 0 100 100">
+      <g fill="currentColor" filter="url(#rough)">
+        <path d="M47.6 11.5c2.6-.8 5-.4 5.4 1.6l.7 73.6c-.1 2.1-2.8 2.8-5.2 2.2-1.6-.4-2-1.6-1.9-3.4l.1-71.9c0-1 .3-1.8.9-2.1z"/>
+        <circle cx="30.5" cy="18" r="4.1"/><circle cx="31.2" cy="31" r="3.8"/><circle cx="30.4" cy="44" r="4.2"/>
+        <circle cx="31" cy="57" r="3.9"/><circle cx="30.6" cy="70" r="4.1"/><circle cx="31.3" cy="83" r="3.7"/>
+        <circle cx="69.4" cy="18.4" r="3.9"/><circle cx="70" cy="31" r="4.2"/><circle cx="69.2" cy="44.2" r="3.8"/>
+        <circle cx="69.8" cy="57" r="4.1"/><circle cx="69.3" cy="70.4" r="3.9"/><circle cx="70.1" cy="83" r="4"/>
+      </g>
+    </symbol>
+
+    <!-- The Journey / The Odyssey: a single path, one companion on each side -->
+    <symbol id="s-path" viewBox="0 0 100 100">
+      <g fill="currentColor" filter="url(#rough)">
+        <path d="M47.8 12c2.6-.8 4.9-.3 5.2 1.7l.6 72.8c-.1 2-2.7 2.7-5 2.1-1.5-.4-1.9-1.5-1.8-3.3l.1-71.2c0-1 .3-1.8.9-2.1z"/>
+        <circle cx="31" cy="50" r="5.4"/><circle cx="69.5" cy="49.4" r="5.2"/>
+      </g>
+    </symbol>
+
+    <!-- Sofia Zarry: two paths crossing, four directions -->
+    <symbol id="s-cross" viewBox="0 0 100 100">
+      <g fill="currentColor" filter="url(#rough)">
+        <path d="M22.4 18.6c1.6-1.7 3.9-1.8 5.4-.4l54.3 56.4c1.3 1.7.5 4.2-1.4 5.4-1.6 1-3 .5-4.1-.7L20.9 23.8c-1-1.4-1.1-3.6 1.5-5.2z"/>
+        <path d="M79.2 19.4c1.7 1.5 1.9 3.8.6 5.3L24.5 80.3c-1.7 1.4-4.2.6-5.4-1.3-1-1.6-.5-3 .7-4.1l54.6-56.5c1.4-1 3.7-1.1 4.8 1z"/>
+        <circle cx="50" cy="20" r="5"/><circle cx="50.6" cy="80" r="4.8"/>
+        <circle cx="20.5" cy="50" r="4.9"/><circle cx="79.8" cy="50.4" r="5"/>
+      </g>
+    </symbol>
+
+    <!-- The Circle Keeper: the circle, and the one inside it -->
+    <symbol id="s-circle" viewBox="0 0 100 100">
+      <g filter="url(#rough)">
+        <circle cx="50" cy="50" r="31" fill="none" stroke="currentColor" stroke-width="6.5"/>
+        <circle cx="50.4" cy="49.6" r="7.2" fill="currentColor"/>
+      </g>
+    </symbol>
+
+    <!-- Cultural Coherence: the triangle, the one inside it -->
+    <symbol id="s-triangle" viewBox="0 0 100 100">
+      <g filter="url(#rough)">
+        <path d="M50 16 85 80H15Z" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round"/>
+        <circle cx="50" cy="58" r="6.6" fill="currentColor"/>
+      </g>
+    </symbol>
+
+    <!-- writings: a few lines, like marks on a stone tablet -->
+    <symbol id="s-lines" viewBox="0 0 100 100">
+      <g fill="currentColor" filter="url(#rough)">
+        <rect x="24" y="26" width="52" height="6" rx="3"/><rect x="24" y="42" width="44" height="6" rx="3"/>
+        <rect x="24" y="58" width="52" height="6" rx="3"/><rect x="24" y="74" width="30" height="6" rx="3"/>
+      </g>
+    </symbol>
+
+    <!-- a gift: the spiral, the oldest mark people ever carved -->
+    <symbol id="s-gift" viewBox="0 0 100 100">
+      <g filter="url(#rough)">
+        <path d="M50 50c0-4 5-5 7-2 4 5-1 12-7 12-9 0-14-9-11-17 4-11 18-14 27-7 11 9 9 27-3 34-14 9-33 3-38-13" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+      </g>
+    </symbol>
+
+    <!-- a voice: one dot sending out ripples -->
+    <symbol id="s-voice" viewBox="0 0 100 100">
+      <g filter="url(#rough)" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round">
+        <circle cx="30" cy="50" r="7" fill="currentColor" stroke="none"/>
+        <path d="M48 32c8 10 8 26 0 36"/><path d="M63 22c13 16 13 40 0 56"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ TOP BAR ============ -->
+<header class="top">
+  <a class="brand" href="#top" aria-label="Sofia Zarry, home">
+    <svg aria-hidden="true"><use href="#s-cross"/></svg>
+    <span>SOFIA ZARRY</span>
+  </a>
+  <a class="hello" href="mailto:mail@sofiazarry.com">say hello</a>
+</header>
+
+<main id="top">
+
+<!-- ============ 1. ARRIVAL: sky and water ============ -->
+<section class="arrival" aria-labelledby="welcome">
+  <!-- soft watercolour washes, drawn in SVG so there are no images to load -->
+  <svg class="sky" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <filter id="bleed" x="-30%" y="-30%" width="160%" height="160%">
+        <feTurbulence type="fractalNoise" baseFrequency=".008" numOctaves="3" seed="11" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="120" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feGaussianBlur in="d" stdDeviation="22"/>
+      </filter>
+    </defs>
+    <g filter="url(#bleed)">
+      <g class="drift-a">
+        <ellipse cx="160" cy="120" rx="360" ry="200" fill="#88D2D1" opacity=".75"/>
+        <ellipse cx="1080" cy="160" rx="320" ry="230" fill="#6AB8B7" opacity=".55"/>
+        <ellipse cx="80" cy="560" rx="200" ry="150" fill="#88D2D1" opacity=".45"/>
+      </g>
+      <g class="drift-b">
+        <ellipse cx="1150" cy="620" rx="260" ry="170" fill="#88D2D1" opacity=".5"/>
+        <ellipse cx="560" cy="-40" rx="420" ry="140" fill="#068B8F" opacity=".22"/>
+        <ellipse cx="980" cy="20" rx="160" ry="90" fill="#0A6F73" opacity=".28"/>
+      </g>
+    </g>
+    <!-- a few flecks of burnt orange, like paint flicked across a canvas -->
+    <g fill="#C76A2A">
+      <circle cx="210" cy="250" r="3.2" opacity=".8"/><circle cx="236" cy="236" r="1.6" opacity=".7"/>
+      <circle cx="1010" cy="300" r="2.8" opacity=".75"/><circle cx="990" cy="322" r="1.4" opacity=".6"/>
+      <circle cx="860" cy="120" r="2" opacity=".6"/><circle cx="120" cy="420" r="2.2" opacity=".6"/>
+      <circle cx="1100" cy="470" r="1.8" opacity=".6"/>
+    </g>
+    <!-- a column of tiny dots, echoing the painting behind her chair -->
+    <g fill="#0A6F73" opacity=".35">
+      <circle cx="1132" cy="60" r="2.4"/><circle cx="1132" cy="78" r="2.4"/><circle cx="1132" cy="96" r="2.4"/><circle cx="1132" cy="114" r="2.4"/>
+      <circle cx="1150" cy="70" r="2.4"/><circle cx="1150" cy="88" r="2.4"/><circle cx="1150" cy="106" r="2.4"/>
+    </g>
+  </svg>
+
+  <div class="arrival-inner">
+    <!-- The Coherence Process symbol, painted on a watercolour disc -->
+    <div class="moon" aria-hidden="true">
+      <svg viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="96" fill="url(#g-moon)" filter="url(#watercolour)"/>
+        <g color="#F5EFDB" filter="url(#rough)" fill="currentColor">
+          <path d="M96.4 43c3-.9 5.7-.4 6.2 1.9l.8 108c-.1 2.4-3.2 3.2-6 2.5-1.8-.5-2.3-1.8-2.2-3.9l.1-106c0-1.2.4-2.1 1.1-2.5z"/>
+          <circle class="dot" style="animation-delay:.2s"  cx="72" cy="52" r="5.2"/>
+          <circle class="dot" style="animation-delay:.35s" cx="128.4" cy="52.6" r="5"/>
+          <circle class="dot" style="animation-delay:.5s"  cx="72.8" cy="72" r="4.9"/>
+          <circle class="dot" style="animation-delay:.65s" cx="129" cy="72" r="5.3"/>
+          <circle class="dot" style="animation-delay:.8s"  cx="71.8" cy="92" r="5.3"/>
+          <circle class="dot" style="animation-delay:.95s" cx="128.2" cy="92.4" r="4.9"/>
+          <circle class="dot" style="animation-delay:1.1s" cx="72.6" cy="112" r="5"/>
+          <circle class="dot" style="animation-delay:1.25s" cx="128.8" cy="112" r="5.2"/>
+          <circle class="dot" style="animation-delay:1.4s" cx="72" cy="132.4" r="5.2"/>
+          <circle class="dot" style="animation-delay:1.55s" cx="128.3" cy="132.4" r="5"/>
+          <circle class="dot" style="animation-delay:1.7s" cx="72.9" cy="152" r="4.8"/>
+          <circle class="dot" style="animation-delay:1.85s" cx="129" cy="152" r="5.1"/>
+        </g>
+      </svg>
+    </div>
+
+    <div>
+      <h1 id="welcome">Come in.<br><em>Sit wherever</em><br>feels right.</h1>
+      <p class="lede">You don't have to arrive whole, or sure, or ready. This is the doorway into my world, and the journey of becoming you.</p>
+      <p class="roles"><span style="white-space:nowrap">Anthropotherapist ·</span> <span style="white-space:nowrap">Therapist ·</span> <span style="white-space:nowrap">Hypnotherapist</span></p>
+    </div>
+  </div>
+
+  <a class="breath" href="#room">take a breath <i></i><i></i><i></i></a>
+
+  <!-- shoreline: the water settles into the floor of the room -->
+  <svg class="shore" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 70c120-26 230-30 360-8s250 40 390 20 260-58 400-46 210 30 290 40V150H0Z" fill="#F5EFDB"/>
+    <path d="M0 70c120-26 230-30 360-8s250 40 390 20 260-58 400-46 210 30 290 40" fill="none" stroke="#88D2D1" stroke-width="2" opacity=".7"/>
+  </svg>
+</section>
+
+<!-- ============ 2. THE LIVING ROOM ============ -->
+<section class="room" id="room" aria-labelledby="hello">
+  <div class="room-grid">
+    <figure class="portrait reveal" style="margin:0 auto">
+      <div class="frame">
+        <picture>
+          <source srcset="assets/sofia-at-home.webp" type="image/webp">
+          <img src="assets/sofia-at-home.jpg" width="800" height="1000" alt="Sofia Zarry smiling, at home in her green armchair in front of a turquoise painting" loading="lazy">
+        </picture>
+      </div>
+      <svg class="stamp" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="46" fill="url(#g-ember)" filter="url(#watercolour)"/>
+        <svg x="22" y="22" width="56" height="56" color="#F5EFDB"><use href="#s-cross"/></svg>
+      </svg>
+      <figcaption class="note">me, at home,<br>in the green chair</figcaption>
+    </figure>
+
+    <div class="room-text reveal">
+      <h2 id="hello">Hello, I'm Sofia.<br><em>I'm glad you're here.</em></h2>
+      <p>I'm an anthropotherapist, which is a long word for something quite simple: I'm curious about the whole of you. Your story, your body, your roots and cultures, the people you love, and the ways you've learned to make meaning of it all.</p>
+      <p>Together we look for the place inside you where the parts that seem contradictory finally make sense, and you can stop abandoning yourself to belong.</p>
+      <p class="quiet">That's what I call coherence. It's the path I've walked myself, and I'd be honoured to walk a part of yours.</p>
+      <span class="method"><svg aria-hidden="true"><use href="#s-coherence"/></svg>The Coherence Process</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. THE TWO DOORWAYS ============ -->
+<section class="doors" aria-labelledby="begin">
+  <h2 id="begin" class="reveal">Where would you like to begin?</h2>
+  <p class="sub reveal">Two ways in. Take your time, both of them lead home.</p>
+
+  <div class="stones">
+    <!-- dotted trail between the two stones -->
+    <svg class="trail" viewBox="0 0 400 700" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M120 120C300 200 330 300 240 380S120 520 290 600" fill="none" stroke="#0A6F73" stroke-width="2.5" stroke-linecap="round" stroke-dasharray=".1 13" opacity=".45" vector-effect="non-scaling-stroke"/>
+    </svg>
+
+    <!-- DOOR 1 -->
+    <button class="stone first reveal" type="button" data-open="discover" aria-haspopup="dialog">
+      <span class="disc" aria-hidden="true">
+        <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="url(#g-teal)" filter="url(#watercolour)"/></svg>
+        <span class="glyph" style="inset:20% 26% 34%"><svg><use href="#s-coherence"/></svg></span>
+        <span class="label">Discover</span>
+      </span>
+      <h3>Discover my work</h3>
+      <p>Who I am, The Coherence Process, my writings and gifts to take with you.</p>
+      <span class="open">come and look around</span>
+    </button>
+
+    <!-- DOOR 2 -->
+    <button class="stone second warm reveal" type="button" data-open="together" aria-haspopup="dialog">
+      <span class="disc" aria-hidden="true">
+        <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="url(#g-ember)" filter="url(#watercolour)"/></svg>
+        <span class="glyph" style="inset:20% 25% 33%"><svg><use href="#s-cross"/></svg></span>
+        <span class="label">Together</span>
+      </span>
+      <h3>Work with me</h3>
+      <p>Individual therapy, The Odyssey, circles, workshops and talks.</p>
+      <span class="open">where our paths cross</span>
+    </button>
+  </div>
+</section>
+
+<!-- ============ 4. SIGNATURE ============ -->
+<footer class="signature reveal">
+  <p class="with-love">With love,<br><span>from my path to yours.</span></p>
+  <svg class="mark" aria-hidden="true"><use href="#s-coherence"/></svg>
+  <ul class="social">
+    <li><a href="https://instagram.com/sofiazarry">Instagram</a></li>
+    <li><a href="https://tiktok.com/@sofiazarry">TikTok</a></li>
+    <li><a href="https://www.youtube.com/channel/UCF869AdJp9MFnjroSe3chPw">YouTube</a></li>
+    <li><a href="https://www.facebook.com/theTruthSherpa">Facebook</a></li>
+  </ul>
+  <p class="fine"><a href="mailto:mail@sofiazarry.com">mail@sofiazarry.com</a> · © 2026 Sofia Zarry · The Coherence Process</p>
+</footer>
+
+</main>
+
+<!-- ============================================================
+     DOORWAY PANELS
+     Each <a> is a destination. Real pages are linked where they
+     already exist; the rest are marked "soon" with href="#".
+     ============================================================ -->
+
+<!-- DISCOVER MY WORK -->
+<dialog class="panel" id="discover" aria-labelledby="discover-title">
+  <div class="wash">
+    <svg class="bg" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><rect x="-20" y="-20" width="440" height="240" fill="url(#g-teal)" filter="url(#watercolour)"/></svg>
+    <span class="handle" aria-hidden="true"></span>
+    <button class="close" type="button" data-close aria-label="Close">×</button>
+    <div class="head">
+      <svg aria-hidden="true" style="color:#F5EFDB"><use href="#s-coherence"/></svg>
+      <h2 id="discover-title">Discover<br>my work</h2>
+    </div>
+    <p class="intro">Wander at your own pace. Read a little, stay a while, take something with you.</p>
+  </div>
+  <div class="body">
+    <ul>
+      <li><a class="row" href="#">
+        <svg aria-hidden="true"><use href="#s-circle"/></svg>
+        <span><b>Who I am</b><small>My story, my roots, and why I do this work.</small></span>
+        <span class="soon">soon</span></a></li>
+      <li><a class="row" href="https://www.thecoherenceprocess.com">
+        <svg aria-hidden="true"><use href="#s-coherence"/></svg>
+        <span><b>The Coherence Process</b><small>The method at the heart of everything I do, and the inner map we work with.</small></span>
+        <span class="go">read</span></a></li>
+      <li><a class="row" href="https://thecoherenceprocess.com/blog">
+        <svg aria-hidden="true"><use href="#s-lines"/></svg>
+        <span><b>The Coherence Diary</b><small>Essays and reflections on becoming more deeply yourself.</small></span>
+        <span class="go">read</span></a></li>
+      <li><a class="row" href="https://sofiazarry.substack.com/s/postcards-from-the-unknown">
+        <svg aria-hidden="true"><use href="#s-path"/></svg>
+        <span><b>Postcards from the Unknown</b><small>Letters from the road, on Substack.</small></span>
+        <span class="go">read</span></a></li>
+      <li><a class="row" href="https://thecoherenceprocess.com/newsletter">
+        <svg aria-hidden="true"><use href="#s-gift"/></svg>
+        <span><b>Free resources</b><small>My free e-book, and letters with regular updates and little surprises.</small></span>
+        <span class="go">take one</span></a></li>
+      <li><div class="row" style="cursor:default">
+        <svg aria-hidden="true"><use href="#s-voice"/></svg>
+        <span><b>Find me out in the world</b>
+          <span class="socials">
+            <a href="https://instagram.com/sofiazarry">Instagram</a>
+            <a href="https://tiktok.com/@sofiazarry">TikTok</a>
+            <a href="https://www.youtube.com/channel/UCF869AdJp9MFnjroSe3chPw">YouTube</a>
+            <a href="https://www.facebook.com/theTruthSherpa">Facebook</a>
+          </span></span><span></span></div></li>
+    </ul>
+    <div class="foot">
+      <p class="love">With love, from my path to yours.</p>
+    </div>
+  </div>
+</dialog>
+
+<!-- WORK WITH ME -->
+<dialog class="panel warm" id="together" aria-labelledby="together-title">
+  <div class="wash">
+    <svg class="bg" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><rect x="-20" y="-20" width="440" height="240" fill="url(#g-ember)" filter="url(#watercolour)"/></svg>
+    <span class="handle" aria-hidden="true"></span>
+    <button class="close" type="button" data-close aria-label="Close">×</button>
+    <div class="head">
+      <svg aria-hidden="true" style="color:#F5EFDB"><use href="#s-cross"/></svg>
+      <h2 id="together-title">Work<br>with me</h2>
+    </div>
+    <p class="intro">Alone with me, or held by a circle. Every way in begins with a real conversation.</p>
+  </div>
+  <div class="body">
+    <ul>
+      <li><a class="row" href="https://www.thecoherenceprocess.com/thejourney">
+        <svg aria-hidden="true"><use href="#s-path"/></svg>
+        <span><b>Individual therapy</b><small>One to one, online. We begin with a 45 minute introduction, no commitment beyond it.</small></span>
+        <span class="go">begin</span></a></li>
+      <li><a class="row" href="https://thecoherenceprocess.com/theodyssey/">
+        <svg aria-hidden="true"><use href="#s-coherence"/></svg>
+        <span><b>The Odyssey</b><small>A community-based therapy journey. Becoming yourself doesn't have to be lonely. The founding circle is open.</small></span>
+        <span class="go">join</span></a></li>
+      <li><a class="row" href="#">
+        <svg aria-hidden="true"><use href="#s-circle"/></svg>
+        <span><b>Group sessions</b><small>Circles where we're witnessed, supported and held by others on the same path.</small></span>
+        <span class="soon">soon</span></a></li>
+      <li><a class="row" href="#">
+        <svg aria-hidden="true"><use href="#s-triangle"/></svg>
+        <span><b>Workshops</b><small>Deep, practical days on belonging, culture and coming home to yourself.</small></span>
+        <span class="soon">soon</span></a></li>
+      <li><a class="row" href="mailto:mail@sofiazarry.com?subject=A%20talk">
+        <svg aria-hidden="true"><use href="#s-voice"/></svg>
+        <span><b>Talks</b><small>For your event, school or organisation. Write to me and tell me about it.</small></span>
+        <span class="go">ask</span></a></li>
+    </ul>
+    <div class="foot">
+      <p>Not sure where you fit? Just write to me at <a href="mailto:mail@sofiazarry.com">mail@sofiazarry.com</a></p>
+      <p class="love">With love, from my path to yours.</p>
+    </div>
+  </div>
+</dialog>
+
+<script>
+/* ---- tiny, optional script: opens the panels and fades sections in ---- */
+document.documentElement.classList.add('js');
+
+document.querySelectorAll('[data-open]').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var d = document.getElementById(btn.dataset.open);
+    if (d && d.showModal) d.showModal(); else if (d) d.setAttribute('open','');
+  });
+});
+document.querySelectorAll('dialog.panel').forEach(function(d){
+  d.querySelectorAll('[data-close]').forEach(function(b){ b.addEventListener('click', function(){ d.close(); }); });
+  // tap outside the panel to close it
+  d.addEventListener('click', function(e){ if (e.target === d) d.close(); });
+});
+
+var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(entries){
+  entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+}, {threshold:.15}) : null;
+document.querySelectorAll('.reveal').forEach(function(el){ io ? io.observe(el) : el.classList.add('in'); });
+</script>
+</body>
+</html>
