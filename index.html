@@ -329,9 +329,10 @@ footer a:hover{color:#fff}
 @keyframes up{from{opacity:0;transform:translate3d(0,40px,0)}to{opacity:1;transform:none}}
 @keyframes fadeimg{from{opacity:0}to{opacity:1}}
 
+@media (max-width:560px){.pack-form{flex-direction:column;gap:10px}.pack-form input{border-right:1px solid #b9bdc2}.pack-card{padding:26px 20px 22px}}
 @media (max-width:1100px){.nav a.hide-m{display:none}}
 @media (max-width:980px){
-  .hero-grid,.pass-head,.offer-grid,.test-head,.calc-grid,.who-grid,.book-grid,.faq-grid,.booking-grid,.q2wrap,.work-head,.ways{grid-template-columns:1fr}
+  .hero-grid,.pass-head,.offer-grid,.test-head,.calc-grid,.who-grid,.book-grid,.faq-grid,.booking-grid,.pack-grid,.q2wrap,.work-head,.ways{grid-template-columns:1fr}
   .leaks,.areas{grid-template-columns:1fr}
   .leak,.leak + .leak{padding:26px 0 18px;border-left:0}
   .leak + .leak{border-top:1px solid #d5d7d9}
@@ -368,6 +369,42 @@ footer a:hover{color:#fff}
   .pop h4{font-size:19px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* free pack */
+.pack{background:var(--fog);color:var(--ink);padding:clamp(64px,8vw,110px) 0;border-top:1px solid #d5d7d9}
+.pack-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(36px,6vw,96px);align-items:center}
+.pack .k{color:var(--red)}
+.pack h2{font-size:clamp(42px,5.2vw,80px);margin-bottom:22px}
+.pack .sub{font-size:clamp(17px,1.4vw,20px);color:#33373c;max-width:30em}
+.pack-list{list-style:none;margin-top:26px;border-top:2px solid var(--ink)}
+.pack-list li{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid #cfd2d4;align-items:baseline}
+.pack-list .n{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--red)}
+.pack-list b{font-weight:700}
+.pack-list span.d{color:#454a50}
+.pack-card{position:relative;background:#fafaf8;border:1px solid #d9d6cf;box-shadow:0 24px 50px rgba(17,18,20,.14);padding:30px 30px 26px;font-family:var(--mono)}
+.pack-card::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--red)}
+.pc-head{display:flex;justify-content:space-between;gap:12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute-d);padding-bottom:14px;border-bottom:2px dashed #17181a}
+.pc-title{font-family:var(--cond);font-stretch:72%;font-weight:900;text-transform:uppercase;font-size:30px;line-height:.95;margin:18px 0 20px;color:#17181a}
+.pack-form{display:flex;gap:0}
+.pack-form input{flex:1;min-width:0;background:#fff;border:1px solid #b9bdc2;border-right:0;color:var(--ink);padding:15px 14px;font-family:var(--cond);font-size:16px;border-radius:0;outline:none}
+.pack-form input:focus{border-color:var(--ink)}
+.pack-form .btn{font-size:15px;padding:15px 18px;white-space:nowrap}
+.pack-note{margin-top:12px;font-size:11px;line-height:1.5;letter-spacing:.03em;color:var(--mute-d)}
+.pack-err{display:none;margin-top:10px;font-size:12px;color:var(--red);font-weight:700}
+.pack-err.on{display:block}
+.pack-done{display:none}
+.pack.unlocked .pack-form,.pack.unlocked .pack-note,.pack.unlocked .pack-err{display:none}
+.pack.unlocked .pack-done{display:block}
+.pack-done .ok-line{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#17181a;font-weight:700;margin-bottom:14px}
+.pack-done .ok-line::before{content:"";display:inline-block;width:8px;height:8px;background:var(--red);margin-right:9px;vertical-align:1px}
+.dl{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;border:1px solid #17181a;color:#17181a;text-decoration:none;margin-bottom:10px;transition:background .2s,color .2s}
+.dl:hover{background:#17181a;color:#fff}
+.dl b{display:block;font-family:var(--cond);font-stretch:85%;font-weight:800;text-transform:uppercase;font-size:16px;letter-spacing:.02em}
+.dl small{display:block;font-size:11px;letter-spacing:.06em;color:var(--mute-d);margin-top:2px}
+.dl:hover small{color:#b9bdc2}
+.dl .arr{font-size:18px}
+.dl-alt{display:inline-block;margin-top:4px;font-size:11px;letter-spacing:.06em;color:var(--mute-d)}
+@media (max-width:980px){.pack-grid{grid-template-columns:1fr}.pack-card{max-width:560px}}
 </style>
 </head>
 <body>
@@ -670,6 +707,36 @@ footer a:hover{color:#fff}
 </section>
 </main>
 
+<section class="pack" id="free-pack">
+  <div class="wrap pack-grid">
+    <div>
+      <span class="mono k" data-k="pkK">Free pack · The Pass</span>
+      <h2 class="display" data-k="pkH">Not ready for a call yet? Take my costing sheet.</h2>
+      <p class="sub" data-k="pkP">The same kind of costing I use with owners: plate cost per dish, contribution margin in cash, and every dish sorted into Star, Plowhorse, Puzzle or Dog. Fill it in with your own menu and see where the money goes.</p>
+      <ul class="pack-list">
+        <li><span class="n">01</span><div><b data-k="pk1b">Menu &amp; margin costing sheet (.xlsx)</b> <span class="d" data-k="pk1d">Excel sheet with live formulas, a plate cost builder, a dashboard and EN + DA instructions.</span></div></li>
+        <li><span class="n">02</span><div><b data-k="pk2b">10-point menu &amp; margin audit (PDF)</b> <span class="d" data-k="pk2d">One printable page to go through your menu with, in English or Danish.</span></div></li>
+      </ul>
+    </div>
+    <div class="pack-card">
+      <div class="pc-head"><span data-k="pkCardK">The Pass · Free pack</span><span>bentandreasen.com</span></div>
+      <div class="pc-title" data-k="pkCardT">Costing sheet<br>+ margin audit</div>
+      <form class="pack-form" id="packForm" novalidate>
+        <input id="pk-email" type="email" required autocomplete="email" placeholder="Your email" data-kph="pkPh" aria-label="Email">
+        <button class="btn" type="submit"><span data-k="pkBtn">Send me the free pack</span><span class="arr">→</span></button>
+      </form>
+      <p class="pack-err" id="packErr"></p>
+      <p class="pack-note" data-k="pkNote">You'll also get my occasional margin notes by email. Unsubscribe anytime.</p>
+      <div class="pack-done" id="packDone">
+        <p class="ok-line" data-k="pkDone">Your pack is ready.</p>
+        <a class="dl" href="downloads/bent-andreasen-menu-margin-sheet.xlsx" download><span><b data-k="pkDl1">Costing sheet</b><small data-k="pkDl1s">Excel · .xlsx · EN + DA</small></span><span class="arr">↓</span></a>
+        <a class="dl" id="pkPdf" href="downloads/bent-andreasen-10-point-margin-checklist-en.pdf" download><span><b data-k="pkDl2">10-point margin audit</b><small data-k="pkDl2s">Printable PDF · English</small></span><span class="arr">↓</span></a>
+        <a class="dl-alt" id="pkPdfAlt" href="downloads/bent-andreasen-10-point-margin-checklist-da.pdf" download data-k="pkAlt">Also in Danish (PDF)</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <span>© Bent Andreasen · Food & People Potential</span>
@@ -702,6 +769,13 @@ footer a:hover{color:#fff}
   var BOOK_PAYMENT_LINK = "";
 
   var DA = {
+    pkK:"Gratis pakke · Passet", pkH:"Ikke klar til en snak endnu? Tag mit kalkulationsark.",
+    pkP:"Samme slags kalkulation, som jeg bruger med ejere: tallerkenpris pr. ret, dækningsbidrag i kroner og hver ret delt op i Stjerne, Arbejdshest, Gåde eller Hund. Udfyld det med dit eget menukort, og se, hvor pengene forsvinder hen.",
+    pk1b:"Kalkulationsark til menu og margin (.xlsx)", pk1d:"Excel-ark med levende formler, tallerkenpris-beregner, dashboard og vejledning på dansk og engelsk.",
+    pk2b:"10-punkts menu- og margintjek (PDF)", pk2d:"Én side til at printe og gå dit menukort igennem med, på dansk eller engelsk.",
+    pkCardK:"Passet · Gratis pakke", pkCardT:"Kalkulationsark<br>+ margintjek", pkPh:"Din e-mail",
+    pkBtn:"Send mig pakken gratis", pkNote:"Du får også mine lejlighedsvise noter om margin på mail. Afmeld når som helst.",
+    pkDone:"Din pakke er klar.", pkDl1:"Kalkulationsark", pkDl1s:"Excel · .xlsx · DA + EN", pkDl2:"10-punkts margintjek", pkDl2s:"PDF til print · Dansk", pkAlt:"Også på engelsk (PDF)",
     tag:"Profit i restauranter & hoteller", city:"København", tHead:"Bent Andreasen · Passet", navCheck:"Tjekket", navWork:"Det gør jeg", navBook:"Bogen", navCta:"Gratis 20-min tjek",
     kicker:"Til ejere af restauranter, caféer & hoteller",
     h1:'<span>Fuldt hus.</span><span class="red">Tom bundlinje.</span>',
@@ -890,6 +964,38 @@ footer a:hover{color:#fff}
     if (BOOK_PAYMENT_LINK) setTimeout(function(){ window.open(BOOK_PAYMENT_LINK, "_blank", "noopener"); }, 600);
   });
 
+  // Free pack sign-up. Paste Bent's Mailchimp / Brevo / ConvertKit form action URL here to collect emails.
+  var NEWSLETTER_ENDPOINT = "";
+  // If no endpoint is set yet, notify Bent by email via the visitor's mail app. Off by default so the download is never interrupted.
+  var NEWSLETTER_MAILTO_FALLBACK = false;
+  var pack = document.getElementById("free-pack");
+  function packLang(){
+    var da = st.lang === "da";
+    document.getElementById("pk-email").placeholder = da ? DA.pkPh : "Your email";
+    var pdf = document.getElementById("pkPdf"), alt = document.getElementById("pkPdfAlt");
+    pdf.href = "downloads/bent-andreasen-10-point-margin-checklist-" + (da ? "da" : "en") + ".pdf";
+    alt.href = "downloads/bent-andreasen-10-point-margin-checklist-" + (da ? "en" : "da") + ".pdf";
+  }
+  document.querySelectorAll("[data-lang]").forEach(function(b){ b.addEventListener("click", packLang); });
+  packLang();
+  try { if (localStorage.getItem("bentPackUnlocked") === "1") pack.classList.add("unlocked"); } catch (e) {}
+  document.getElementById("packForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var da = st.lang === "da", email = v("pk-email"), err = document.getElementById("packErr");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = da ? "Skriv en gyldig e-mail." : "Please enter a valid email."; err.classList.add("on"); return; }
+    err.classList.remove("on");
+    pack.classList.add("unlocked");
+    try { localStorage.setItem("bentPackUnlocked", "1"); } catch (x) {}
+    if (NEWSLETTER_ENDPOINT) {
+      var body = new URLSearchParams(); body.append("EMAIL", email); body.append("email", email); body.append("LANG", da ? "da" : "en"); body.append("SOURCE", "bentandreasen free pack");
+      try { fetch(NEWSLETTER_ENDPOINT, { method: "POST", mode: "no-cors", body: body, keepalive: true }).catch(function(){}); } catch (x) {}
+    } else if (NEWSLETTER_MAILTO_FALLBACK) {
+      var a = document.createElement("a");
+      a.href = "mailto:bent@bentandreasen.com?subject=" + encodeURIComponent("Free pack sign-up") + "&body=" + encodeURIComponent("New free pack sign-up: " + email);
+      a.style.display = "none"; document.body.appendChild(a); a.click(); a.remove();
+    }
+  });
+
   // motion
   var motion = !window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window;
   if (motion) {
@@ -898,7 +1004,7 @@ footer a:hover{color:#fff}
       [".pass h2,.test h2,.calc h2,.work h2,.who h2,.faq h2,.book h2,.booking h2,.offer h2", 0],
       [".pass-head p,.test-head p,.calc .sub,.work-head p,.offer .sub,.who .bio,.who .said,.book .sub,.book .facts,.booking .sub", .12],
       [".leak", .12], [".steps li", .1], [".promise", 0], [".plate", .12], [".sl", .08], [".area", .1], [".ways", 0],
-      [".spec div", .06], [".q1,.proof .att,.q2wrap", .1], [".cover", 0], ["details", .06], [".est,.contact", .1], [".form .f,.form .btn", .05], [".bellbox", 0], [".proof .mono,.k", 0]
+      [".spec div", .06], [".q1,.proof .att,.q2wrap", .1], [".cover", 0], ["details", .06], [".pack h2", 0], [".pack .sub,.pack-list li,.pack-card", .1], [".est,.contact", .1], [".form .f,.form .btn", .05], [".bellbox", 0], [".proof .mono,.k", 0]
     ];
     var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -12% 0px", threshold: 0.08 });
     groups.forEach(function(g){
