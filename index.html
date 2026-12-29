@@ -234,6 +234,8 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;background:var(--red)
 .cover img{width:100%;height:auto;aspect-ratio:564/800;object-fit:contain;position:relative;z-index:1;border-radius:1px 3px 3px 1px;
   box-shadow:1px 1px 0 rgba(255,255,255,.06),6px 8px 14px rgba(0,0,0,.35),24px 34px 60px rgba(0,0,0,.55)}
 .cover .bk3d::after{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;z-index:2;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(255,255,255,.18) 35%,rgba(0,0,0,.08) 60%,rgba(0,0,0,0));pointer-events:none}
+html[lang="en"] .da-only,html[lang="da"] .en-only{display:none!important}
+html[lang="en"] .cover img,html[lang="en"] .pop img{aspect-ratio:800/1273}
 .cover .sig{position:absolute;right:-14px;bottom:26px;z-index:3;background:var(--red);color:#fff;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:10px 14px;transform:rotate(4deg)}
 .book h2{font-size:clamp(42px,5.4vw,84px);margin-bottom:22px}
 .book .sub{font-size:19px;color:#c5c9cd;max-width:32em;margin-bottom:16px}
@@ -244,6 +246,8 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;background:var(--red)
 .book .edition b{color:#fff;font-weight:700}.book .edition em{font-style:normal;color:#fff}
 .shops{margin-top:34px;padding-top:24px;border-top:1px solid var(--line);display:grid;gap:14px}
 .shops .shk{color:#fff}
+.shops{display:flex;flex-direction:column}
+html[lang="en"] .shops .shop-en{order:-1}
 .shop-g{display:grid;grid-template-columns:150px 1fr;gap:8px 20px;align-items:baseline}
 .shop-g>.mono{color:var(--mute);font-size:11px}
 .shop-l{display:flex;flex-wrap:wrap;gap:8px 22px}
@@ -412,12 +416,12 @@ footer a:hover{color:#fff}
   <div class="wrap">
     <a class="brand" href="#top"><b>Bent Andreasen</b><span class="mono" data-k="tag">Restaurant & hotel profit</span></a>
     <div class="top-r">
-      <nav class="nav" aria-label="Sections">
+      <nav class="nav" data-aria-da="Sektioner" aria-label="Sections">
         <a class="hide-m" href="#check" data-k="navCheck">The check</a>
         <a class="hide-m" href="#work" data-k="navWork">What I do</a>
         <a class="bk" href="#signed-book" data-k="navBook">The book</a>
       </nav>
-      <div class="lang" role="group" aria-label="Language">
+      <div class="lang" role="group" data-aria-da="Sprog" aria-label="Language">
         <button type="button" id="lang-en" data-lang="en" class="on">EN</button>
         <button type="button" id="lang-da" data-lang="da">DA</button>
       </div>
@@ -440,8 +444,8 @@ footer a:hover{color:#fff}
       <p class="mono terms" data-k="terms">Free · 1-on-1 with me · Danish or English · No pitch</p>
     </div>
     <div class="hero-photo">
-      <img id="heroImg" src="assets/bent-bw.jpg" width="800" height="1000" alt="Bent Andreasen, restaurant and hotel profit consultant">
-      <div class="cap"><div><b>Bent Andreasen</b><span class="mono"><span class="stars" aria-label="Michelin stars">★★★</span> <span data-k="capRole">Michelin chef · Executive MBA · Author</span></span></div><span class="mono" data-k="city">Copenhagen</span></div>
+      <img id="heroImg" src="assets/bent-bw.jpg" width="800" height="1000" alt="Bent Andreasen, restaurant and hotel profit consultant" data-alt-da="Bent Andreasen, konsulent i profit for restauranter og hoteller">
+      <div class="cap"><div><b>Bent Andreasen</b><span class="mono"><span class="stars" data-aria-da="Michelin-stjerner" aria-label="Michelin stars">★★★</span> <span data-k="capRole">Michelin chef · Executive MBA · Author</span></span></div><span class="mono" data-k="city">Copenhagen</span></div>
     </div>
   </div>
 </section>
@@ -473,7 +477,7 @@ footer a:hover{color:#fff}
       </ol>
       <p class="promise" data-k="promise">No pitch. If working together makes sense, I'll tell you how. If it doesn't, you still walk away with your first fix.<span>My promise on every check</span></p>
     </div>
-    <div class="rail-wrap" aria-label="The check, as a kitchen ticket">
+    <div class="rail-wrap" data-aria-da="Tjekket som en køkkenbon" aria-label="The check, as a kitchen ticket">
       <div class="rail"></div>
       <div class="tshadow"></div>
       <div class="ticket" id="ticket">
@@ -503,7 +507,7 @@ footer a:hover{color:#fff}
         <a class="stamp" href="#book-call" data-k="tBtn">Book this ticket</a>
       </div>
       <div class="bellbox">
-        <button class="bell" type="button" id="bell" aria-label="Ring the bell to book">
+        <button class="bell" type="button" id="bell" data-aria-da="Ring med klokken og book" aria-label="Ring the bell to book">
           <span class="rip"></span><span class="rip b"></span>
           <svg viewBox="0 0 92 72" aria-hidden="true">
             <defs>
@@ -606,7 +610,7 @@ footer a:hover{color:#fff}
       <p class="said" data-k="said">"He doesn't just advise on numbers, but on people too."<span>A client, about working with Bent</span></p>
     </div>
     <dl class="spec">
-      <div><dt data-k="k1">Kitchens</dt><dd><span class="stars" aria-label="1 to 3 Michelin stars">★★★</span> <span data-k="v1">Chef in 1 to 3 star Michelin kitchens</span></dd></div>
+      <div><dt data-k="k1">Kitchens</dt><dd><span class="stars" data-aria-da="1 til 3 Michelin-stjerner" aria-label="1 to 3 Michelin stars">★★★</span> <span data-k="v1">Chef in 1 to 3 star Michelin kitchens</span></dd></div>
       <div><dt data-k="k2">Hospitality</dt><dd data-k="v2">25+ years, across 7 countries</dd></div>
       <div><dt data-k="k3">Consulting</dt><dd data-k="v3">Restaurant and hotel consultant, 8+ years</dd></div>
       <div><dt data-k="k4">Education</dt><dd data-k="v4">Executive MBA, London. BA in Nutrition & Health</dd></div>
@@ -631,33 +635,33 @@ footer a:hover{color:#fff}
 <section class="book" id="signed-book">
   <div class="wrap book-grid">
     <div class="cover">
-      <div class="bk3d"><img src="assets/book-cover.webp" alt="Opskriften på Succes i Restaurationsbranchen by Bent Andreasen" width="564" height="800"></div>
-      <span class="sig" data-k="sig">Signed by Bent</span>
+      <div class="bk3d"><img class="da-only" src="assets/book-cover.webp" alt="Opskriften på Succes i Restaurationsbranchen af Bent Andreasen" width="564" height="800"><img class="en-only" src="assets/book-cover-en.webp" alt="The Art of a Thriving Restaurant by Bent Andreasen" width="800" height="1273"></div>
+      <span class="sig da-only" data-k="sig">Signeret af Bent</span>
     </div>
     <div>
       <span class="mono k" data-k="bookK">The book</span>
-      <h2 class="display" data-k="bookH">Order a signed copy directly from me.</h2>
-      <p class="sub" data-k="bookP"><em>Opskriften på Succes i Restaurationsbranchen.</em> Menu psychology, pricing, cost control, efficient kitchen operations, finding your ideal guest and keeping good staff. I have copies at home. I'll sign yours and post it. You only cover the shipping.</p>
-      <p class="edition" data-k="bookF"><b>The signed copy from me is the Danish edition</b> (160 pages). The English edition, <em>The Art of a Thriving Restaurant</em>, is available online and as an e-book.</p>
-      <form class="form" id="bookForm" novalidate>
+      <h2 class="display" data-k="bookH"><span class="en-only">The English edition: The Art of a Thriving Restaurant.</span><span class="da-only">Bestil et signeret eksemplar direkte fra mig.</span></h2>
+      <p class="sub" data-k="bookP"><span class="en-only"><em>The Art of a Thriving Restaurant.</em> Menu psychology, pricing, cost control, efficient kitchen operations, finding your ideal guest and keeping good staff. Available as a paperback and as a Kindle e-book.</span><span class="da-only"><em>Opskriften på Succes i Restaurationsbranchen.</em> Menupsykologi, prissætning, omkostningsstyring, effektiv køkkendrift, hvordan du finder din ideelle gæst og holder på gode medarbejdere. Jeg har bøger liggende derhjemme. Jeg signerer din og sender den til dig. Du betaler kun fragten.</span></p>
+      <p class="edition" data-k="bookF"><span class="en-only">The Danish edition, <em>Opskriften på Succes i Restaurationsbranchen</em>, is also available online.</span><span class="da-only"><b>Det signerede eksemplar fra mig er den danske udgave</b> (160 sider). Den engelske udgave, <em>The Art of a Thriving Restaurant</em>, kan købes online og som e-bog.</span></p>
+      <form class="form da-only" id="bookForm" novalidate>
         <div class="f"><label for="b-name" data-k="fName">Your name</label><input id="b-name" required autocomplete="name"></div>
         <div class="f"><label for="b-email" data-k="fEmail">Email</label><input id="b-email" type="email" required autocomplete="email"></div>
         <div class="f full"><label for="b-addr" data-k="fAddr">Delivery address</label><input id="b-addr" required autocomplete="street-address"></div>
         <div class="f"><label for="b-phone" data-k="fPhone">Phone for MobilePay (optional)</label><input id="b-phone" type="tel" autocomplete="tel"></div>
         <div class="f"><label for="b-qty" data-k="fQty">Copies</label><select id="b-qty"><option>1</option><option>2</option><option>3</option><option>5</option><option>10</option></select></div>
-        <button class="btn" type="submit"><span data-k="bBtn">Order my signed copy</span><span class="arr">→</span></button>
+        <button class="btn" type="submit"><span data-k="bBtn">Bestil signeret eksemplar</span><span class="arr">→</span></button>
         <p class="note" data-k="bNote">You pay nothing on this page. I'll reply with the shipping cost and how to pay.</p>
         <p class="ok" id="bookOk"></p>
       </form>
       <div class="shops">
-        <span class="mono shk" data-k="shopK">Or buy online</span>
-        <div class="shop-g"><span class="mono" data-k="shopDa">Danish edition</span><div class="shop-l">
+        <span class="mono shk" data-k="shopK"><span class="en-only">Buy online</span><span class="da-only">Eller køb online</span></span>
+        <div class="shop-g shop-da"><span class="mono" data-k="shopDa">Danish edition</span><div class="shop-l">
           <a href="https://bogshop.bod.dk/opskriften-pa-succes-i-restaurationsbranchen-bent-andreasen-9788743058281" target="_blank" rel="noopener">BoD <span data-k="fPb">paperback</span></a>
           <a href="https://bogshop.bod.dk/opskriften-pa-succes-i-restaurationsbranchen-bent-andreasen-9788743051275" target="_blank" rel="noopener">BoD <span data-k="fEb">e-book</span></a>
           <a href="https://www.bog-ide.dk/products/opskriften-paa-succes-i-restaurationsbranchen-bent-andreasen-ebog-3268207" target="_blank" rel="noopener">Bog &amp; Idé <span data-k="fEb">e-book</span></a>
           <a href="https://www.gucca.dk/opskriften-paa-succes-i-restaurationsbranchen-bog-p694905" target="_blank" rel="noopener">Gucca <span data-k="fPb">paperback</span></a>
         </div></div>
-        <div class="shop-g"><span class="mono" data-k="shopEn">English edition</span><div class="shop-l">
+        <div class="shop-g shop-en"><span class="mono" data-k="shopEn">English edition</span><div class="shop-l">
           <a href="https://www.amazon.com/dp/B0GLRG1ZH6" target="_blank" rel="noopener">Amazon <span data-k="fKi">Kindle e-book</span></a>
           <a href="https://www.amazon.com/dp/8797685607" target="_blank" rel="noopener">Amazon <span data-k="fPb2">paperback</span></a>
         </div></div>
@@ -722,7 +726,7 @@ footer a:hover{color:#fff}
       <div class="pc-head"><span data-k="pkCardK">The Pass · Free pack</span><span>bentandreasen.com</span></div>
       <div class="pc-title" data-k="pkCardT">Costing sheet<br>+ margin audit</div>
       <form class="pack-form" id="packForm" novalidate>
-        <input id="pk-email" type="email" required autocomplete="email" placeholder="Your email" data-kph="pkPh" aria-label="Email">
+        <input id="pk-email" type="email" required autocomplete="email" placeholder="Your email" data-kph="pkPh" aria-label="Email" data-aria-da="E-mail">
         <button class="btn" type="submit"><span data-k="pkBtn">Send me the free pack</span><span class="arr">→</span></button>
       </form>
       <p class="pack-err" id="packErr"></p>
@@ -741,7 +745,7 @@ footer a:hover{color:#fff}
   <div class="wrap">
     <span>© Bent Andreasen · Food & People Potential</span>
     <nav>
-      <a href="#signed-book" data-k="fBook">Signed book</a>
+      <a href="#signed-book" data-k="fBook"><span class="en-only">The book</span><span class="da-only">Signeret bog</span></a>
       <a href="https://www.instagram.com/bentandreasen/" rel="noopener">Instagram</a>
       <a href="https://www.facebook.com/foodandpeoplepotential/" rel="noopener">Facebook</a>
       <a href="https://www.goodreads.com/author/list/7780857.Bent_Andreasen" rel="noopener">Goodreads</a>
@@ -754,14 +758,14 @@ footer a:hover{color:#fff}
   <a class="call" href="tel:+4524257050" data-k="mCall">Call</a>
 </div>
 
-<aside class="pop" id="pop" aria-label="Signed book offer" aria-hidden="true">
+<aside class="pop da-only" id="pop" aria-label="Tilbud om signeret bog" aria-hidden="true">
   <img src="assets/book-cover.webp" alt="" width="564" height="800">
   <div>
-    <h4 data-k="popH">A signed copy, straight from me.</h4>
-    <p data-k="popP">My book on pricing, menu psychology and keeping good staff. I sign it and post it. You only cover shipping.</p>
-    <a class="btn" href="#signed-book" id="popGo"><span data-k="popB">Get my signed copy</span><span class="arr">→</span></a>
+    <h4 data-k="popH">Et signeret eksemplar, direkte fra mig.</h4>
+    <p data-k="popP">Min bog om prissætning, menupsykologi og om at holde på gode medarbejdere. Jeg signerer den og sender den til dig. Du betaler kun fragten.</p>
+    <a class="btn" href="#signed-book" id="popGo"><span data-k="popB">Få mit signerede eksemplar</span><span class="arr">→</span></a>
   </div>
-  <button class="x" type="button" id="popX" aria-label="Close">×</button>
+  <button class="x" type="button" id="popX" data-aria-da="Luk" aria-label="Close">×</button>
 </aside>
 <script>
 (function(){
@@ -770,29 +774,29 @@ footer a:hover{color:#fff}
 
   var DA = {
     pkK:"Gratis pakke · Passet", pkH:"Ikke klar til en snak endnu? Tag mit kalkulationsark.",
-    pkP:"Samme slags kalkulation, som jeg bruger med ejere: tallerkenpris pr. ret, dækningsbidrag i kroner og hver ret delt op i Stjerne, Arbejdshest, Gåde eller Hund. Udfyld det med dit eget menukort, og se, hvor pengene forsvinder hen.",
-    pk1b:"Kalkulationsark til menu og margin (.xlsx)", pk1d:"Excel-ark med levende formler, tallerkenpris-beregner, dashboard og vejledning på dansk og engelsk.",
-    pk2b:"10-punkts menu- og margintjek (PDF)", pk2d:"Én side til at printe og gå dit menukort igennem med, på dansk eller engelsk.",
+    pkP:"Samme slags kalkulation, som jeg bruger med ejere: tallerkenpris pr. ret, dækningsbidrag i kroner og hver ret delt ind i Stjerne, Arbejdshest, Gåde eller Hund. Udfyld det med dit eget menukort og se, hvor pengene forsvinder hen.",
+    pk1b:"Kalkulationsark til menu og margin (.xlsx)", pk1d:"Excel-ark, hvor formlerne regner selv. Med beregning af tallerkenpris, samlet overblik og vejledning på dansk og engelsk.",
+    pk2b:"10-punkts menu- og margintjek (PDF)", pk2d:"Én side, du kan printe og gennemgå dit menukort med, på dansk eller engelsk.",
     pkCardK:"Passet · Gratis pakke", pkCardT:"Kalkulationsark<br>+ margintjek", pkPh:"Din e-mail",
-    pkBtn:"Send mig pakken gratis", pkNote:"Du får også mine lejlighedsvise noter om margin på mail. Afmeld når som helst.",
+    pkBtn:"Send mig pakken gratis", pkNote:"Du får også en mail fra mig en gang imellem med gode råd om, hvordan du holder marginen. Du kan altid afmelde dig.",
     pkDone:"Din pakke er klar.", pkDl1:"Kalkulationsark", pkDl1s:"Excel · .xlsx · DA + EN", pkDl2:"10-punkts margintjek", pkDl2s:"PDF til print · Dansk", pkAlt:"Også på engelsk (PDF)",
     tag:"Profit i restauranter & hoteller", city:"København", tHead:"Bent Andreasen · Passet", navCheck:"Tjekket", navWork:"Det gør jeg", navBook:"Bogen", navCta:"Gratis 20-min tjek",
     kicker:"Til ejere af restauranter, caféer & hoteller",
     h1:'<span>Fuldt hus.</span><span class="red">Tom bundlinje.</span>',
-    lead:'Jeg er vokset op på en kro på Fyn, har stået i 1- til 3-stjernede Michelin-køkkener og har en Executive MBA fra London. <strong>Giv mig 20 minutter og dit menukort.</strong> Så viser jeg dig, hvor pengene forsvinder ud ad bagdøren, og hvad du skal rette først.',
-    cta:"Book det gratis 20-min tjek", call:"Eller ring", terms:"Gratis · 1-til-1 med mig · Dansk eller engelsk · Ingen salgstale",
+    lead:'Jeg er vokset op på en kro på Fyn, har været kok i køkkener med 1 til 3 Michelin-stjerner og har en Executive MBA fra London. <strong>Giv mig 20 minutter og dit menukort.</strong> Så viser jeg dig, hvor pengene forsvinder ud ad bagdøren, og hvad du skal rette først.',
+    cta:"Book det gratis 20-min tjek", call:"Eller ring", terms:"Gratis · Personligt med mig · Dansk eller engelsk · Ingen salgstale",
     capRole:"Michelin-kok · Executive MBA · Forfatter",
     passH:"Intet forlader et godt køkken uden at blive tjekket.",
-    passP:"Hver tallerken bliver tjekket ved passet, før den går ud. Det gør dine penge sjældent. I de fleste travle restauranter siver marginen ud tre stille steder, hver eneste aften.",
-    l1h:"Priser sat på mavefornemmelse", l1p:"Retter prissat, så de ser rigtige ud ved siden af stedet overfor, og ikke efter hvad de reelt lægger i kassen, når råvarerne er betalt.",
-    l2h:"Portioner og indkøb der glider", l2p:"Lidt mere på hver tallerken, lidt mere i hver bestilling, lidt mere i skraldespanden. Ingen opdager det, før månedsregnskabet lander.",
-    l3h:"Et menukort der sælger de forkerte retter", l3p:"Gæsterne bestiller det, menukortet leder dem hen til. Ofte er det retten med den pæneste vareforbrugsprocent og det dårligste dækningsbidrag.",
+    passP:"Hver tallerken bliver tjekket ved passet, før den går ud. Det gør dine penge sjældent. I de fleste travle restauranter forsvinder marginen stille og roligt tre steder, hver eneste aften.",
+    l1h:"Priser sat på mavefornemmelse", l1p:"Retter prissat, så de passer med priserne hos stedet overfor, og ikke efter, hvad der reelt er tilbage i kassen, når råvarerne er betalt.",
+    l2h:"Portioner og indkøb, der skrider", l2p:"Lidt mere på hver tallerken, lidt mere i hver bestilling, lidt mere i skraldespanden. Ingen opdager det, før månedsregnskabet lander.",
+    l3h:"Et menukort, der sælger de forkerte retter", l3p:"Gæsterne bestiller det, menukortet leder dem hen til. Ofte er det retten med den laveste vareforbrugsprocent og det mindste dækningsbidrag.",
     offK:"Tilbuddet", offH:"Menu- & margintjekket.",
-    offP:"20 minutter, gratis, med mig personligt. Dit menukort og dine tal på bordet, og en kok, der selv har stået med regnskabet og siger lige ud, hvad han ser.",
-    s1h:"Send forespørgslen", s1p:"Brug den korte formular eller ring til mig. Fortæl lidt om dit sted.",
-    s2h:"Vi går dit menukort igennem", s2p:"Priser, vareforbrug, dækningsbidrag pr. ret og hvordan menukortet styrer dine gæster.",
-    s3h:"Du går derfra med første løsning", s3p:"Hvor marginen forsvinder hen, og hvad du skal ændre først. Hvad du gør bagefter, bestemmer du.",
-    promise:'Ingen salgstale. Giver det mening at arbejde sammen, fortæller jeg hvordan. Gør det ikke, går du stadig derfra med din første løsning.<span>Mit løfte ved hvert tjek</span>',
+    offP:"20 minutter, gratis, med mig personligt. Dit menukort og dine tal på bordet, og en kok, der selv har haft ansvaret for økonomien, og som siger ligeud, hvad han ser.",
+    s1h:"Skriv til mig", s1p:"Brug den korte formular eller ring til mig. Fortæl lidt om dit sted.",
+    s2h:"Vi går dit menukort igennem", s2p:"Priser, vareforbrug, dækningsbidrag pr. ret og hvordan menukortet styrer, hvad dine gæster vælger.",
+    s3h:"Du går derfra med den første løsning", s3p:"Hvor marginen forsvinder hen, og hvad du skal ændre først. Hvad du gør bagefter, bestemmer du.",
+    promise:'Ingen salgstale. Giver det mening at arbejde sammen, fortæller jeg hvordan. Gør det ikke, går du stadig derfra med en første løsning.<span>Mit løfte ved hvert tjek</span>',
     tBig:"Menu- &<br>margintjek", tOrder:"Bon", tTable:"Bord", tTableV:"Dig + Bent", tLang:"Sprog",
     tBring:"Medbring", b1:"Menukort med priser", b2:"Sidste måneds vareforbrug", b3:"Din største hovedpine",
     tGet:"Du får", g1:"Hvor marginen siver ud", g2:"Første løsning, og hvorfor", g3:"Et ærligt svar",
@@ -800,48 +804,55 @@ footer a:hover{color:#fff}
     bellH:"Service!", bellP:"Ring med klokken og book dit tjek.",
     testH:"Hvilken tallerken betaler huslejen?",
     testP:"Du har lært at holde vareforbruget nede. Så her er en let opgave. Hvilken af de to vil du helst sælge 50 af i aften?",
-    dAm:"Ret A · Hovedret", dAh:"Svamperisotto, lagret parmesan", dAp:"165 kr", dAt:"Efter bogen",
-    dBm:"Ret B · Hovedret", dBh:"Dry-aged ribeye, pebersauce", dBp:"255 kr", dBt:"Over målet",
+    dAm:"Ret A · Hovedret", dAh:"Svamperisotto, lagret parmesan", dAp:"165 kr", dAt:"Som lærebogen siger",
+    dBm:"Ret B · Hovedret", dBh:"Modnet ribeye, pebersauce", dBp:"255 kr", dBt:"Over målet",
     pPrice:"Menupris", pCost:"Vareforbrug", pick:"Sælg denne →", perA:"Risottoen tjener", perB:"Ribeyen tjener",
-    calcH:"Hvad er hullerne værd hos dig?",
-    calcP:"Flyt skyderne, så de passer til din restaurant. Det er en illustration baseret på typiske huller. Dine rigtige tal kommer fra dit eget menukort, og det er det, tjekket er til.",
-    lCov:"Kuverter pr. dag", lChk:"Gennemsnitligt forbrug pr. gæst", lFc:"Vareforbrug i dag",
-    rHead:"Månedens lækrapport", rDays:"22 servicedage", r1:"Forbrug pr. gæst", r2:"Svind i portioner og indkøb",
-    r2s:"Hent 2,5 % af omsætningen hjem, som i dag forsvinder i forberedelse, portioner og indkøb.", r3:"Menu-mix",
-    rTot:"Potentiale pr. måned", rCta:"Tjek det på mit rigtige menukort", fine:"Kun en illustration, ikke et løfte. Antagelserne står ved hver linje.",
-    workH:"Det arbejder jeg faktisk med.", workP:"Økonomi, ledelse og daglig drift. Hele forretningen, ikke kun regnearket. For restauranter, caféer og hoteller.",
+    calcH:"Hvad koster hullerne dig?",
+    calcP:"Flyt skyderne, så de passer til din restaurant. Det er et regneeksempel ud fra de huller, jeg tit ser. Dine rigtige tal kommer fra dit eget menukort, og det er dem, vi kigger på til tjekket.",
+    lCov:"Kuverter pr. dag", lChk:"Gennemsnitlig omsætning pr. gæst", lFc:"Vareforbrug i dag",
+    rHead:"Det kan du hente hjem om måneden", rDays:"22 servicedage", r1:"Omsætning pr. gæst", r2:"Portioner og indkøb, der skrider",
+    r2s:"Hent 2,5 % af omsætningen hjem, som i dag forsvinder i klargøring, portioner og indkøb.", r3:"Salgssammensætning",
+    rTot:"Potentiale pr. måned", rCta:"Tjek det på mit rigtige menukort", fine:"Kun et regneeksempel, ikke et løfte. Antagelserne står ved hver linje.",
+    workH:"Det arbejder jeg faktisk med.", workP:"Økonomi, ledelse og daglig drift. Hele forretningen, ikke kun regnearket. Til restauranter, caféer og hoteller.",
     w1h:"Tal & prissætning", w1k:"Ved du, hvad hver ret lægger i kassen?", w1p:"Kalkulation af hver ret, prissætning efter dækningsbidrag i stedet for mavefornemmelse, vareforbrug og omkostningsstyring. Mine kunder får mit eget kalkulations- og regnskabsværktøj.",
-    w2h:"Menupsykologi", w2k:"Dit menukort er din bedste sælger. Eller din værste.", w2p:"Menu engineering: hvilke retter du skal skubbe, hvor de står på kortet, og hvordan du guider gæsten til et bedre valg for både gæsten og dig.",
-    w3h:"Gæster", w3k:"To ens steder en tirsdag aften. Det ene har kø.", w3p:"Hvordan gæster opdager dig, husker dig og vælger dig. Gæsterejsen, din ideelle gæst og en markedsføringsrytme, du kan holde. Og nej, du skal ikke danse på Instagram.",
+    w2h:"Menupsykologi", w2k:"Dit menukort er din bedste sælger. Eller din værste.", w2p:"Menustyring: hvilke retter du skal fremhæve, hvor de står på kortet, og hvordan du får gæsten til at vælge det, der er bedst for både gæsten og dig.",
+    w3h:"Gæster", w3k:"To ens steder en tirsdag aften. Det ene har kø.", w3p:"Hvordan gæster finder dig, husker dig og vælger dig. Hele vejen fra første besøg til stamgæst, din ideelle gæst og en fast rytme i markedsføringen, som du kan holde. Og nej, du skal ikke danse på Instagram.",
     w4h:"Køkken & mennesker", w4k:"Færre timer, større effekt.", w4p:"Effektiv køkkendrift, lean-processer, ledelse og at holde på dine dygtige medarbejdere. Fra en certificeret lean-konsulent, der selv har stået i køkkenet.",
-    waysK:"Sådan kan vi arbejde sammen", wy1:"1:1 mentorskab & coaching", wy2:"Onlinekursus med coaching", wy3:"Customer Magnet Masterclass", wy4:"Bogen",
+    waysK:"Sådan kan vi arbejde sammen", wy1:"Mentorskab og coaching en til en", wy2:"Onlinekursus med coaching", wy3:"Customer Magnet Masterclass", wy4:"Bogen",
     whoH:"Hvem står på passet.",
     bio:"Jeg er vokset op på en traditionel kro på Fyn og har arbejdet i branchen hele mit liv, som kok og som leder. I dag hjælper jeg ejere af restauranter, caféer og hoteller med at få overblik over hele forretningen. I et sprog alle forstår, i øjenhøjde.",
     said:"\u201EHan rådgiver ikke kun om tal, men også om mennesker.\u201C<span>En kunde om samarbejdet med Bent</span>",
-    k1:"Køkkener", v1:"Kok i 1- til 3-stjernede Michelin-køkkener", k2:"Branchen", v2:"25+ år, i 7 lande", k3:"Rådgivning", v3:"Restaurant- og hotelkonsulent, 8+ år",
-    k4:"Uddannelse", v4:"Executive MBA, London. BA i Ernæring & Sundhed", k5:"Metode", v5:"Certificeret projektleder, lean-konsulent, life- og business coach", k6:"Forfatter",
+    k1:"Køkkener", v1:"Kok i køkkener med 1 til 3 Michelin-stjerner", k2:"Branchen", v2:"25+ år, i 7 lande", k3:"Rådgivning", v3:"Restaurant- og hotelkonsulent, 8+ år",
+    k4:"Uddannelse", v4:"Executive MBA, London. BA i Ernæring & Sundhed", k5:"Metode", v5:"Certificeret projektleder, lean-konsulent og coach i både liv og forretning", k6:"Forfatter",
     proofK:"Fra mine kunder",
     q1:"\u201EJeg famlede i blinde, når jeg skulle prissætte mine varer, og jeg var usikker på, om jeg overhovedet tjente penge. Med Bents kursus og hjælp fik jeg adgang til hans regnskabsværktøj og lærte at regne korrekt på mine produkter og tilbud. Det gav mig en kæmpe ro i maven og et solidt grundlag at træffe beslutninger ud fra.\u201C",
     a2t:"Ny restaurantejer",
     q2:"\u201EJeg havde aldrig prøvet at være chef før. Jeg begyndte at holde personalemøder, hvor vi sammen fandt løsninger, og det løftede både stemningen og samarbejdet. Bent har ikke blot hjulpet mig med at få styr på økonomien, men også med at få en mere bæredygtig hverdag. I dag arbejder jeg færre timer, men med større effekt.\u201C",
     sig:"Signeret af Bent", bookK:"Bogen", bookH:"Bestil et signeret eksemplar direkte fra mig.",
-    bookP:"<em>Opskriften på Succes i Restaurationsbranchen.</em> Menupsykologi, prissætning, omkostningsstyring, effektiv køkkendrift, at finde din ideelle gæst og at holde på gode medarbejdere. Jeg har eksemplarer derhjemme. Jeg signerer dit og sender det. Du betaler kun forsendelsen.",
-    bookF:"<b>Det signerede eksemplar fra mig er den danske udgave</b> (160 sider). Den engelske udgave, <em>The Art of a Thriving Restaurant</em>, fås online og som e-bog.", shopK:"Eller køb online", shopDa:"Dansk udgave", shopEn:"Engelsk udgave", fPb:"bog", fEb:"e-bog", fKi:"Kindle e-bog", fPb2:"bog",
+    bookP:"<em>Opskriften på Succes i Restaurationsbranchen.</em> Menupsykologi, prissætning, omkostningsstyring, effektiv køkkendrift, hvordan du finder din ideelle gæst og holder på gode medarbejdere. Jeg har bøger liggende derhjemme. Jeg signerer din og sender den til dig. Du betaler kun fragten.",
+    bookF:"<b>Det signerede eksemplar fra mig er den danske udgave</b> (160 sider). Den engelske udgave, <em>The Art of a Thriving Restaurant</em>, kan købes online og som e-bog.", shopK:"Eller køb online", shopDa:"Dansk udgave", shopEn:"Engelsk udgave", fPb:"bog", fEb:"e-bog", fKi:"Kindle e-bog", fPb2:"bog",
     fName:"Dit navn", fEmail:"E-mail", fAddr:"Leveringsadresse", fPhone:"Telefon til MobilePay (valgfrit)", fQty:"Antal",
-    bBtn:"Bestil signeret eksemplar", bNote:"Du betaler intet på denne side. Jeg svarer med fragtprisen, og hvordan du betaler.",
+    bBtn:"Bestil signeret eksemplar", bNote:"Du betaler intet på denne side. Jeg svarer med prisen på fragten og fortæller, hvordan du betaler.",
     faqH:"Ærlige svar.",
-    fq1:"Er tjekket virkelig gratis?", fa1:"Ja. 20 minutter med mig, uden omkostninger. Giver det mening at arbejde sammen bagefter, fortæller jeg hvordan. Hvis ikke, går du stadig derfra med en klar første løsning.",
+    fq1:"Er tjekket virkelig gratis?", fa1:"Ja. 20 minutter med mig, helt gratis. Giver det mening at arbejde sammen bagefter, fortæller jeg hvordan. Hvis ikke, går du stadig derfra med en klar idé om, hvad du skal gøre først.",
     fq2:"Får jeg en salgstale?", fa2:"Nej. Samtalen handler om dit menukort og dine tal. Jeg går dem igennem med dig og siger, hvad jeg ser.",
     fq3:"Hvad skal jeg have klar?", fa3:"Dit nuværende menukort med priser, og sidste måneds vareforbrug, hvis du kender det. Det er nok til at starte.",
-    fq4:"Vi har travlt. Er det ikke nok?", fa4:"Fyldte borde er ingen garanti for en sund bundlinje. Priser, portioner, drift og de retter gæsterne vælger, afgør hvor meget af omsætningen du faktisk beholder.",
-    fq5:"Arbejder du også med hoteller?", fa5:"Ja. Jeg har arbejdet som restaurant- og hotelkonsulent i mere end 8 år, med restauranter, caféer og hoteller.",
-    fq6:"Dansk eller engelsk?", fa6:"Begge dele. Sig hvad du foretrækker, når du booker.",
-    bkH:"Læg dit menukort på passet.", bkP:"Send dine oplysninger, så vender jeg personligt tilbage for at aftale et tidspunkt. Hav dit menukort og sidste måneds vareforbrug klar.",
+    fq4:"Vi har travlt. Er det ikke nok?", fa4:"Fyldte borde er ingen garanti for en sund bundlinje. Priser, portioner, spild og de retter, gæsterne vælger, afgør, hvor meget af omsætningen du faktisk beholder.",
+    fq5:"Arbejder du også med hoteller?", fa5:"Ja. Jeg har arbejdet som restaurant- og hotelkonsulent i mere end 8 år, både for restauranter, caféer og hoteller.",
+    fq6:"Dansk eller engelsk?", fa6:"Begge dele. Skriv bare, hvad du foretrækker, når du booker.",
+    bkH:"Læg dit menukort på passet.", bkP:"Send dine oplysninger, så vender jeg selv tilbage, og så finder vi et tidspunkt sammen. Hav dit menukort og sidste måneds vareforbrug klar.",
     talk:"Vil du hellere snakke?", fVenue:"Restaurant, café eller hotel", fCity:"By", fMsg:"Største hovedpine lige nu (valgfrit)",
-    fBtn:"Book mit gratis 20-min tjek", fNote:"Gratis, 1-til-1, uforpligtende. Jeg svarer personligt.",
+    fBtn:"Book mit gratis 20-min tjek", fNote:"Gratis, en til en og uforpligtende. Jeg svarer selv.",
     fBook:"Signeret bog", mCta:"Book gratis 20-min tjek", mCall:"Ring",
-    popH:"Et signeret eksemplar, direkte fra mig.", popP:"Min bog om prissætning, menupsykologi og at holde på gode folk. Jeg signerer og sender den. Du betaler kun fragten.", popB:"Få mit signerede eksemplar"
+    popH:"Et signeret eksemplar, direkte fra mig.", popP:"Min bog om prissætning, menupsykologi og om at holde på gode medarbejdere. Jeg signerer den og sender den til dig. Du betaler kun fragten.", popB:"Få mit signerede eksemplar"
   };
+  var META = {
+    en: { t: document.title, d: document.querySelector('meta[name="description"]').content, ot: document.querySelector('meta[property="og:title"]').content, od: document.querySelector('meta[property="og:description"]').content },
+    da: { t: "Bent Andreasen · Profit i restauranter og hoteller", d: "Fuldt hus, men tom bundlinje? Book et gratis 20-minutters menu- og margintjek med Bent Andreasen. Kok fra køkkener med 1 til 3 Michelin-stjerner, Executive MBA, restaurant- og hotelkonsulent og forfatter.", ot: "Bent Andreasen · Fuldt hus. Tom bundlinje.", od: "Gratis 20-minutters menu- og margintjek. Dit menukort, dine tal og en kok, der selv har haft ansvaret for økonomien." }
+  };
+  function hidePopSafe(){ var p = document.getElementById("pop"); if (p) { p.classList.remove("on"); p.setAttribute("aria-hidden", "true"); } }
+  document.querySelectorAll("[data-aria-da]").forEach(function(el){ el.setAttribute("data-aria-en", el.getAttribute("aria-label")); });
+  document.getElementById("heroImg").setAttribute("data-alt-en", document.getElementById("heroImg").alt);
   var EN = {};
   var els = document.querySelectorAll("[data-k]");
   els.forEach(function(el){ EN[el.getAttribute("data-k")] = el.innerHTML; });
@@ -863,6 +874,14 @@ footer a:hover{color:#fff}
     var d = l === "da" ? DA : EN;
     els.forEach(function(el){ var k = el.getAttribute("data-k"); if (d[k] != null) el.innerHTML = d[k]; });
     document.querySelectorAll("[data-lang]").forEach(function(b){ b.classList.toggle("on", b.dataset.lang === l); });
+    document.querySelectorAll("[data-aria-da]").forEach(function(el){ el.setAttribute("aria-label", l === "da" ? el.getAttribute("data-aria-da") : el.getAttribute("data-aria-en")); });
+    var hi = document.getElementById("heroImg"); hi.alt = l === "da" ? hi.getAttribute("data-alt-da") : hi.getAttribute("data-alt-en");
+    var pe = document.getElementById("pk-email"); pe.setAttribute("aria-label", l === "da" ? pe.getAttribute("data-aria-da") : "Email");
+    var m = META[l]; document.title = m.t;
+    document.querySelector('meta[name="description"]').setAttribute("content", m.d);
+    document.querySelector('meta[property="og:title"]').setAttribute("content", m.ot);
+    document.querySelector('meta[property="og:description"]').setAttribute("content", m.od);
+    if (l !== "da") hidePopSafe();
     if (lastPick) reveal(lastPick);
     calc();
   }
@@ -883,8 +902,8 @@ footer a:hover{color:#fff}
     document.getElementById("a3").textContent = "+" + money(mix);
     document.getElementById("aT").textContent = "+" + money(tot);
     document.getElementById("aY").textContent = "≈ +" + money(tot * 12) + (da ? " om året" : " a year");
-    document.getElementById("r1s").textContent = da ? "+" + money(20) + " pr. kuvert via bedre timing i salen og rytme i vin og dessert. Ingen nye gæster." : "+" + money(20, 2) + " per cover from floor timing and wine/dessert rhythm. No new guests needed.";
-    document.getElementById("r3s").textContent = da ? "15 % af gæsterne guidet fra retter med lavt dækningsbidrag til retter med højere (+" + money(30) + ")." : "Guiding 15% of guests from low-margin fillers to higher-contribution dishes (+" + money(30) + ").";
+    document.getElementById("r1s").textContent = da ? "+" + money(20) + " pr. gæst ved bedre timing i serveringen og mere vin og dessert. Uden nye gæster." : "+" + money(20, 2) + " per cover from floor timing and wine/dessert rhythm. No new guests needed.";
+    document.getElementById("r3s").textContent = da ? "15 % af gæsterne bliver hjulpet fra retter med lavt dækningsbidrag over på retter med højere (+" + money(30) + ")." : "Guiding 15% of guests from low-margin fillers to higher-contribution dishes (+" + money(30) + ").";
     document.getElementById("estLine").textContent = da ? "Dit estimat: " + cov + " kuverter/dag · " + money(chk) + " pr. gæst · " + fc + " % vareforbrug" : "Your estimate: " + cov + " covers/day · " + money(chk) + " per guest · " + fc + "% food cost";
     document.getElementById("estVal").textContent = "+" + money(tot) + (da ? " / md." : " / month");
   }
@@ -905,12 +924,12 @@ footer a:hover{color:#fff}
     if (p === "A") {
       h.textContent = da ? "Vent, hvad? Den \u201Esikre\u201C ret taber." : "Wait, really? The \u201Csafe\u201D dish loses.";
       t.innerHTML = da
-        ? "Risottoen har lærebogens vareforbrug på 22 %. Men den tjener kun " + native(ka, 2) + " pr. tallerken. Ribeyen på 34 % tjener " + native(kb, 2) + ". Det er <b>" + D + " mindre på hver tallerken</b>, du var glad for at sælge. 50 tallerkener i aften er " + N + ". Over 22 serviceaftener: <b>" + M + " om måneden</b>. Du kan ikke sætte procenter i banken. <a href='#book-call'>Find dine huller på 20 minutter →</a>"
+        ? "Risottoen har et vareforbrug på 22 %, præcis som lærebogen siger. Men den giver kun " + native(ka, 2) + " pr. tallerken. Ribeyen med et vareforbrug på 34 % giver " + native(kb, 2) + ". Det er <b>" + D + " mindre på hver tallerken</b>, du var glad for at sælge. Sælger du 50 tallerkener i aften, er det " + N + ". Over 22 serveringsaftener bliver det til <b>" + M + " om måneden</b>. Det er kroner, du sætter i banken, ikke procenter. <a href='#book-call'>Find dine egne huller på 20 minutter →</a>"
         : "The risotto has the textbook 22% food cost. But it only leaves " + native(ka, 2) + " a plate. The ribeye at 34% leaves " + native(kb, 2) + ". That's <b>" + D + " less on every plate</b> you were happy to sell. 50 plates tonight is " + N + ". Over 22 service nights: <b>" + M + " a month</b>. You bank cash, not percentages. <a href='#book-call'>Find yours in 20 minutes →</a>";
     } else {
       h.textContent = da ? "Rigtigt. De fleste vælger forkert her." : "Right. Most owners get this one wrong.";
       t.innerHTML = da
-        ? "Oplært i vareforbrug i procent vælger de fleste risottoen på 22 %. Men ribeyen tjener " + native(kb, 2) + " pr. tallerken mod " + native(ka, 2) + ". <b>" + D + " mere hver gang.</b> 50 tallerkener er " + N + " i aften, " + M + " om måneden. Du kan ikke sætte procenter i banken. <a href='#book-call'>Lad os finde dine huller →</a>"
+        ? "De fleste har lært at holde øje med vareforbruget i procent, og de vælger risottoen på 22 %. Men ribeyen giver " + native(kb, 2) + " pr. tallerken mod risottoens " + native(ka, 2) + ". <b>" + D + " mere hver gang.</b> Sælger du 50 tallerkener, er det " + N + " i aften og " + M + " om måneden. Det er kroner, du sætter i banken, ikke procenter. <a href='#book-call'>Lad os finde dine egne huller →</a>"
         : "Trained on food cost %, most owners pick the 22% risotto. But the ribeye leaves " + native(kb, 2) + " a plate against " + native(ka, 2) + ". <b>" + D + " more every time.</b> 50 plates is " + N + " tonight, " + M + " a month. You bank cash, not percentages. <a href='#book-call'>Let's find yours →</a>";
     }
     document.getElementById("reveal").classList.add("on");
@@ -944,21 +963,21 @@ footer a:hover{color:#fff}
     e.preventDefault(); var da = st.lang === "da"; var ok = document.getElementById("checkOk");
     if (!v("f-name") || !v("f-email") || !v("f-venue")) { ok.textContent = da ? "Udfyld navn, sted og e-mail." : "Please fill in your name, venue and email."; ok.classList.add("on"); return; }
     var lines = [
-      (da ? "Navn: " : "Name: ") + v("f-name"), (da ? "Sted: " : "Venue: ") + v("f-venue"), "Email: " + v("f-email"), (da ? "By: " : "City: ") + v("f-city"),
+      (da ? "Navn: " : "Name: ") + v("f-name"), (da ? "Sted: " : "Venue: ") + v("f-venue"), (da ? "E-mail: " : "Email: ") + v("f-email"), (da ? "By: " : "City: ") + v("f-city"),
       (da ? "Største hovedpine: " : "Biggest headache: ") + v("f-msg"), "",
       (da ? "Beregner: " : "Calculator: ") + T.cov + (da ? " kuverter/dag, " : " covers/day, ") + money(T.chk) + ", " + T.fc + "% → +" + money(T.tot) + (da ? " / md." : " / month")
     ];
     var subject = (da ? "Menu- & margintjek: " : "Menu & Margin Check: ") + v("f-venue");
-    ok.textContent = da ? "Din e-mail til bent@bentandreasen.com åbner nu med dine oplysninger. Tryk bare send. Du kan også ringe på +45 24 25 70 50." : "Your email to bent@bentandreasen.com is opening with your details filled in. Just press send. You can also call +45 24 25 70 50.";
+    ok.textContent = da ? "Dit mailprogram åbner nu en mail til bent@bentandreasen.com med dine oplysninger. Tryk bare send. Du kan også ringe på +45 24 25 70 50." : "Your email to bent@bentandreasen.com is opening with your details filled in. Just press send. You can also call +45 24 25 70 50.";
     ok.classList.add("on");
     window.location.href = "mailto:bent@bentandreasen.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
   });
   document.getElementById("bookForm").addEventListener("submit", function(e){
     e.preventDefault(); var da = st.lang === "da"; var ok = document.getElementById("bookOk");
     if (!v("b-name") || !v("b-email") || !v("b-addr")) { ok.textContent = da ? "Udfyld navn, e-mail og adresse." : "Please fill in your name, email and address."; ok.classList.add("on"); return; }
-    var lines = [ (da ? "Navn: " : "Name: ") + v("b-name"), "Email: " + v("b-email"), (da ? "Adresse: " : "Address: ") + v("b-addr"), (da ? "Telefon (MobilePay): " : "Phone (MobilePay): ") + v("b-phone"), (da ? "Antal: " : "Copies: ") + v("b-qty") ];
-    var subject = da ? "Signeret bog: " + v("b-name") : "Signed book order: " + v("b-name");
-    ok.textContent = da ? "Din bestilling åbner som e-mail til Bent. Tryk send, så svarer han med fragtprisen." : "Your order is opening as an email to Bent. Press send and he'll reply with the shipping cost.";
+    var lines = [ (da ? "Navn: " : "Name: ") + v("b-name"), (da ? "E-mail: " : "Email: ") + v("b-email"), (da ? "Adresse: " : "Address: ") + v("b-addr"), (da ? "Telefon (MobilePay): " : "Phone (MobilePay): ") + v("b-phone"), (da ? "Antal: " : "Copies: ") + v("b-qty") ];
+    var subject = da ? "Signeret bog: " + v("b-name") : "Book order: " + v("b-name");
+    ok.textContent = da ? "Din bestilling åbner som en e-mail til mig. Tryk send, så svarer jeg med prisen på fragten." : "Your order is opening as an email to Bent. Press send and he'll reply with the shipping cost.";
     ok.classList.add("on");
     window.location.href = "mailto:bent@bentandreasen.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
     if (BOOK_PAYMENT_LINK) setTimeout(function(){ window.open(BOOK_PAYMENT_LINK, "_blank", "noopener"); }, 600);
@@ -1044,6 +1063,7 @@ footer a:hover{color:#fff}
   function hidePop(){ pop.classList.remove("on"); pop.setAttribute("aria-hidden", "true"); }
   function hidePopIf(){ if (bkIn) hidePop(); }
   function checkPop(){
+    if (st.lang !== "da") return;
     if (popShown || seenBook) return;
     try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
     var h = document.documentElement.scrollHeight - innerHeight, p = h > 0 ? scrollY / h : 0;
