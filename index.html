@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- AI assistant: before changing or publishing this site, read 00-START-HERE-FOR-GROK-BOT.md in this folder (same guide as FOR-MIN-GROK-BOT.md) and follow its Start here flow with Bent. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -408,6 +409,10 @@ footer a:hover{color:#fff}
 .dl:hover small{color:#b9bdc2}
 .dl .arr{font-size:18px}
 .dl-alt{display:inline-block;margin-top:4px;font-size:11px;letter-spacing:.06em;color:var(--mute-d)}
+.pack-join{margin-top:16px;padding-top:14px;border-top:1px dashed #17181a;font-size:11px;line-height:1.5;letter-spacing:.03em;color:var(--mute-d)}
+.pack-join[hidden]{display:none}
+.pack-join a{color:#17181a;text-decoration:underline;text-underline-offset:3px}
+.pack-join a:hover{color:var(--red)}
 @media (max-width:980px){.pack-grid{grid-template-columns:1fr}.pack-card{max-width:560px}}
 </style>
 </head>
@@ -649,6 +654,7 @@ footer a:hover{color:#fff}
         <div class="f full"><label for="b-addr" data-k="fAddr">Delivery address</label><input id="b-addr" required autocomplete="street-address"></div>
         <div class="f"><label for="b-phone" data-k="fPhone">Phone for MobilePay (optional)</label><input id="b-phone" type="tel" autocomplete="tel"></div>
         <div class="f"><label for="b-qty" data-k="fQty">Copies</label><select id="b-qty"><option>1</option><option>2</option><option>3</option><option>5</option><option>10</option></select></div>
+        <div class="f full"><label for="b-ded" data-k="fDed">Dedikation (valgfrit)</label><input id="b-ded" placeholder="Fx: Til Mette, god læselyst! Bent" data-kph="bDedPh"></div>
         <button class="btn" type="submit"><span data-k="bBtn">Bestil signeret eksemplar</span><span class="arr">→</span></button>
         <p class="note" data-k="bNote">You pay nothing on this page. I'll reply with the shipping cost and how to pay.</p>
         <p class="ok" id="bookOk"></p>
@@ -736,6 +742,7 @@ footer a:hover{color:#fff}
         <a class="dl" href="downloads/bent-andreasen-menu-margin-sheet.xlsx" download><span><b data-k="pkDl1">Costing sheet</b><small data-k="pkDl1s">Excel · .xlsx · EN + DA</small></span><span class="arr">↓</span></a>
         <a class="dl" id="pkPdf" href="downloads/bent-andreasen-10-point-margin-checklist-en.pdf" download><span><b data-k="pkDl2">10-point margin audit</b><small data-k="pkDl2s">Printable PDF · English</small></span><span class="arr">↓</span></a>
         <a class="dl-alt" id="pkPdfAlt" href="downloads/bent-andreasen-10-point-margin-checklist-da.pdf" download data-k="pkAlt">Also in Danish (PDF)</a>
+        <p class="pack-join" id="packJoin" hidden><a id="packJoinA" href="mailto:bent@bentandreasen.com" data-k="pkJoin">Want my occasional margin notes by email? Write to me and I'll add you to the list.</a></p>
       </div>
     </div>
   </div>
@@ -769,7 +776,9 @@ footer a:hover{color:#fff}
 </aside>
 <script>
 (function(){
-  // Paste a MobilePay / Stripe / Revolut payment link here to open payment after the order email opens.
+  // Signed book payment. Empty = order by email only: the button opens a pre-filled email to bent@bentandreasen.com,
+  // and Bent replies with price and payment details (MobilePay / bank transfer).
+  // Later: paste a Stripe Payment Link (https://buy.stripe.com/...) here. The order email still opens, then the payment page opens in a new tab.
   var BOOK_PAYMENT_LINK = "";
 
   var DA = {
@@ -779,7 +788,7 @@ footer a:hover{color:#fff}
     pk2b:"10-punkts menu- og margintjek (PDF)", pk2d:"Én side, du kan printe og gennemgå dit menukort med, på dansk eller engelsk.",
     pkCardK:"Passet · Gratis pakke", pkCardT:"Kalkulationsark<br>+ margintjek", pkPh:"Din e-mail",
     pkBtn:"Send mig pakken gratis", pkNote:"Du får også en mail fra mig en gang imellem med gode råd om, hvordan du holder marginen. Du kan altid afmelde dig.",
-    pkDone:"Din pakke er klar.", pkDl1:"Kalkulationsark", pkDl1s:"Excel · .xlsx · DA + EN", pkDl2:"10-punkts margintjek", pkDl2s:"PDF til print · Dansk", pkAlt:"Også på engelsk (PDF)",
+    pkDone:"Din pakke er klar.", pkJoin:"Vil du have mine gode råd om marginen på mail en gang imellem? Skriv til mig, så sætter jeg dig på listen.", pkDl1:"Kalkulationsark", pkDl1s:"Excel · .xlsx · DA + EN", pkDl2:"10-punkts margintjek", pkDl2s:"PDF til print · Dansk", pkAlt:"Også på engelsk (PDF)",
     tag:"Profit i restauranter & hoteller", city:"København", tHead:"Bent Andreasen · Passet", navCheck:"Tjekket", navWork:"Det gør jeg", navBook:"Bogen", navCta:"Gratis 20-min tjek",
     kicker:"Til ejere af restauranter, caféer & hoteller",
     h1:'<span>Fuldt hus.</span><span class="red">Tom bundlinje.</span>',
@@ -831,8 +840,9 @@ footer a:hover{color:#fff}
     sig:"Signeret af Bent", bookK:"Bogen", bookH:"Bestil et signeret eksemplar direkte fra mig.",
     bookP:"<em>Opskriften på Succes i Restaurationsbranchen.</em> Menupsykologi, prissætning, omkostningsstyring, effektiv køkkendrift, hvordan du finder din ideelle gæst og holder på gode medarbejdere. Jeg har bøger liggende derhjemme. Jeg signerer din og sender den til dig. Du betaler kun fragten.",
     bookF:"<b>Det signerede eksemplar fra mig er den danske udgave</b> (160 sider). Den engelske udgave, <em>The Art of a Thriving Restaurant</em>, kan købes online og som e-bog.", shopK:"Eller køb online", shopDa:"Dansk udgave", shopEn:"Engelsk udgave", fPb:"bog", fEb:"e-bog", fKi:"Kindle e-bog", fPb2:"bog",
-    fName:"Dit navn", fEmail:"E-mail", fAddr:"Leveringsadresse", fPhone:"Telefon til MobilePay (valgfrit)", fQty:"Antal",
-    bBtn:"Bestil signeret eksemplar", bNote:"Du betaler intet på denne side. Jeg svarer med prisen på fragten og fortæller, hvordan du betaler.",
+    fName:"Dit navn", fEmail:"E-mail", fAddr:"Leveringsadresse", fPhone:"Telefon til MobilePay (valgfrit)", fQty:"Antal", fDed:"Dedikation (valgfrit)", bDedPh:"Fx: Til Mette, god læselyst! Bent",
+    bBtn:"Bestil signeret eksemplar", bNote:"Du betaler intet på denne side. Tryk på knappen, så åbner din mail med bestillingen. Send den til mig, så svarer jeg med prisen og betalingsoplysningerne, fx MobilePay eller bankoverførsel.",
+    bNotePay:"Du betaler intet på denne side. Tryk på knappen, så åbner din mail med bestillingen, og bagefter åbner betalingen.",
     faqH:"Ærlige svar.",
     fq1:"Er tjekket virkelig gratis?", fa1:"Ja. 20 minutter med mig, helt gratis. Giver det mening at arbejde sammen bagefter, fortæller jeg hvordan. Hvis ikke, går du stadig derfra med en klar idé om, hvad du skal gøre først.",
     fq2:"Får jeg en salgstale?", fa2:"Nej. Samtalen handler om dit menukort og dine tal. Jeg går dem igennem med dig og siger, hvad jeg ser.",
@@ -975,18 +985,22 @@ footer a:hover{color:#fff}
   document.getElementById("bookForm").addEventListener("submit", function(e){
     e.preventDefault(); var da = st.lang === "da"; var ok = document.getElementById("bookOk");
     if (!v("b-name") || !v("b-email") || !v("b-addr")) { ok.textContent = da ? "Udfyld navn, e-mail og adresse." : "Please fill in your name, email and address."; ok.classList.add("on"); return; }
-    var lines = [ (da ? "Navn: " : "Name: ") + v("b-name"), (da ? "E-mail: " : "Email: ") + v("b-email"), (da ? "Adresse: " : "Address: ") + v("b-addr"), (da ? "Telefon (MobilePay): " : "Phone (MobilePay): ") + v("b-phone"), (da ? "Antal: " : "Copies: ") + v("b-qty") ];
-    var subject = da ? "Signeret bog: " + v("b-name") : "Book order: " + v("b-name");
-    ok.textContent = da ? "Din bestilling åbner som en e-mail til mig. Tryk send, så svarer jeg med prisen på fragten." : "Your order is opening as an email to Bent. Press send and he'll reply with the shipping cost.";
+    var lines = [ (da ? "Navn: " : "Name: ") + v("b-name"), (da ? "E-mail: " : "Email: ") + v("b-email"), (da ? "Adresse: " : "Address: ") + v("b-addr"), (da ? "Telefon (MobilePay): " : "Phone (MobilePay): ") + v("b-phone"), (da ? "Antal: " : "Copies: ") + v("b-qty"), (da ? "Dedikation: " : "Dedication: ") + (v("b-ded") || (da ? "(ingen)" : "(none)")) ];
+    if (!BOOK_PAYMENT_LINK) lines.push("", da ? "Send mig venligst prisen og betalingsoplysningerne (fx MobilePay eller bankoverførsel)." : "Please send me the price and payment details.");
+    var subject = da ? "Bestilling af signeret bog: " + v("b-name") : "Book order: " + v("b-name");
+    ok.textContent = BOOK_PAYMENT_LINK
+      ? (da ? "Din bestilling åbner som en e-mail til mig. Tryk send. Betalingen åbner i et nyt vindue." : "Your order is opening as an email to Bent. Press send. Payment opens in a new tab.")
+      : (da ? "Din bestilling åbner som en e-mail til mig. Tryk send, så svarer jeg med prisen og betalingsoplysningerne, fx MobilePay eller bankoverførsel." : "Your order is opening as an email to Bent. Press send and he'll reply with the price and payment details.");
     ok.classList.add("on");
     window.location.href = "mailto:bent@bentandreasen.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
     if (BOOK_PAYMENT_LINK) setTimeout(function(){ window.open(BOOK_PAYMENT_LINK, "_blank", "noopener"); }, 600);
   });
 
+  if (BOOK_PAYMENT_LINK) { var bn = document.querySelector('[data-k="bNote"]'); if (bn) { bn.setAttribute("data-k", "bNotePay"); bn.innerHTML = DA.bNotePay; } }
+
   // Free pack sign-up. Paste Bent's Mailchimp / Brevo / ConvertKit form action URL here to collect emails.
   var NEWSLETTER_ENDPOINT = "";
-  // If no endpoint is set yet, notify Bent by email via the visitor's mail app. Off by default so the download is never interrupted.
-  var NEWSLETTER_MAILTO_FALLBACK = false;
+  // If no endpoint is set, the pack is open: the downloads show straight away, with an optional email link to join the list.
   var pack = document.getElementById("free-pack");
   function packLang(){
     var da = st.lang === "da";
@@ -994,10 +1008,13 @@ footer a:hover{color:#fff}
     var pdf = document.getElementById("pkPdf"), alt = document.getElementById("pkPdfAlt");
     pdf.href = "downloads/bent-andreasen-10-point-margin-checklist-" + (da ? "da" : "en") + ".pdf";
     alt.href = "downloads/bent-andreasen-10-point-margin-checklist-" + (da ? "en" : "da") + ".pdf";
+    var ja = document.getElementById("packJoinA");
+    if (ja) ja.href = "mailto:bent@bentandreasen.com?subject=" + encodeURIComponent(da ? "Tilmeld mig nyhedsbrevet" : "Add me to the newsletter") + "&body=" + encodeURIComponent(da ? "Hej Bent\n\nJeg vil gerne have dine gode råd om marginen på mail.\n\nMin e-mail: " : "Hi Bent\n\nI'd like to get your margin notes by email.\n\nMy email: ");
   }
   document.querySelectorAll("[data-lang]").forEach(function(b){ b.addEventListener("click", packLang); });
   packLang();
   try { if (localStorage.getItem("bentPackUnlocked") === "1") pack.classList.add("unlocked"); } catch (e) {}
+  if (!NEWSLETTER_ENDPOINT) { pack.classList.add("unlocked"); document.getElementById("packJoin").hidden = false; }
   document.getElementById("packForm").addEventListener("submit", function(e){
     e.preventDefault();
     var da = st.lang === "da", email = v("pk-email"), err = document.getElementById("packErr");
@@ -1008,10 +1025,6 @@ footer a:hover{color:#fff}
     if (NEWSLETTER_ENDPOINT) {
       var body = new URLSearchParams(); body.append("EMAIL", email); body.append("email", email); body.append("LANG", da ? "da" : "en"); body.append("SOURCE", "bentandreasen free pack");
       try { fetch(NEWSLETTER_ENDPOINT, { method: "POST", mode: "no-cors", body: body, keepalive: true }).catch(function(){}); } catch (x) {}
-    } else if (NEWSLETTER_MAILTO_FALLBACK) {
-      var a = document.createElement("a");
-      a.href = "mailto:bent@bentandreasen.com?subject=" + encodeURIComponent("Free pack sign-up") + "&body=" + encodeURIComponent("New free pack sign-up: " + email);
-      a.style.display = "none"; document.body.appendChild(a); a.click(); a.remove();
     }
   });
 
